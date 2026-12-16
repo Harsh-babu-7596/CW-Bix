@@ -40,6 +40,7 @@ If your root account cannot log in with a password (Termux, some Linux installs)
 | `PORT` / `HOST` | `3000` / `127.0.0.1` | Where the server listens. Keep `127.0.0.1`: the tunnel connects locally and nothing else can reach it. |
 | `NODE_ENV` | `production` | `production` refuses to start without a database password. |
 | `DB_HOST` `DB_PORT` `DB_USER` `DB_PASSWORD` `DB_NAME` | `127.0.0.1` `3306` `cw_app` — `computer_world` | Database connection. MySQL must not be reachable from the internet; keep it on `127.0.0.1`. |
+| `DB_SSL` / `DB_SSL_CA` | off | Only for a database on another machine: use TLS, verified against the given CA file. Not needed on 127.0.0.1. |
 | `PUBLIC_URL` | empty | Your permanent address, e.g. `https://www.example.in`. Turns on HSTS and `/sitemap.xml`. Leave empty while using temporary trycloudflare links. |
 | `SESSION_HOURS` | `12` | How long an admin stays signed in. |
 | `BACKUP_DIR` | `~/.computer-world/backups` | Where `npm run db:backup` writes. |

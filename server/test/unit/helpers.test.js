@@ -123,3 +123,27 @@ describe('data shared by the website and the database', () => {
     for (const s of STATUSES) assert.ok(src.includes(`'${s}'`), s);
   });
 });
+
+describe('database connection security', async () => {
+  const { dbTransport } = await import('../../src/config.js');
+  const withEnv = (vars, fn) => {
+    const old = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));
+    Object.assign(process.env, vars);
+    try { return fn(); } finally { for (const [k, v] of Object.entries(old)) if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  };
+  const clean = { DB_SSL: '', DB_ALLOW_PUBLIC_KEY_RETRIEVAL: '', DB_SSL_CA: '' };
+
+  test('MySQL 8 key retrieval is allowed for a database on this machine (CI and the shop PC)', () => withEnv(clean, () => {
+    for (const host of ['127.0.0.1', 'localhost', '::1']) assert.equal(dbTransport(host).allowPublicKeyRetrieval, true, host);
+  }));
+  test('never for a database on another machine', () => withEnv(clean, () => {
+    assert.deepEqual(dbTransport('db.example.com'), { allowPublicKeyRetrieval: false });
+  }));
+  test('DB_SSL=true uses verified TLS and no key retrieval', () => withEnv({ ...clean, DB_SSL: 'true' }, () => {
+    assert.deepEqual(dbTransport('db.example.com'), { allowPublicKeyRetrieval: false, ssl: { rejectUnauthorized: true } });
+    assert.equal(dbTransport('127.0.0.1').allowPublicKeyRetrieval, false);
+  }));
+  test('an explicit setting wins', () => withEnv({ ...clean, DB_ALLOW_PUBLIC_KEY_RETRIEVAL: 'false' }, () => {
+    assert.equal(dbTransport('127.0.0.1').allowPublicKeyRetrieval, false);
+  }));
+});

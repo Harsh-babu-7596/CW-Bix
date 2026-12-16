@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import mysql from 'mysql2/promise';
-import { config, dataDir, defaultEnvFile, serverRoot } from '../src/config.js';
+import { config, dataDir, dbTransport, defaultEnvFile, serverRoot } from '../src/config.js';
 import { ask } from './prompt.js';
 
 const envFile = process.env.CW_ENV_FILE || config.envFile || defaultEnvFile;
@@ -31,7 +31,7 @@ try { await (await mysql.createConnection(config.db)).end(); } catch { appCanCon
 if (!appCanConnect) {
   const rootUser = process.env.CW_DB_ROOT_USER || 'root';
   const rootPassword = process.env.CW_DB_ROOT_PASSWORD ?? await ask(`Database password for "${rootUser}" (empty if none): `, { hidden: true });
-  const root = await mysql.createConnection({ host, port, user: rootUser, password: rootPassword });
+  const root = await mysql.createConnection({ ...dbTransport(host), host, port, user: rootUser, password: rootPassword });
   try {
     await root.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
     // The app connects over TCP to 127.0.0.1, which MySQL may call either 'localhost' or '127.0.0.1'.

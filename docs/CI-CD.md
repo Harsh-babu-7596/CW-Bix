@@ -98,6 +98,19 @@ For a private repository, give it a read-only token: create a fine-grained GitHu
 
 Log: `~/.computer-world/deploy.log`. Server logs: `pm2 logs computer-world`.
 
+## Why CI does not use your own database
+
+CI starts its own empty MariaDB and MySQL inside GitHub's machine for every run and throws it away afterwards.
+Exposing the shop database to the internet (for example through a Cloudflare TCP tunnel) so CI could use it is
+possible but would be a bad trade:
+
+- the API tests **empty the tables** they use, so they must never touch real bookings;
+- every push would depend on the shop PC being on and reachable;
+- it would open the customer database to the internet, which the project rules forbid (it stays on `127.0.0.1`).
+
+If you ever need to reach the real database remotely (for example from a laptop at home), use
+`cloudflared access tcp` behind Cloudflare Access with your own login, or simply an SSH tunnel; never a public port.
+
 ## Running the same checks on your PC
 
 ```bash

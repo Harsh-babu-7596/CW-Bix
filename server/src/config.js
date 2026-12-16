@@ -21,6 +21,24 @@ const currentFile = path.join(releasesDir, 'CURRENT');
 const release = !e.CLIENT_DIR && fs.existsSync(currentFile) ? fs.readFileSync(currentFile, 'utf8').trim() : null;
 const releaseDir = release && /^[0-9a-f]{7,40}$/.test(release) && fs.existsSync(path.join(releasesDir, release, 'index.html'))
   ? path.join(releasesDir, release) : null;
+const dbHost = e.DB_HOST || '127.0.0.1';
+const bool = (v) => (v === undefined || v === '' ? undefined : /^(1|true|yes)$/i.test(v));
+
+/**
+ * How the app reaches MySQL/MariaDB, shared by the app, migrations and setup.
+ * MySQL 8's default login (caching_sha2_password) sends the server's RSA key on the first login when there is no TLS.
+ * That is only risky when someone could sit between app and database, which cannot happen on the same machine,
+ * so key retrieval is allowed for loopback addresses only. A database on another machine must use TLS (DB_SSL=true).
+ */
+export function dbTransport(host = dbHost) {
+  const loopback = ['127.0.0.1', 'localhost', '::1'].includes(host);
+  const ssl = bool(e.DB_SSL) ?? false;
+  return {
+    allowPublicKeyRetrieval: bool(e.DB_ALLOW_PUBLIC_KEY_RETRIEVAL) ?? (loopback && !ssl),
+    ...(ssl && { ssl: { rejectUnauthorized: true, ...(e.DB_SSL_CA && { ca: fs.readFileSync(e.DB_SSL_CA, 'utf8') }) } }),
+  };
+}
+
 export const config = {
   envFile,
   port: Number(e.PORT || 3000),
@@ -33,7 +51,8 @@ export const config = {
   /** Commit of the running website build, when started by a deploy. */
   release: releaseDir ? release : null,
   db: {
-    host: e.DB_HOST || '127.0.0.1',
+    ...dbTransport(),
+    host: dbHost,
     port: Number(e.DB_PORT || 3306),
     user: e.DB_USER || 'cw_app',
     password: e.DB_PASSWORD || '',
