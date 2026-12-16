@@ -71,14 +71,14 @@ export function Card({ title, children, actions, className = '' }: { title?: str
 }
 
 export function L({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
-  return <label className={`grid gap-1 text-[0.95rem] font-medium ${className}`}><span>{label}</span>{children}</label>;
+  return <label className={`grid min-w-0 gap-1 text-[0.95rem] font-medium ${className}`}><span>{label}</span>{children}</label>;
 }
 
 export function Loading({ error }: { error?: string }) {
   return error ? <p role="alert" className="font-semibold text-danger">{error}</p> : <div className="grid gap-3" role="status" aria-label="Loading"><div className="skeleton h-8" /><div className="skeleton h-24" /></div>;
 }
 
-export const inp = 'min-h-11 w-full rounded-lg border border-[#8391a8] bg-white px-3 py-2 text-base';
+export const inp = 'min-h-11 w-full min-w-0 rounded-lg border border-[#8391a8] bg-white px-3 py-2 text-base';
 export const btn = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 font-semibold transition-colors disabled:opacity-60';
 export const btnPrimary = `${btn} bg-electric text-white hover:bg-electric-dark`;
 export const btnLine = `${btn} border border-line bg-white hover:border-ink`;

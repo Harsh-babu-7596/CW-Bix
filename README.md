@@ -9,12 +9,13 @@ Public website, online appointment booking, repair tracking and a staff admin ar
 - **No Docker needed.** It runs on Windows, Linux, macOS and (in principle) Android through Termux.
 
 How the parts fit together: [docs/SYSTEM-DESIGN.md](docs/SYSTEM-DESIGN.md).
+Tests, CI and automatic deployment: [docs/CI-CD.md](docs/CI-CD.md).
 
 ---
 
 ## 1. First-time setup
 
-You need Node.js 20 or newer, plus MySQL 8 or MariaDB 10.4+ running on the same machine.
+You need Node.js 22.18 or newer, plus MySQL 8 or MariaDB 10.4+ running on the same machine.
 
 ```bash
 npm run install:all      # installs server and client packages
@@ -62,13 +63,12 @@ npm --prefix client run dev:mock   # site only, with a fake in-memory API (shows
 ## 3. Tests
 
 ```bash
-# Backend: needs a separate database whose name contains "test". The tests EMPTY its tables.
-CW_ENV_FILE=/path/to/test.env npm --prefix server test
-npm run check            # frontend type check + lint + backend tests
+npm run check            # type check, lint, website and server unit tests (no database needed)
+# API tests: a separate database whose name contains "test". They EMPTY its tables.
+CW_ENV_FILE=/path/to/test.env npm --prefix server run test:db
 ```
 
-The backend suite (34 tests) runs against a real MySQL/MariaDB and covers booking, double submission, a
-20-way race for one slot, tracking, admin sign-in, CSRF, rate limits, CSV export, holidays and settings.
+Browser tests, the CI pipeline and automatic deploys are described in [docs/CI-CD.md](docs/CI-CD.md).
 
 ---
 

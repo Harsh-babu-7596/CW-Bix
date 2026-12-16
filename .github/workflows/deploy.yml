@@ -1,0 +1,51 @@
+# Deploys to the shop machine after CI passes on main.
+#
+# It runs on a "self-hosted runner": GitHub's free runner program installed on the machine that serves the site.
+# The runner only makes outgoing connections to GitHub, so no ports are opened, which suits the Cloudflare Tunnel setup.
+# Set it up once (docs/CI-CD.md): add the runner with the label "computer-world", and add a repository
+# variable CW_APP_DIR = the folder of the clone that runs the site.
+#
+# Safety on a public repository: this file is triggered only by workflow_run, which always uses the version of
+# this file on the default branch, and only for pushes to main in this repository. Pull requests from forks
+# never reach the shop machine.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit to deploy or roll back to (empty = latest main)
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false # never stop a deploy halfway
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: [self-hosted, computer-world]
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - name: Deploy
+        working-directory: ${{ vars.CW_APP_DIR }}
+        env:
+          DEPLOY_SHA: ${{ github.event.inputs.sha || github.event.workflow_run.head_sha }}
+        run: node deploy/deploy.mjs
+      - name: Show the deploy log
+        if: always()
+        working-directory: ${{ vars.CW_APP_DIR }}
+        run: node -e "const p=require('path'),f=p.join(process.env.CW_DATA_DIR||p.join(require('os').homedir(),'.computer-world'),'deploy.log');try{console.log(require('fs').readFileSync(f,'utf8').split('\n').slice(-40).join('\n'))}catch{console.log('no log')}"

@@ -1,0 +1,151 @@
+# Runs on every push and pull request, on GitHub's own machines (free).
+# Nothing here touches the shop machine; deploying is a separate workflow (deploy.yml) that only runs after this passes on main.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 24 # tests import the site's TypeScript config directly, which needs Node 22.18 or newer
+
+jobs:
+  checks:
+    name: Lint, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            server/package-lock.json
+            client/package-lock.json
+      - run: npm ci --prefix server
+      - run: npm ci --prefix client
+      - name: Type check
+        run: npm --prefix client run typecheck
+      - name: Lint
+        run: npm --prefix client run lint
+      - name: Website unit tests
+        run: npm --prefix client test
+      - name: Server unit tests (no database)
+        run: npm --prefix server run test:unit
+      - name: Build the website
+        run: npm --prefix client run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: client/dist
+          retention-days: 7
+
+  database:
+    name: API tests on ${{ matrix.db.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        db:
+          - { name: MariaDB 10.11, image: 'mariadb:10.11', prefix: MARIADB }
+          - { name: MySQL 8.4, image: 'mysql:8.4', prefix: MYSQL }
+    services:
+      db:
+        image: ${{ matrix.db.image }}
+        env:
+          MARIADB_ROOT_PASSWORD: ci-root
+          MARIADB_DATABASE: cw_test
+          MARIADB_USER: cw_app
+          MARIADB_PASSWORD: ci-app-password
+          MYSQL_ROOT_PASSWORD: ci-root
+          MYSQL_DATABASE: cw_test
+          MYSQL_USER: cw_app
+          MYSQL_PASSWORD: ci-app-password
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-root || healthcheck.sh --connect"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: cw_app
+      DB_PASSWORD: ci-app-password # throwaway password for a throwaway CI database
+      DB_NAME: cw_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci --prefix server
+      - name: Migrations apply on an empty database
+        run: npm --prefix server run db:migrate
+      - name: Migrations are safe to run twice
+        run: npm --prefix server run db:migrate
+      - name: API and booking tests
+        run: npm --prefix server run test:db
+
+  e2e:
+    name: Browser tests (phone and desktop)
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: ci-root
+          MARIADB_DATABASE: cw_test
+          MARIADB_USER: cw_app
+          MARIADB_PASSWORD: ci-app-password
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      CI: true
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: cw_app
+      DB_PASSWORD: ci-app-password
+      DB_NAME: cw_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            server/package-lock.json
+            e2e/package-lock.json
+      - run: npm ci --prefix server --omit=dev
+      - run: npm ci --prefix e2e
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: client/dist
+      - name: Install Chromium
+        run: npx --prefix e2e playwright install --with-deps chromium
+      - name: Browser tests
+        working-directory: e2e
+        run: npx playwright test
+      - name: Keep the report when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+          retention-days: 7

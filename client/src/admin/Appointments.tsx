@@ -47,7 +47,7 @@ export function Appointments() {
             <ul className="divide-y divide-line">
               {data.items.map((a) => (
                 <li key={a.id}>
-                  <Link to={`/admin/appointments/${a.id}`} className="grid gap-1 py-3 hover:bg-mist sm:grid-cols-[10rem_1fr_auto] sm:items-center sm:gap-4">
+                  <Link to={`/admin/appointments/${a.id}`} className="grid gap-1 py-3 hover:bg-mist sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4">
                     <span><span className="block font-semibold">{day(a.date)}</span><span className="text-muted">{a.time} · {a.reference}</span></span>
                     <span><span className="block font-semibold">{a.name} <span className="font-normal text-muted">{a.phone}</span></span><span className="text-muted">{a.brand} {a.model ?? ''} · {a.serviceName} · {centreName(a.centre)}</span></span>
                     <Badge status={a.status} />

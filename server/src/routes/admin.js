@@ -4,6 +4,7 @@ import { changePassword, login, loginLimits, logout, requireAdmin, session } fro
 import { DEVICE_TYPES, ENQUIRY_STATUSES, ENQUIRY_TOPICS, STATUSES, WARRANTY } from '../constants.js';
 import { iso, one, pool, query, transaction } from '../db.js';
 import { dateStr, HttpError, id, ok, optionalText, phone, timeStr, validate } from '../lib/http.js';
+import { csvCell } from '../lib/csv.js';
 import { hhmm, nowIST } from '../lib/time.js';
 import { availability, centreBySlug } from '../services/availability.js';
 import { createAppointment, lockSlot } from '../services/booking.js';
@@ -54,12 +55,6 @@ const listRow = (r) => ({
   date: r.date, time: hhmm(r.time), estimatedCost: r.estimated_cost, finalCharge: r.final_charge, createdAt: iso(r.created_at),
 });
 
-/** Stops a spreadsheet from running a cell as a formula (=, +, -, @ and friends). */
-const csvCell = (v) => {
-  let s = v == null ? '' : String(v);
-  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
 
 async function appointmentDetail(appointmentId) {
   const a = await one(`${LIST_SQL} WHERE a.id = ?`, [appointmentId]);
@@ -181,14 +176,15 @@ export function adminRoutes() {
   r.post('/appointments', async (req, res) => {
     const input = validate(walkInSchema, req.body);
     const now = nowIST();
-    // A walk-in without a time is booked into the current slot of the day.
+    // A walk-in without a time is recorded in the current slot of the day.
     if (!input.date || !input.time) {
       const centre = await centreBySlug(pool, input.centre);
       const day = await availability(pool, centre, now.date, { admin: true });
       const current = [...day.slots].reverse().find((s) => s.time <= now.time) ?? day.slots[0];
       input.date = now.date;
       input.time = current?.time ?? now.time.replace(/:\d\d$/, ':00');
-      input.force ||= !current;
+      // The customer is already at the counter: record them even if online bookings have filled this hour.
+      input.force = true;
     }
     const status = input.status ?? (input.source === 'walkin' ? 'received' : 'confirmed');
     const created = await createAppointment({ ...input, consent: false }, { source: input.source, adminId: req.admin.id, force: input.force, status });

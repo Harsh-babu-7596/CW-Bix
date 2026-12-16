@@ -103,7 +103,7 @@ export default function AdminApp() {
 
   const logout = async () => { await post('/logout').catch(() => {}); setSession(null); navigate('/admin'); };
   return (
-    <div className="min-h-dvh bg-mist lg:grid lg:grid-cols-[15rem_1fr]">
+    <div className="min-h-dvh bg-mist lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
       <header className="sticky top-0 z-20 bg-navy text-white lg:h-dvh">
         <div className="flex items-center justify-between gap-3 px-4 py-3 lg:block">
           <Link to="/admin" className="flex items-center gap-2 font-semibold"><ClipboardList size={20} /> Computer World</Link>
@@ -118,7 +118,7 @@ export default function AdminApp() {
         </nav>
         <p className="hidden px-4 pt-4 text-sm text-white/70 lg:block">Signed in as {session.username}</p>
       </header>
-      <main className="mx-auto w-full max-w-6xl p-4 sm:p-6">
+      <main className="mx-auto w-full min-w-0 max-w-6xl p-4 sm:p-6">
         <Routes>
           <Route index element={<Dashboard />} />
           <Route path="appointments" element={<Appointments />} />

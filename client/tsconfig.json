@@ -4,5 +4,5 @@
     "jsx": "react-jsx", "strict": true, "noUnusedLocals": true, "noUnusedParameters": true, "skipLibCheck": true,
     "noEmit": true, "allowImportingTsExtensions": true, "types": ["vite/client", "node"]
   },
-  "include": ["src", "mock", "vite.config.ts"]
+  "include": ["src", "mock", "test", "vite.config.ts", "vitest.config.ts"]
 }

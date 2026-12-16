@@ -5,3 +5,8 @@ dist-ssr/
 *.env
 *.sql.gz
 uploads/
+# Test output
+e2e/test-results/
+e2e/playwright-report/
+client/dist-ssr/
+*.log

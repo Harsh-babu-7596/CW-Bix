@@ -3,7 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix client install",
     "setup": "npm --prefix server run setup",
@@ -15,6 +17,8 @@
     "dev:client": "npm --prefix client run dev",
     "build": "npm --prefix client run build",
     "start": "npm --prefix server start",
-    "check": "npm --prefix client run typecheck && npm --prefix client run lint && npm --prefix server test"
+    "check": "npm --prefix client run typecheck && npm --prefix client run lint && npm --prefix client test && npm --prefix server run test:unit",
+    "test:e2e": "npm --prefix e2e test",
+    "deploy": "node deploy/deploy.mjs"
   }
 }

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
+import { config } from '../config.js';
 import { DEVICE_TYPES, ENQUIRY_TOPICS, WARRANTY } from '../constants.js';
 import { pool, query } from '../db.js';
 import { dateStr, HttpError, ok, optionalText, phone, timeStr, validate } from '../lib/http.js';
@@ -56,7 +57,7 @@ export function publicRoutes() {
   r.get('/health', async (req, res) => {
     let db = true;
     try { await pool.query('SELECT 1'); } catch { db = false; }
-    res.status(db ? 200 : 503).json({ ok: db, data: { status: db ? 'up' : 'degraded', db } });
+    res.status(db ? 200 : 503).json({ ok: db, data: { status: db ? 'up' : 'degraded', db, release: config.release } });
   });
 
   r.get('/site', limited(120, 1), async (req, res) => {

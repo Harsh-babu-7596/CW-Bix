@@ -2,7 +2,7 @@
 // Contact details come from Epson India's partner directory (checked December 2026).
 // Anything not found there is NULL and shows up as "to be provided" in the dashboard.
 
-const CENTERS = [
+export const CENTERS = [
   { slug: 'computer-world', name_en: 'Computer World — General Services', name_hi: 'कंप्यूटर वर्ल्ड — सामान्य सेवाएँ', brand: null,
     address_en: 'No 1, Ater Road, behind Shree Bade Hanuman Mandir, Nawada Bhag, Bhind, Madhya Pradesh 477001',
     address_hi: 'नं. 1, अटेर रोड, श्री बड़े हनुमान मंदिर के पीछे, नवादा बाग, भिंड, मध्य प्रदेश 477001',
@@ -21,7 +21,7 @@ const CENTERS = [
 
 // slug, English, Hindi, centres, device types, shown on the home page
 const G = 'computer-world', E = 'epson', H = 'hp';
-const SERVICES = [
+export const SERVICES = [
   ['computer-repair', 'Computer & laptop repair', 'कंप्यूटर और लैपटॉप रिपेयर', [G], ['laptop', 'desktop', 'monitor'], 1],
   ['computer-sales', 'Computer & laptop sales', 'कंप्यूटर और लैपटॉप बिक्री', [G], ['laptop', 'desktop', 'monitor'], 1],
   ['printer-repair', 'Printer repair & servicing', 'प्रिंटर रिपेयर और सर्विस', [G, E, H], ['printer'], 1],
@@ -46,7 +46,7 @@ const SERVICES = [
     ['laptop', 'desktop', 'printer', 'scanner', 'projector', 'monitor', 'network', 'other'], 0],
 ];
 
-const CATEGORIES = [
+export const CATEGORIES = [
   ['laptops', 'Laptops', 'लैपटॉप'], ['desktops', 'Desktop computers', 'डेस्कटॉप कंप्यूटर'], ['printers', 'Printers', 'प्रिंटर'],
   ['monitors', 'Monitors', 'मॉनिटर'], ['keyboards-mice', 'Keyboards & mice', 'कीबोर्ड और माउस'], ['storage-memory', 'SSDs & RAM', 'एसएसडी और रैम'],
   ['networking', 'Networking accessories', 'नेटवर्किंग एक्सेसरीज़'], ['cartridges-toner', 'Cartridges & toner', 'कार्ट्रिज और टोनर'],
@@ -54,7 +54,7 @@ const CATEGORIES = [
 ];
 
 // Functions as listed on Epson India's partner page. No prices or stock are claimed.
-const PRODUCTS = [
+export const PRODUCTS = [
   ['Epson EcoTank L1250', 'l1250', 'Colour ink tank printer. Print, Wi-Fi.', 'कलर इंक टैंक प्रिंटर। प्रिंट, वाई-फाई।'],
   ['Epson EcoTank L4260', 'l4260', 'Colour ink tank printer. Print, scan, copy, duplex, Wi-Fi.', 'कलर इंक टैंक प्रिंटर। प्रिंट, स्कैन, कॉपी, डुप्लेक्स, वाई-फाई।'],
   ['Epson EcoTank L6460', 'l6460', 'Colour ink tank printer. Print, scan, copy with ADF, duplex, Wi-Fi.', 'कलर इंक टैंक प्रिंटर। प्रिंट, स्कैन, ADF के साथ कॉपी, डुप्लेक्स, वाई-फाई।'],
