@@ -1,0 +1,20 @@
+{
+  "name": "computer-world",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "setup": "npm --prefix server run setup",
+    "admin:create": "npm --prefix server run admin:create",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "db:backup": "npm --prefix server run db:backup",
+    "db:restore": "npm --prefix server run db:restore --",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "check": "npm --prefix client run typecheck && npm --prefix client run lint && npm --prefix server test"
+  }
+}
