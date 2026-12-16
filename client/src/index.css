@@ -1,0 +1,78 @@
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/anek-devanagari/wght.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Anek Latin Variable", "Anek Devanagari Variable", system-ui, sans-serif;
+  --color-navy: #0a1630;
+  --color-navy-2: #12234a;
+  --color-ink: #10192b;
+  --color-muted: #51607a;
+  --color-graphite: #22262e;
+  --color-graphite-2: #30353f;
+  --color-electric: #1c64f2;
+  --color-electric-dark: #1550cc;
+  --color-glow: #6ea8ff;
+  --color-mist: #eff3f9;
+  --color-line: #d7dfeb;
+  --color-epson: #0b3fa0;
+  --color-danger: #b3261e;
+  --radius-panel: 1.75rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink text-[1.0625rem] leading-relaxed antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-stretch: 116%; line-height: 1.1; text-wrap: balance; letter-spacing: -0.015em; }
+  h1 { @apply text-[clamp(2.4rem,5.4vw,4.5rem)] font-semibold; }
+  h2 { @apply text-[clamp(1.85rem,3.6vw,3rem)] font-semibold; }
+  h3 { @apply text-xl font-semibold; }
+  /* Devanagari has tall marks above and below the line, so it needs more room. */
+  html[lang="hi"] :is(h1, h2, h3) { line-height: 1.32; letter-spacing: 0; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-electric); outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+  button, summary, select, label[for], [type="checkbox"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[77rem] px-5 sm:px-8; }
+  .band { @apply py-18 md:py-28; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-center font-semibold leading-snug transition-colors duration-200; }
+  .btn-primary { @apply bg-electric text-white hover:bg-electric-dark; }
+  .btn-light { @apply bg-white text-navy hover:bg-[#dfe9ff]; }
+  .btn-line { @apply border border-line text-ink hover:border-ink; }
+  .btn-line-dark { @apply border border-white/35 text-white hover:border-white hover:bg-white/10; }
+  .field { @apply min-h-12 w-full rounded-xl border border-[#8391a8] bg-white px-4 py-2.5 text-base text-ink placeholder:text-[#66748c]; }
+  .field:focus { outline: 3px solid color-mix(in srgb, var(--color-electric) 30%, transparent); outline-offset: 0; border-color: var(--color-electric); }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+  .link { @apply font-semibold text-electric-dark underline decoration-electric/30 underline-offset-4 hover:decoration-electric; }
+  .skeleton { @apply animate-pulse rounded-xl bg-line/70; }
+}
+
+/* Printer illustration: the sheet feeds out of the slot, rests, then repeats. */
+@keyframes feed { 0% { transform: translateY(-78%); } 45%, 94% { transform: translateY(0); } 100% { transform: translateY(0); opacity: 0; } }
+@keyframes trace { to { stroke-dashoffset: -240; } }
+@keyframes drop { 0% { transform: translateY(-14px); opacity: 0; } 25% { opacity: 1; } 80%, 100% { transform: translateY(34px); opacity: 0; } }
+@keyframes seat { 0%, 15% { transform: translateY(-26px); } 45%, 85% { transform: translateY(0); } 100% { transform: translateY(-26px); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(58px); } }
+@keyframes blink { 50% { opacity: .15; } }
+.a-feed { animation: feed 5s cubic-bezier(.3, .1, .3, 1) infinite; }
+.a-trace { stroke-dasharray: 26 214; animation: trace 5s linear infinite; }
+.a-drop { animation: drop 2.4s ease-in infinite; }
+.a-seat { animation: seat 4.5s ease-in-out infinite; }
+.a-spin { animation: spin-slow 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+.a-scan { animation: scan 4s ease-in-out infinite; }
+.a-blink { animation: blink 1.6s step-end infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  main { padding: 0 !important; }
+}

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer World Bhind | Epson Authorised Service Centre & Printer Store</title>
+<meta name="claude:search" content="Demo website for Computer World, a printer shop and Epson service centre in Bhind, Madhya Pradesh. Visitors browse services and EcoTank printers, try booking an appointment, look up or cancel it, and open Epson support links. Blue and white shop landing page.">
+<meta name="description" content="Computer World, Bhind (M.P.) – Epson Authorised Service Centre on Gwalior Road and Epson Certified Channel Partner at Nawada Bhag. Book a printer repair appointment online.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo"><b>Demo website.</b> Bookings made here do not reach the shop. To book for real, call the branch.</div>
+<div class="topbar">
+  <div class="wrap">
+    <span>📍 Bhind, Madhya Pradesh – 477001</span>
+    <span>Epson Toll-free: <a href="tel:1800123001600">1800 123 001 600</a></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="brand">
+      <span class="logo">CW</span>
+      <span><strong>Computer World</strong><small>Bhind · Printers · Computers · Service</small></span>
+    </a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#products">Printers</a>
+      <a href="#epson">Epson Support</a>
+      <a href="#branches">Branches</a>
+      <a href="#track">My Booking</a>
+      <a href="#book" class="btn btn-sm">Book Appointment</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="pill">✔ Epson Authorised Service Centre</span>
+      <h1>Printer stopped working?<br><span>We'll fix it – the Epson way.</span></h1>
+      <p class="lead">Computer World, Bhind is your local <b>Epson Authorised Service Centre</b> and <b>Epson Certified Channel Partner</b>. Get help with repairs, ink and new EcoTank printers.</p>
+      <p class="hindi">प्रिंटर रिपेयर, इंक रिफिल, नया प्रिंटर – सब एक ही जगह।</p>
+      <div class="cta">
+        <a href="#book" class="btn">📅 Book Service Appointment</a>
+        <a href="https://wa.me/919907070513?text=Hello%20Computer%20World%2C%20I%20need%20help%20with%20my%20printer" target="_blank" class="btn btn-ghost">💬 WhatsApp Us</a>
+      </div>
+      <ul class="stats">
+        <li><b>2</b><span>Branches in Bhind</span></li>
+        <li><b>30</b><span>Days of advance booking</span></li>
+        <li><b>6</b><span>Days a week (store)</span></li>
+      </ul>
+    </div>
+    <div class="hero-card">
+      <img src="images/l6460.jpg" alt="Epson EcoTank L6460 printer">
+      <div class="hero-badge">
+        <b>Today</b>
+        <span id="openStatus">Checking hours…</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="section">
+  <div class="wrap">
+    <h2 class="title">Our Services</h2>
+    <p class="sub">Sample service list – to be confirmed by the shop.</p>
+    <div class="grid g3">
+      <div class="card svc"><div class="ico">🛠️</div><h3>Printer Repair</h3><p>Diagnosis and repair of Epson printers, in and out of warranty.</p></div>
+      <div class="card svc"><div class="ico">💧</div><h3>Ink Refill & Head Cleaning</h3><p>Ink refills, nozzle cleaning, print-head alignment and print-quality fixes.</p></div>
+      <div class="card svc"><div class="ico">📦</div><h3>Installation & Demo</h3><p>New printer installation, Wi-Fi setup, driver installation and a usage demo.</p></div>
+      <div class="card svc"><div class="ico">🛡️</div><h3>Warranty & Registration</h3><p>Help with product registration, warranty checks and warranty claims.</p></div>
+      <div class="card svc"><div class="ico">🖨️</div><h3>Scanner & Projector</h3><p>Service for Epson scanners and projectors.</p></div>
+      <div class="card svc"><div class="ico">💻</div><h3>Computer & Laptop</h3><p>Sales, upgrades, OS installation, virus removal and general hardware repair.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section id="book" class="section alt">
+  <div class="wrap book-in">
+    <div class="book-info">
+      <h2 class="title left">Book a Service Appointment</h2>
+      <p class="sub left">Pick a branch, a date and a time slot to see how online booking would work.</p>
+      <ol class="steps">
+        <li><b>Fill the form</b> – tell us about your device & problem.</li>
+        <li><b>Get your Booking ID</b> – save it or send it on WhatsApp.</li>
+        <li><b>Visit the shop</b> at your chosen slot.</li>
+      </ol>
+      <div class="note">
+        <b>For official Epson warranty jobs</b> register the request directly with Epson:
+        <a href="https://customer.epson.co.in/p/service-request" target="_blank">Book on Epson's website ↗</a>
+      </div>
+    </div>
+
+    <form id="bookingForm" class="card form" novalidate>
+      <div class="row">
+        <label>Full name*<input name="name" required placeholder="e.g. Rahul Sharma"></label>
+        <label>Mobile number*<input name="phone" required inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></label>
+      </div>
+      <div class="row">
+        <label>Branch*
+          <select name="branch" required>
+            <option value="service">Service Centre – Gwalior Road</option>
+            <option value="store">Store – Nawada Bhag, Ater Road</option>
+          </select>
+        </label>
+        <label>Service type*
+          <select name="service" required>
+            <option>Printer repair</option>
+            <option>Ink refill / head cleaning</option>
+            <option>New printer installation</option>
+            <option>Warranty claim</option>
+            <option>Scanner / projector service</option>
+            <option>Computer / laptop repair</option>
+            <option>Buy a new printer (demo)</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Device / model<input name="model" placeholder="e.g. Epson L3250"></label>
+        <label>Under warranty?
+          <select name="warranty"><option>Not sure</option><option>Yes</option><option>No</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Preferred date*<input type="date" name="date" required></label>
+        <label>Time slot*<select name="slot" required></select></label>
+      </div>
+      <label>Describe the problem<textarea name="issue" rows="3" placeholder="e.g. Paper jam, lines in print, red light blinking…"></textarea></label>
+      <label class="check"><input type="checkbox" name="pickup"> I need home pickup / on-site visit (if available)</label>
+      <p class="err" id="formErr"></p>
+      <button class="btn full" type="submit">Confirm Appointment</button>
+      <p class="tiny">Demo website: bookings are saved only in this browser. Closed on Mondays.</p>
+    </form>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="products" class="section">
+  <div class="wrap">
+    <h2 class="title">Epson EcoTank Printers</h2>
+    <p class="sub">Ultra-low cost printing. Ask the store about price and availability.</p>
+    <div class="tabs">
+      <button class="tab active" data-f="all">All</button>
+      <button class="tab" data-f="colour">Colour</button>
+      <button class="tab" data-f="mono">Monochrome</button>
+      <button class="tab" data-f="a3">A3</button>
+    </div>
+    <div class="grid g4" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- Epson support -->
+<section id="epson" class="section alt">
+  <div class="wrap">
+    <h2 class="title">Epson Official Support – Quick Links</h2>
+    <p class="sub">Official Epson India pages and contacts.</p>
+    <div class="grid g3">
+      <a class="card link-card" target="_blank" href="https://epsoncertifiedpartner.epson.co.in/Service/epson-authorised-service-centre-computer-world-printing-equipment-and-supplies-gwalior-road-bhind-361473/Home"><h3>🏷️ Our Epson Service Centre page</h3><p>Official listing of Computer World, Gwalior Road on Epson's partner site.</p><span>Open ↗</span></a>
+      <a class="card link-card" target="_blank" href="https://epsoncertifiedpartner.epson.co.in/epson-certified-channel-partner-computer-world-computer-world-printing-equipment-and-supplies-nawada-bhag-bhind-565934/Home"><h3>🏪 Our Epson Store page</h3><p>Epson Certified Channel Partner listing – Nawada Bhag.</p><span>Open ↗</span></a>
+      <a class="card link-card" target="_blank" href="https://customer.epson.co.in/p/service-request"><h3>📅 Book service on Epson</h3><p>Register a service request directly with Epson India.</p><span>Open ↗</span></a>
+      <a class="card link-card" target="_blank" href="https://www.epson.co.in/Support"><h3>🧾 Drivers, manuals & warranty</h3><p>Download drivers, user guides and check warranty on Epson India.</p><span>Open ↗</span></a>
+      <a class="card link-card" target="_blank" href="https://epsonshop.co.in/?utm_source=dealer_locator&utm_medium=brand_website"><h3>🛒 Epson online shop</h3><p>Epson India's online store.</p><span>Open ↗</span></a>
+      <a class="card link-card" href="tel:+919640000333"><h3>💬 Epson WhatsApp support</h3><p>Give a missed call to <b>+91 96400 00333</b>, then reply “Hi” to the chat link from CP-EPSERV.</p><span>Call ↗</span></a>
+    </div>
+    <div class="faq">
+      <h3>Quick fixes before you visit</h3>
+      <details><summary>Prints have lines or missing colours</summary><p>Run <i>Nozzle Check</i> and then <i>Head Cleaning</i> from the printer's maintenance menu (or driver utility). Repeat max 2 times, then let it rest 6 hours. Still bad? Book a head-cleaning service.</p></details>
+      <details><summary>Paper jam / paper not feeding</summary><p>Switch off, gently pull the paper in the direction of feed, use only 70–80 GSM dry paper, and don't overload the tray.</p></details>
+      <details><summary>Red lights blinking alternately</summary><p>This can mean the waste ink pad is full, among other faults. Check the message on your computer and book a service visit.</p></details>
+      <details><summary>Printer not detected on computer / Wi-Fi</summary><p>Reinstall the latest driver from Epson's support site, restart the router and printer, and use the Epson Smart Panel app for Wi-Fi setup.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Track -->
+<section id="track" class="section">
+  <div class="wrap narrow">
+    <h2 class="title">Check My Booking</h2>
+    <p class="sub">Enter your Booking ID or mobile number.</p>
+    <form id="trackForm" class="track">
+      <input id="trackInput" placeholder="CW-XXXXXX or 10-digit mobile">
+      <button class="btn">Search</button>
+    </form>
+    <div id="trackResult"></div>
+  </div>
+</section>
+
+<!-- Branches -->
+<section id="branches" class="section alt">
+  <div class="wrap">
+    <h2 class="title">Visit Us in Bhind</h2>
+    <div class="grid g2">
+      <div class="card branch">
+        <span class="pill">Epson Authorised Service Centre</span>
+        <h3>Computer World – Gwalior Road</h3>
+        <p>Shop No 4, Gwalior Road, In front of Govt. Hospital, Bhind (M.P.) – 477001</p>
+        <p>📞 <a href="tel:+919513445311">+91 95134 45311</a><br>✉️ <a href="mailto:computerworldbhind@gmail.com">computerworldbhind@gmail.com</a></p>
+        <a class="btn btn-sm" target="_blank" href="https://maps.google.com/maps?cid=5282672005469116753">Get Directions</a>
+      </div>
+      <div class="card branch">
+        <span class="pill">Epson Certified Channel Partner</span>
+        <h3>Computer World – Nawada Bhag</h3>
+        <p>No 1, Ater Road, Behind Shree Bade Hanuman Mandir, Nawada Bhag, Bhind (M.P.) – 477001</p>
+        <p>📞 <a href="tel:+919907070513">+91 99070 70513</a><br>🕥 Tue – Sun: 10:30 AM – 8:30 PM · Monday closed</p>
+        <a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/place/26.571377,78.782448">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div><b>Computer World, Bhind</b><br>Epson Authorised Service Centre & Certified Channel Partner</div>
+    <div><a href="#book">Book Appointment</a> · <a href="#track">Check Booking</a> · <a href="admin.html">Staff Login (demo)</a></div>
+    <div class="tiny">Epson and EcoTank are trademarks of Seiko Epson Corporation. Product images © Epson. Demo website.</div>
+  </div>
+</footer>
+
+<!-- Confirmation modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="tick">✓</div>
+    <h3>Demo booking saved</h3>
+    <p>The shop has not been notified.</p>
+    <p>Your Booking ID</p>
+    <div class="bid" id="bid"></div>
+    <div id="bsummary" class="bsummary"></div>
+    <div class="cta center">
+      <a id="waLink" class="btn" target="_blank">Send on WhatsApp</a>
+      <button class="btn btn-ghost" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<a class="float-wa" href="https://wa.me/919907070513" target="_blank" aria-label="WhatsApp">💬</a>
+
+<script src="app.js"></script>
+</body>
+</html>

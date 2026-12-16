@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Dashboard | Computer World Bhind</title>
+<meta name="claude:search" content="Demo staff dashboard for a printer service shop: lists sample appointments with filters, status changes and customer messages. Data stays in the viewer's own browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="background:var(--bg)">
+<div class="demo"><b>Demo website.</b> Bookings made here do not reach the shop. To book for real, call the branch.</div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand"><span class="logo">CW</span><span><strong>Computer World</strong><small>Staff dashboard (demo)</small></span></a>
+    <a href="index.html" class="btn btn-sm btn-ghost">← Back to website</a>
+  </div>
+</header>
+
+<main class="section" style="padding-top:36px">
+  <div class="wrap">
+    <div id="lock" class="card narrow" style="max-width:380px;margin:auto;text-align:center">
+      <h3>Staff Login</h3>
+      <p class="tiny" style="margin:6px 0 14px">Demo PIN: <b>1234</b> (a real site would use proper server login)</p>
+      <form id="pinForm" style="display:grid;gap:10px">
+        <input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN">
+        <button class="btn">Open dashboard</button>
+        <p class="err" id="pinErr"></p>
+      </form>
+    </div>
+
+    <div id="dash" hidden>
+      <div class="kpis" id="kpis"></div>
+      <div class="admin-top">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <select id="fBranch"><option value="">All branches</option><option value="service">Gwalior Road</option><option value="store">Nawada Bhag</option></select>
+          <select id="fStatus"><option value="">All status</option><option>Confirmed</option><option>In Progress</option><option>Ready</option><option>Completed</option><option>Cancelled</option></select>
+          <input type="date" id="fDate">
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-sm btn-ghost" id="seed">Add sample bookings</button>
+          <button class="btn btn-sm" id="csv">Copy as CSV</button>
+        </div>
+      </div>
+      <div class="card table-wrap" style="padding:0;overflow:auto">
+        <table>
+          <thead><tr><th>ID</th><th>Date / Slot</th><th>Customer</th><th>Branch</th><th>Service</th><th>Problem</th><th>Status</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const KEY='cw_bookings', STATUSES=['Confirmed','In Progress','Ready','Completed','Cancelled'];
+const BR={service:'Gwalior Road',store:'Nawada Bhag'}, PH={service:'919513445311',store:'919907070513'};
+const load=()=>JSON.parse(localStorage.getItem(KEY)||'[]'), save=b=>localStorage.setItem(KEY,JSON.stringify(b));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+$('pinForm').onsubmit=e=>{e.preventDefault(); if($('pin').value==='1234'){sessionStorage.cwAdmin=1; open();} else $('pinErr').textContent='Wrong PIN';};
+function open(){ $('lock').hidden=true; $('dash').hidden=false; render(); }
+if(sessionStorage.cwAdmin) open();
+
+function render(){
+  const all=load(), today=new Date().toLocaleDateString('en-CA');
+  $('kpis').innerHTML=[
+    ['Total bookings',all.length],
+    ["Today's appointments",all.filter(b=>b.date===today&&b.status!=='Cancelled').length],
+    ['Pending / in progress',all.filter(b=>['Confirmed','In Progress'].includes(b.status)).length],
+    ['Ready for pickup',all.filter(b=>b.status==='Ready').length]
+  ].map(([l,v])=>`<div class="card"><b>${v}</b><span class="tiny">${l}</span></div>`).join('');
+  const list=all.filter(b=>(!$('fBranch').value||b.branch===$('fBranch').value)&&(!$('fStatus').value||b.status===$('fStatus').value)&&(!$('fDate').value||b.date===$('fDate').value))
+    .sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot));
+  $('rows').innerHTML=list.length?list.map(b=>`<tr>
+    <td><b>${b.id}</b></td><td>${b.date}<br>${b.slot}</td>
+    <td>${esc(b.name)}<br><a href="tel:+91${b.phone}">${b.phone}</a>${b.pickup?'<br><span class="pill">Pickup</span>':''}</td>
+    <td>${BR[b.branch]}</td><td>${esc(b.service)}<br><span class="tiny">${esc(b.model)} · Warranty: ${esc(b.warranty)}</span></td>
+    <td style="max-width:220px">${esc(b.issue)||'-'}</td>
+    <td><select data-id="${b.id}">${STATUSES.map(s=>`<option ${s===b.status?'selected':''}>${s}</option>`).join('')}</select></td>
+    <td><a class="btn btn-sm" target="_blank" href="https://wa.me/91${b.phone}?text=${encodeURIComponent(`Namaste ${b.name}, Computer World Bhind: your booking ${b.id} is now "${b.status}".`)}">Notify</a></td>
+  </tr>`).join(''):'<tr><td colspan="8" style="text-align:center;padding:30px">No bookings yet.</td></tr>';
+}
+$('rows').onchange=e=>{const id=e.target.dataset.id; if(!id)return; const all=load(); all.find(b=>b.id===id).status=e.target.value; save(all); render();};
+['fBranch','fStatus','fDate'].forEach(i=>$(i).onchange=render);
+$('csv').onclick=()=>{
+  const all=load(), cols=['id','date','slot','name','phone','branch','service','model','warranty','issue','pickup','status','created'];
+  const csv=[cols.join(','),...all.map(b=>cols.map(c=>`"${String(b[c]??'').replace(/"/g,'""')}"`).join(','))].join('\n');
+  navigator.clipboard.writeText(csv).then(()=>$('csv').textContent='Copied',()=>$('csv').textContent='Copy blocked');
+};
+$('seed').onclick=()=>{
+  const d=new Date(), iso=x=>{const t=new Date(d);t.setDate(t.getDate()+x);return t.toLocaleDateString('en-CA')};
+  const s=[['Rahul Sharma','9826012345','service','Printer repair','Epson L3250','Lines in print','Confirmed',0,'11:30'],
+    ['Priya Tomar','9893054321','service','Warranty claim','Epson L4260','Red lights blinking','In Progress',0,'14:30'],
+    ['Amit Bhadoria','9754098765','store','Buy a new printer (demo)','','Want A3 colour printer','Confirmed',1,'16:30'],
+    ['Sunita Jain','9425011223','service','Ink refill / head cleaning','Epson L130','Faded colours','Ready',-1,'12:30']];
+  const all=load(); s.forEach(([name,phone,branch,service,model,issue,status,off,slot])=>all.push({id:'CW-'+Math.random().toString(36).slice(2,8).toUpperCase(),name,phone,branch,service,model,warranty:'Not sure',date:iso(off),slot,issue,pickup:false,status,created:new Date().toISOString()}));
+  save(all); render();
+};
+</script>
+</body>
+</html>
