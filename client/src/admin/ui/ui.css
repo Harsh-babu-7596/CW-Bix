@@ -1,0 +1,26 @@
+@reference "../../styles/index.css";
+
+.admin-card { @apply rounded-2xl border border-line bg-white p-4 sm:p-5; }
+.admin-card__head { @apply mb-3 flex flex-wrap items-center justify-between gap-2; }
+.admin-card__title { @apply text-lg font-semibold; }
+
+.admin-field { @apply grid min-w-0 gap-1 text-[0.95rem] font-medium; }
+.admin-field--narrow { @apply max-w-56; }
+
+.admin-error { @apply font-semibold text-danger; }
+.admin-loading { @apply grid gap-3; }
+.admin-loading__line { @apply h-8; }
+.admin-loading__block { @apply h-24; }
+
+.admin-message { @apply text-[0.95rem] font-semibold; }
+.admin-message--ok { @apply text-emerald-700; }
+.admin-message--error { @apply text-danger; }
+
+/* Status pills */
+.badge { @apply inline-block whitespace-nowrap rounded-full bg-violet-100 px-2.5 py-0.5 text-sm font-semibold text-violet-900; }
+.badge--requested { @apply bg-amber-100 text-amber-900; }
+.badge--confirmed { @apply bg-blue-100 text-blue-900; }
+.badge--awaiting_approval { @apply bg-orange-100 text-orange-900; }
+.badge--ready { @apply bg-emerald-100 text-emerald-900; }
+.badge--completed { @apply bg-slate-200 text-slate-800; }
+.badge--cancelled { @apply bg-red-100 text-red-900; }

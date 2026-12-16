@@ -1,0 +1,8 @@
+@reference "../../styles/index.css";
+
+.location__details { @apply mt-4 space-y-3; }
+.location__row { @apply flex gap-3; }
+.location__icon { @apply mt-1 shrink-0 opacity-70; }
+.location__phone { @apply font-semibold underline-offset-4 hover:underline; }
+.location__phone-note { @apply block text-[0.95rem] font-normal opacity-80; }
+.location__directions { @apply mt-5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4; }

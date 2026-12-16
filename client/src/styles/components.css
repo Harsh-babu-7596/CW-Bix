@@ -1,0 +1,23 @@
+/* Small building blocks shared by every page. Use them as class names in JSX. */
+@layer components {
+  /* Page-width container with side padding */
+  .wrap { @apply mx-auto w-full max-w-[77rem] px-5 sm:px-8; }
+  /* Vertical spacing of a full-width section */
+  .band { @apply py-18 md:py-28; }
+
+  /* Buttons: .btn plus one look */
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-center font-semibold leading-snug transition-colors duration-200; }
+  .btn-primary { @apply bg-electric text-white hover:bg-electric-dark; }
+  .btn-light { @apply bg-white text-navy hover:bg-[#dfe9ff]; }
+  .btn-line { @apply border border-line text-ink hover:border-ink; }
+  .btn-line-dark { @apply border border-white/35 text-white hover:border-white hover:bg-white/10; }
+
+  /* Text inputs, selects and text areas (added automatically by <Field>) */
+  .field { @apply min-h-12 w-full rounded-xl border border-field-border bg-white px-4 py-2.5 text-base text-ink placeholder:text-[#66748c]; }
+  .field:focus { outline: 3px solid color-mix(in srgb, var(--color-electric) 30%, transparent); outline-offset: 0; border-color: var(--color-electric); }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+
+  .link { @apply font-semibold text-electric-dark underline decoration-electric/30 underline-offset-4 hover:decoration-electric; }
+  /* Grey placeholder block shown while something loads */
+  .skeleton { @apply animate-pulse rounded-xl bg-line/70; }
+}

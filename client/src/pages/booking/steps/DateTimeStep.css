@@ -1,0 +1,12 @@
+@reference "../../../styles/index.css";
+
+.date-step { @apply space-y-8; }
+.date-step__label { @apply mb-2 font-semibold; }
+.date-step__chosen { @apply font-normal text-muted; }
+/* Horizontally scrolling strip of days */
+.date-step__days { @apply -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pt-1 pb-3; }
+.date-step__weekday,
+.date-step__month { @apply block text-sm font-medium; }
+.date-step__day { @apply block text-2xl; }
+.date-step__error { @apply text-[0.95rem] text-danger; }
+.date-step__error--time { @apply mt-2; }

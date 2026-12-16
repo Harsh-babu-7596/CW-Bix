@@ -1,0 +1,6 @@
+@reference "../../styles/index.css";
+
+.login { @apply grid min-h-dvh place-items-center bg-mist p-4; }
+.login__form { @apply grid w-full max-w-sm gap-4 rounded-2xl bg-white p-6 shadow-sm; }
+.login__title { @apply text-2xl; }
+.login__back { @apply text-center text-[0.95rem]; }

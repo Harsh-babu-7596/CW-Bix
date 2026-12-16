@@ -1,0 +1,4 @@
+@reference "../../styles/index.css";
+
+.logo { @apply flex items-center gap-2 text-base min-[360px]:text-lg font-semibold tracking-tight whitespace-nowrap text-white sm:text-xl [font-stretch:112%]; }
+.logo__mark { @apply h-7 w-8 shrink-0; }

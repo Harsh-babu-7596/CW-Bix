@@ -1,0 +1,3 @@
+@reference "../../styles/index.css";
+
+.settings__note { @apply mt-3 text-[0.95rem] text-muted; }

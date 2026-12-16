@@ -1,0 +1,34 @@
+@reference "../../styles/index.css";
+
+.services__title { @apply max-w-[20ch]; }
+.services__grid { @apply mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-12; }
+
+.service-card { @apply rounded-panel; }
+
+/* Colours */
+.service-card--sky { @apply bg-sky; }
+.service-card--mist { @apply bg-mist; }
+.service-card--blue { @apply bg-electric text-white; }
+.service-card--graphite { @apply bg-graphite text-white; }
+.service-card--navy { @apply bg-navy-2 text-white; }
+
+/* Width: wide cards span both tablet columns; desktop width comes from --span-N (kept after --wide on purpose) */
+.service-card--wide { @apply sm:col-span-2; }
+.service-card--span-4 { @apply lg:col-span-4; }
+.service-card--span-5 { @apply lg:col-span-5; }
+.service-card--span-7 { @apply lg:col-span-7; }
+.service-card--span-12 { @apply lg:col-span-12; }
+
+.service-card__body { @apply flex h-full flex-col gap-6 p-7; }
+.service-card__art { @apply h-32 w-full sm:h-40; }
+.service-card__content { @apply flex flex-1 flex-col; }
+.service-card__title { @apply text-2xl; }
+.service-card__text { @apply mt-2.5 max-w-[46ch] text-muted; }
+.service-card__actions { @apply mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6; }
+.service-card__book { @apply min-h-11; }
+.service-card__ask { @apply inline-flex min-h-11 items-center font-semibold underline underline-offset-4; }
+
+/* Wide cards: picture on the right of the text from tablet size up */
+.service-card--wide .service-card__body { @apply sm:flex-row-reverse sm:items-center sm:gap-10 sm:p-9; }
+.service-card--wide .service-card__art { @apply h-32 w-auto shrink-0 sm:h-48 sm:w-[42%]; }
+.service-card--dark .service-card__text { @apply text-white; }

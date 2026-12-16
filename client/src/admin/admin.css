@@ -1,0 +1,38 @@
+/*
+ * Shared look of the admin area: page layout, form controls, buttons and form grids.
+ * Screen-specific styles sit next to each screen's .tsx file.
+ */
+@reference "../styles/index.css";
+
+/* Page frame */
+.admin-page { @apply grid gap-4; }
+.admin-page__head { @apply flex flex-wrap items-center justify-between gap-3; }
+.admin-page__head--align-bottom { @apply items-end; }
+.admin-page__title { @apply text-3xl; }
+.admin-muted { @apply text-muted; }
+
+/* Inputs, selects and text areas */
+.admin-input { @apply min-h-11 w-full min-w-0 rounded-lg border border-field-border bg-white px-3 py-2 text-base; }
+
+/* Buttons: .admin-btn plus one look */
+.admin-btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 font-semibold transition-colors disabled:opacity-60; }
+.admin-btn--primary { @apply bg-electric text-white hover:bg-electric-dark; }
+.admin-btn--line { @apply border border-line bg-white hover:border-ink; }
+.admin-btn--danger { @apply border border-red-300 bg-white text-danger hover:bg-red-50; }
+.admin-btn--fit { @apply w-fit; }
+
+/* Form grids: one column on phones, 2 or 3 from tablet width. .admin-span-all takes a whole row. */
+.admin-form { @apply grid gap-3; }
+.admin-form--2 { @apply sm:grid-cols-2; }
+.admin-form--3 { @apply sm:grid-cols-3; }
+.admin-span-all { @apply sm:col-span-full; }
+
+.admin-check { @apply flex items-center gap-2; }             /* checkbox with its label */
+.admin-save-row { @apply flex items-center gap-3; }          /* Save button and its message */
+.admin-actions { @apply flex flex-wrap items-center gap-2; } /* buttons and a message in one row */
+.admin-buttons { @apply flex flex-wrap gap-2; }              /* a group of buttons in a page or card header */
+.admin-buttons--nowrap { @apply flex-nowrap; }
+.admin-list { @apply divide-y divide-line; }                 /* list with lines between items */
+
+/* Shown for a moment while the session is checked */
+.admin-checking { @apply grid min-h-dvh place-items-center; }

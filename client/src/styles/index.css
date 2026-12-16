@@ -1,0 +1,18 @@
+/*
+ * Entry point for all styles. Order matters only for these global files;
+ * each component's own CSS sits next to its .tsx file and is imported by it.
+ *
+ *   theme.css       colours, fonts, radii (design tokens, usable as Tailwind classes and CSS variables)
+ *   base.css        element defaults: body, headings, focus ring
+ *   components.css  small building blocks used everywhere: .wrap, .band, .btn, .field, .link, .skeleton
+ *   animations.css  keyframes for the illustrations (.a-feed, .a-trace, ...)
+ *   print.css       what to hide when printing a booking confirmation
+ */
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/anek-devanagari/wght.css";
+@import "tailwindcss";
+@import "./theme.css";
+@import "./base.css";
+@import "./components.css";
+@import "./animations.css";
+@import "./print.css";

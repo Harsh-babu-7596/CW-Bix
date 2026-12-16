@@ -1,0 +1,12 @@
+@reference "../../styles/index.css";
+
+.appointment-filters { @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-5; }
+.appointment-filters__search { @apply lg:col-span-2; }
+.appointment-filters__dates { @apply grid grid-cols-2 gap-2; }
+
+/* Date | customer and device | status; stacked on phones */
+.appointment-row { @apply grid gap-1 py-3 hover:bg-mist sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4; }
+.appointment-row__strong { @apply block font-semibold; }
+.appointment-row__phone { @apply font-normal text-muted; }
+
+.pager { @apply mt-4 flex items-center justify-between; }

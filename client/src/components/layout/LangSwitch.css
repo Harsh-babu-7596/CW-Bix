@@ -1,0 +1,5 @@
+@reference "../../styles/index.css";
+
+.lang-switch { @apply flex rounded-full border border-white/30 p-0.5 text-sm font-semibold; }
+.lang-switch__option { @apply min-h-9 min-w-9 rounded-full px-1.5 text-white hover:bg-white/10 sm:min-w-10 sm:px-2.5; }
+.lang-switch__option[aria-pressed="true"] { @apply bg-white text-navy; }

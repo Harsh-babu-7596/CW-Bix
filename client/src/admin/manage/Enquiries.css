@@ -1,0 +1,6 @@
+@reference "../../styles/index.css";
+
+.enquiry { @apply flex flex-wrap items-start justify-between gap-3; }
+.enquiry__from { @apply font-semibold; }
+.enquiry__meta { @apply text-sm text-muted; }
+.enquiry__message { @apply mt-2 whitespace-pre-wrap; }

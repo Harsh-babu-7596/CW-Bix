@@ -1,0 +1,19 @@
+/*
+ * Movement for the SVG illustrations in components/art. Add the class to an SVG element.
+ * Everything here stops for visitors who ask for reduced motion (see base.css).
+ */
+@keyframes feed { 0% { transform: translateY(-78%); } 45%, 94% { transform: translateY(0); } 100% { transform: translateY(0); opacity: 0; } }
+@keyframes trace { to { stroke-dashoffset: -240; } }
+@keyframes drop { 0% { transform: translateY(-14px); opacity: 0; } 25% { opacity: 1; } 80%, 100% { transform: translateY(34px); opacity: 0; } }
+@keyframes seat { 0%, 15% { transform: translateY(-26px); } 45%, 85% { transform: translateY(0); } 100% { transform: translateY(-26px); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(58px); } }
+@keyframes blink { 50% { opacity: .15; } }
+
+.a-feed { animation: feed 5s cubic-bezier(.3, .1, .3, 1) infinite; }      /* paper coming out of a printer */
+.a-trace { stroke-dasharray: 26 214; animation: trace 5s linear infinite; } /* pulse running along a line */
+.a-drop { animation: drop 2.4s ease-in infinite; }                           /* falling ink drop */
+.a-seat { animation: seat 4.5s ease-in-out infinite; }                       /* RAM stick pressed into place */
+.a-spin { animation: spin-slow 9s linear infinite; transform-box: fill-box; transform-origin: center; } /* fan */
+.a-scan { animation: scan 4s ease-in-out infinite; }                         /* scan line on a screen */
+.a-blink { animation: blink 1.6s step-end infinite; }                        /* status light, cursor */

@@ -35,6 +35,9 @@ export const patch = <T,>(p: string, b: unknown) => req<T>('PATCH', p, b);
 export const put = <T,>(p: string, b: unknown) => req<T>('PUT', p, b);
 export const del = <T,>(p: string) => req<T>('DELETE', p);
 
+/** What /session and /login return. */
+export interface Session { username: string; csrfToken: string; expiresAt: string }
+
 export interface Row {
   id: number; reference: string; status: string; source: string; deviceType: string; brand: string; model: string | null; warranty: string;
   name: string; phone: string; centre: string; service: string; serviceName: string; date: string; time: string;

@@ -1,0 +1,26 @@
+@reference "../../styles/index.css";
+
+.track-result { @apply mt-12; }
+.track-result__label { @apply text-muted; }
+.track-result__status { @apply mt-1 outline-none; }
+.track-result__device { @apply mt-4 text-lg; }
+.track-result__when { @apply text-muted; }
+.track-result__estimate { @apply mt-3 text-lg font-semibold; }
+.track-result__columns { @apply mt-10 grid gap-12 md:grid-cols-2; }
+.track-result__cancelled { @apply space-y-4; }
+.track-result__again { @apply mt-10; }
+
+/* Timeline: a dot per stage joined by a line; blue up to the current stage */
+.timeline-step { @apply relative flex gap-4 pb-6 last:pb-0; }
+.timeline-step__line { @apply absolute top-8 bottom-0 left-[0.95rem] w-0.5 bg-line; }
+.timeline-step__line.is-filled { @apply bg-electric; }
+.timeline-step__dot { @apply grid size-8 shrink-0 place-items-center rounded-full border-2 border-line; }
+.timeline-step.is-now .timeline-step__dot { @apply border-[3px] border-electric; }
+.timeline-step.is-done .timeline-step__dot { @apply border-0 bg-electric text-white; } /* after .is-now on purpose */
+.timeline-step.is-todo .timeline-step__name { @apply text-muted; }
+.timeline-step.is-now .timeline-step__name { @apply text-lg font-semibold; }
+
+.track-updates { @apply mt-3; }
+.track-update { @apply border-t border-line py-3.5; }
+.track-update__status { @apply font-medium; }
+.track-update__time { @apply text-[0.95rem] text-muted; }

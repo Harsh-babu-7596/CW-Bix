@@ -1,9 +1,10 @@
+// Global styles first, so component styles (imported by each component) come after them.
+import './styles/index.css';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
 import { storedLang } from './i18n';
-import './index.css';
 
 const root = document.getElementById('root')!;
 const lang = storedLang();

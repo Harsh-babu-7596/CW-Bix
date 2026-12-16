@@ -1,0 +1,13 @@
+@reference "../../styles/index.css";
+
+.slots { @apply grid grid-cols-3 gap-2 sm:grid-cols-5; }
+.slots__hint { @apply text-muted; }
+.slots__placeholder { @apply h-12; }
+/* A time that is already taken */
+.slots__full { @apply min-h-12 rounded-xl border border-dashed border-line bg-mist text-muted line-through; }
+.slots__notice { @apply rounded-2xl bg-mist p-5; }
+
+/* The server could not be reached */
+.slots__offline { @apply space-y-4 rounded-2xl bg-warning-bg p-5; }
+.slots__offline-title { @apply text-lg font-semibold; }
+.slots__retry { @apply min-h-11; }

@@ -1,0 +1,23 @@
+@reference "../../styles/index.css";
+
+.detail__back { @apply text-[0.95rem]; }
+.detail__title { @apply mt-1; }
+.detail__columns { @apply grid gap-4 lg:grid-cols-2; }
+.detail__side { @apply grid content-start gap-4; }
+.detail__long { @apply whitespace-pre-wrap; }
+
+/* Label column on the left, values on the right */
+.detail__facts { @apply grid grid-cols-[8rem_1fr] gap-x-3 gap-y-1.5; }
+.detail__facts dt { @apply text-muted; }
+
+.charges { @apply grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end; }
+.charges__message { @apply mt-2; }
+
+.history { @apply grid gap-2; }
+.history__item { @apply border-l-2 border-line pl-3; }
+.history__note { @apply mt-1; }
+
+.notes { @apply mb-3 grid gap-2; }
+.notes__item { @apply rounded-lg bg-mist p-3; }
+.notes__meta { @apply mt-1 text-sm text-muted; }
+.notes__form { @apply grid gap-2; }

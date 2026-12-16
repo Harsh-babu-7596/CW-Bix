@@ -1,0 +1,31 @@
+/*
+ * Design tokens. Each one becomes a CSS variable (var(--color-navy)) and a Tailwind class (bg-navy, text-navy).
+ * Change a colour here and it changes everywhere.
+ */
+@theme {
+  --font-sans: "Anek Latin Variable", "Anek Devanagari Variable", system-ui, sans-serif;
+
+  /* Brand blues and neutrals */
+  --color-navy: #0a1630;         /* header, footer, dark sections */
+  --color-navy-2: #12234a;
+  --color-ink: #10192b;          /* body text */
+  --color-muted: #51607a;        /* secondary text */
+  --color-graphite: #22262e;     /* HP page */
+  --color-graphite-2: #30353f;
+  --color-electric: #1c64f2;     /* primary actions */
+  --color-electric-dark: #1550cc;
+  --color-glow: #6ea8ff;         /* accents on dark backgrounds */
+  --color-mist: #eff3f9;         /* light section backgrounds */
+  --color-line: #d7dfeb;         /* borders and dividers */
+  --color-epson: #0b3fa0;        /* Epson page */
+  --color-danger: #b3261e;       /* errors */
+
+  /* Colours used in a few places that have no Tailwind name */
+  --color-sky: #dbe7ff;          /* pale blue panels */
+  --color-warning-bg: #fff3d6;   /* "something went wrong" boxes */
+  --color-field-border: #8391a8; /* form controls */
+  --color-whatsapp: #0b7a3e;
+  --color-whatsapp-dark: #096332;
+
+  --radius-panel: 1.75rem;       /* large rounded cards */
+}

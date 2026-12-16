@@ -1,0 +1,8 @@
+@reference "../../styles/index.css";
+
+.product-item { @apply py-3; }
+.product-item__row { @apply flex flex-wrap items-center gap-3; }
+.product-item__image { @apply size-14 rounded-lg bg-mist object-contain; }
+.product-item__info { @apply min-w-48 flex-1; }
+.product-item__name { @apply block font-semibold; }
+.product-item__hidden { @apply ml-2 text-sm font-normal text-danger; }

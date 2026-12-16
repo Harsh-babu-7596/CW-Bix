@@ -138,7 +138,7 @@ export function adminRoutes() {
         (SELECT COUNT(*) FROM repair_jobs j JOIN appointments a ON a.id = j.appointment_id WHERE a.status = 'completed' AND j.completed_at >= ?) AS completed_month,
         (SELECT COALESCE(SUM(j.final_charge), 0) FROM repair_jobs j JOIN appointments a ON a.id = j.appointment_id WHERE a.status = 'completed' AND j.completed_at >= ?) AS charged_month`,
     [today, ACTIVE, month, month]);
-    const upcoming = await query(`${LIST_SQL} WHERE s.slot_date >= ? AND a.status IN ('requested', 'confirmed') ORDER BY s.slot_date, s.slot_time LIMIT 8`, [today]);
+    const upcoming = await query(`${LIST_SQL} WHERE s.slot_date >= ? AND a.status IN ('requested', 'confirmed') ORDER BY s.slot_date, s.slot_time, a.id LIMIT 8`, [today]);
     ok(res, {
       today, kpis: {
         today: k.today, awaitingConfirmation: k.awaiting_confirmation, inWorkshop: k.in_workshop, awaitingApproval: k.awaiting_approval,

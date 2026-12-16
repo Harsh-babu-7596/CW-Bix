@@ -1,0 +1,7 @@
+@reference "../../../styles/index.css";
+
+/* Phones: label and value stacked, Edit on the right. Wider: three columns. */
+.review-row { @apply grid grid-cols-[1fr_auto] items-start gap-x-5 border-b border-line py-4 sm:grid-cols-[11rem_1fr_auto]; }
+.review-row__label { @apply text-muted max-sm:col-start-1; }
+.review-row__value { @apply font-medium break-words whitespace-pre-wrap max-sm:col-start-1; }
+.review-row__edit { @apply min-h-11 max-sm:col-start-2 max-sm:row-span-2 max-sm:row-start-1 sm:-mt-2; }

@@ -1,0 +1,10 @@
+@reference "../../styles/index.css";
+
+.crash { @apply grid min-h-[60vh] place-content-center gap-5 text-center; }
+.crash__text { @apply text-lg; }
+.crash__reload { @apply mx-auto; }
+
+.page-skeleton { @apply grid min-h-[70vh] content-start gap-6 py-20; }
+.page-skeleton__title { @apply h-14 w-3/4; }
+.page-skeleton__line { @apply h-6 w-1/2; }
+.page-skeleton__block { @apply h-72; }

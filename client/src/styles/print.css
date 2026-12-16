@@ -1,0 +1,5 @@
+/* Printing a booking confirmation: only the content, no site chrome. Add .no-print to hide anything else. */
+@media print {
+  header, footer, .no-print { display: none !important; }
+  main { padding: 0 !important; }
+}

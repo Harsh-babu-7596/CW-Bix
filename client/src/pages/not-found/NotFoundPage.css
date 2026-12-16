@@ -1,0 +1,6 @@
+@reference "../../styles/index.css";
+
+.not-found { @apply grid min-h-[70vh] content-center justify-items-center gap-5 py-16 text-center; }
+.not-found__art { @apply h-52; }
+.not-found__title { @apply text-[clamp(2rem,4vw,3rem)]; }
+.not-found__text { @apply text-muted; }

@@ -1,0 +1,23 @@
+@reference "../../styles/index.css";
+
+.brand-hero { @apply relative isolate overflow-hidden; }
+.brand-hero__grid { @apply grid min-h-[min(42rem,calc(100svh-4.5rem))] items-center gap-12 py-14 lg:grid-cols-2; }
+.brand-hero__eyebrow { @apply text-lg text-muted; }
+.brand-hero__title { @apply mt-3 text-[clamp(2.3rem,4.8vw,4rem)]; }
+.brand-hero__text { @apply mt-6 max-w-[42ch] text-xl text-muted; }
+.brand-hero__actions { @apply mt-8 flex flex-wrap gap-3; }
+.brand-hero__authorization { @apply mt-8 max-w-[46ch] text-[0.95rem] text-white/85; }
+.brand-hero__art { @apply h-80 w-full sm:h-96 lg:h-[28rem]; }
+
+/* Epson: blue background, ink strip along the bottom */
+.brand-hero--epson { @apply bg-epson text-white; }
+.brand-hero--epson .brand-hero__grid { @apply gap-8; }
+.brand-hero--epson .brand-hero__eyebrow,
+.brand-hero--epson .brand-hero__text { @apply text-white/90; }
+.brand-hero--epson .brand-hero__art { @apply h-72 sm:h-96 lg:h-[28rem]; }
+.brand-hero__inks { @apply flex h-3; }
+.brand-hero__ink { @apply flex-1; }
+
+/* HP: white page with a slanted graphite block behind the printer */
+.brand-hero--hp { @apply bg-white; }
+.brand-hero__slant { @apply absolute inset-0 -z-10 bg-graphite max-lg:top-1/2 max-lg:[clip-path:polygon(0_22%,100%_0,100%_100%,0_100%)] lg:left-1/2 lg:[clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]; }

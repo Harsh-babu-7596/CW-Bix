@@ -1,0 +1,6 @@
+@reference "../../../styles/index.css";
+
+.device-step { @apply space-y-7; }
+.device-step__grid { @apply grid gap-5 sm:grid-cols-2; }
+/* Greyed out when the brand is fixed (Epson, HP) */
+.device-step__brand:read-only { @apply bg-mist; }

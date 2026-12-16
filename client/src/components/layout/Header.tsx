@@ -1,0 +1,70 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { business } from '../../config/business';
+import { useLang } from '../../i18n';
+import { LangSwitch } from './LangSwitch';
+import { Logo } from './Logo';
+import { useBookingTarget } from './navigation';
+import './Header.css';
+
+/** Section links (/#...) are plain links; page links show which page is open. */
+function NavItem({ to, label, className }: { to: string; label: string; className: string }) {
+  if (to.includes('#') || to === '/') return <Link to={to} className={className}>{label}</Link>;
+  return <NavLink to={to} className={({ isActive }) => `${className}${isActive ? ' is-active' : ''}`}>{label}</NavLink>;
+}
+
+/** Sticky top bar. Below 1280 px the links move into a full-screen menu. */
+export function Header() {
+  const { t } = useLang();
+  const location = useLocation();
+  const book = useBookingTarget();
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  // Close the menu after navigating.
+  useEffect(() => setOpen(false), [location]);
+  // While the menu is open: no page scrolling behind it, and Escape closes it.
+  useEffect(() => {
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); toggle.current?.focus(); } };
+    document.body.style.overflow = 'hidden';
+    addEventListener('keydown', key);
+    return () => { document.body.style.overflow = ''; removeEventListener('keydown', key); };
+  }, [open]);
+
+  const links: [string, string][] = [
+    ['/', t.nav.home], ['/#products', t.nav.products], ['/#services', t.nav.services],
+    ['/epson-service-center', t.nav.epson], ['/hp-service-center', t.nav.hp], ['/#about', t.nav.about], ['/#contact', t.nav.contact],
+  ];
+
+  return (
+    <header className="site-header on-dark">
+      <div className="site-header__bar">
+        <Link to="/" aria-label={business.name}><Logo /></Link>
+        <nav aria-label="Main" className="site-header__nav">
+          {links.map(([to, label]) => <NavItem key={to} to={to} label={label} className="site-header__link" />)}
+        </nav>
+        <div className="site-header__actions">
+          <LangSwitch />
+          <Link to={book} className="btn btn-primary site-header__book">{t.nav.book}</Link>
+          <button ref={toggle} className="site-header__toggle" aria-expanded={open} aria-controls="mobile-menu"
+            aria-label={open ? t.nav.close : t.nav.menu} onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+      <AnimatePresence>
+        {open && (
+          <motion.nav id="mobile-menu" aria-label="Main" className="mobile-menu"
+            initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
+            {links.map(([to, label]) => <NavItem key={to} to={to} label={label} className="mobile-menu__link" />)}
+            <NavItem to="/track-service" label={t.nav.track} className="mobile-menu__link mobile-menu__link--last" />
+            <Link to={book} className="btn btn-primary mobile-menu__book">{t.nav.book}</Link>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

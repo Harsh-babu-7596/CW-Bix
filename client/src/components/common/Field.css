@@ -1,0 +1,6 @@
+@reference "../../styles/index.css";
+
+.form-field__label { @apply mb-1.5 block font-semibold; }
+.form-field__optional { @apply font-normal text-muted; }
+.form-field__hint { @apply mt-1.5 text-[0.95rem] text-muted; }
+.form-field__error { @apply mt-1.5 text-[0.95rem] text-danger; }

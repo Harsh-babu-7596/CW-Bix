@@ -53,9 +53,11 @@ removes CORS entirely and lets the admin cookie be `SameSite=Strict`.
 
 ```
 client/
+  src/styles/        global CSS: theme tokens, base, shared classes, animations, print
+  src/components/    layout (header, footer), common (forms, contact), art (illustrations, 3D wrapper), routing
+  src/pages/         one folder per page; each section or step in its own .tsx + .css (see docs/FRONTEND.md)
+  src/admin/         staff area: shell, dashboard, appointments, manage, shared ui and hooks
   src/config/        business.ts, services.ts — verified business facts used to prerender pages
-  src/pages/         Home, Brand (Epson/HP), Booking, Track, NotFound
-  src/admin/         AdminApp (shell, login, dashboard), Appointments, Manage, api.ts
   src/lib/           api.ts (public API contract), live.ts (/api/site), seo.ts
   scripts/prerender.mjs   writes dist/*.html, admin.html shell, robots.txt
 server/

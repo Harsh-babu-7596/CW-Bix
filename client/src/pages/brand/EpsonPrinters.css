@@ -1,0 +1,15 @@
+@reference "../../styles/index.css";
+
+.epson-printers { @apply bg-mist; }
+.epson-printers__intro { @apply mt-3 text-muted; }
+/* Swipeable row on phones, grid on desktop */
+.epson-printers__list { @apply mt-9 flex snap-x gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-4 lg:overflow-visible; }
+.epson-printers__credit { @apply mt-3 text-[0.95rem] text-muted; }
+
+.epson-printer { @apply w-60 shrink-0 snap-start rounded-3xl bg-white p-5 lg:w-auto; }
+.epson-printer__image { @apply mx-auto aspect-square w-full max-w-48 object-contain; }
+.epson-printer__image--empty { @apply rounded-2xl bg-mist; }
+.epson-printer__name { @apply mt-3 text-lg; }
+.epson-printer__does { @apply mt-1 text-[0.95rem] text-muted; }
+.epson-printer__price { @apply mt-1 font-semibold; }
+.epson-printer__ask { @apply mt-2 inline-flex min-h-11 items-center; }

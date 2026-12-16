@@ -1,0 +1,7 @@
+@reference "../../../styles/index.css";
+
+.details-step { @apply space-y-5; }
+.details-step__grid { @apply grid gap-5 sm:grid-cols-2; }
+.consent { @apply flex min-h-11 items-start gap-3 py-2; }
+.consent__box { @apply mt-1 size-5 shrink-0 accent-electric; }
+.consent__error { @apply text-[0.95rem] text-danger; }

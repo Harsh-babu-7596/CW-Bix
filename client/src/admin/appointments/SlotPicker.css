@@ -1,0 +1,7 @@
+@reference "../../styles/index.css";
+
+.slot-picker { @apply flex flex-wrap gap-2; }
+.slot-picker__slot { @apply min-h-11 rounded-lg border border-line bg-white px-3 text-[0.95rem]; }
+.slot-picker__slot.is-full { @apply border-red-300 bg-red-50; }
+.slot-picker__slot[aria-checked="true"] { @apply border-electric bg-electric text-white; }
+.slot-picker__count { @apply opacity-80; }

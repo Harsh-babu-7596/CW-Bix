@@ -10,6 +10,7 @@ Public website, online appointment booking, repair tracking and a staff admin ar
 
 How the parts fit together: [docs/SYSTEM-DESIGN.md](docs/SYSTEM-DESIGN.md).
 Tests, CI and automatic deployment: [docs/CI-CD.md](docs/CI-CD.md).
+Frontend folder layout and styling rules: [docs/FRONTEND.md](docs/FRONTEND.md).
 
 ---
 

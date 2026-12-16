@@ -1,0 +1,6 @@
+@reference "../../styles/index.css";
+
+.service-item { @apply flex flex-wrap items-center gap-3 py-3; }
+.service-item__info { @apply min-w-48 flex-1; }
+.service-item__name { @apply block font-semibold; }
+.service-item__centres { @apply block text-sm text-muted; }
