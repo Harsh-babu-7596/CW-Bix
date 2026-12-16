@@ -1,0 +1,28 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cw-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8090",
+        "--directory",
+        "C:/Users/harsh/Claude Code/CW-windows"
+      ],
+      "port": 8090
+    },
+    {
+      "name": "client-mock",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "client",
+        "run",
+        "dev:mock"
+      ],
+      "port": 5173
+    }
+  ]
+}
