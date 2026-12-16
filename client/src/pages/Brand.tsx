@@ -3,6 +3,7 @@ import { ArrowRight, Phone, ShieldQuestion } from 'lucide-react';
 import { bookingPath, business, centres, formatPhone, waLink } from '../config/business';
 import { epsonPrinters } from '../config/services';
 import { useLang } from '../i18n';
+import { useLiveSite } from '../lib/live';
 import { PrinterArt } from '../components/Art';
 import { Location, Reveal } from '../components/ui';
 
@@ -13,6 +14,11 @@ export default function Brand({ id }: { id: 'epson' | 'hp' }) {
   const { t, tr } = useLang();
   const c = centres[id], b = t.brand[id], epson = id === 'epson';
   const phone = c.phone ?? business.phone;
+  // Printers come from the admin's product list once the backend answers; the built-in list is the fallback.
+  const live = useLiveSite();
+  const printers = live
+    ? live.products.filter((p) => p.category === 'printers' && p.brand === 'Epson').map((p) => ({ key: String(p.id), name: p.name, img: p.image, does: p.description ? tr(p.description) : '', price: p.price }))
+    : epsonPrinters.map((p) => ({ key: p.model, name: `Epson ${p.model}`, img: `/images/products/${p.img}.webp`, does: p.does, price: null as number | null }));
 
   const heroText = (
     <div>
@@ -77,12 +83,13 @@ export default function Brand({ id }: { id: 'epson' | 'hp' }) {
           <div className="wrap">
             <h2>{t.brand.printersTitle}</h2>
             <p className="mt-3 text-muted">{t.brand.printersText}</p>
-            <ul className="mt-9 flex snap-x gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-5 lg:overflow-visible">
-              {epsonPrinters.map((p) => (
-                <li key={p.model} className="w-60 shrink-0 snap-start rounded-3xl bg-white p-5 lg:w-auto">
-                  <img src={`/images/products/${p.img}.webp`} alt={`Epson ${p.model}`} width="250" height="250" loading="lazy" className="mx-auto aspect-square w-full max-w-48 object-contain" />
-                  <h3 className="mt-3 text-lg">{p.model}</h3><p className="mt-1 text-[0.95rem] text-muted">{p.does}</p>
-                  <a href={waLink(`${t.products.msg} Epson ${p.model}`)} target="_blank" rel="noreferrer" aria-label={`${t.products.ask}: ${p.model}`} className="link mt-2 inline-flex min-h-11 items-center">{t.products.ask}</a>
+            <ul className="mt-9 flex snap-x gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-4 lg:overflow-visible">
+              {printers.map((p) => (
+                <li key={p.key} className="w-60 shrink-0 snap-start rounded-3xl bg-white p-5 lg:w-auto">
+                  {p.img ? <img src={p.img} alt={p.name} width="250" height="250" loading="lazy" className="mx-auto aspect-square w-full max-w-48 object-contain" /> : <div className="mx-auto aspect-square w-full max-w-48 rounded-2xl bg-mist" />}
+                  <h3 className="mt-3 text-lg">{p.name.replace(/^Epson /, '')}</h3><p className="mt-1 text-[0.95rem] text-muted">{p.does}</p>
+                  {p.price !== null && <p className="mt-1 font-semibold">₹{p.price.toLocaleString('en-IN')}</p>}
+                  <a href={waLink(`${t.products.msg} ${p.name}`)} target="_blank" rel="noreferrer" aria-label={`${t.products.ask}: ${p.name}`} className="link mt-2 inline-flex min-h-11 items-center">{t.products.ask}</a>
                 </li>
               ))}
             </ul>

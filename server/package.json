@@ -11,7 +11,7 @@
     "db:migrate": "node scripts/migrate.js",
     "db:backup": "node scripts/backup.js",
     "db:restore": "node scripts/restore.js",
-    "test": "node --test --test-concurrency=1 test/"
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\""
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

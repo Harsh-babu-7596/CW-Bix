@@ -10,6 +10,7 @@ const Brand = lazy(() => import('./pages/Brand'));
 const Booking = lazy(() => import('./pages/Booking'));
 const Track = lazy(() => import('./pages/Track'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 function CrashMessage() {
   const { t } = useLang();
@@ -74,10 +75,19 @@ function Pages() {
   );
 }
 
+/** The admin area has its own layout and is never prerendered. */
+function Root() {
+  const { pathname } = useLocation();
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return <Suspense fallback={null}><Routes><Route path="/admin/*" element={<AdminApp />} /></Routes></Suspense>;
+  }
+  return <Pages />;
+}
+
 export function App({ lang }: { lang: Lang }) {
   return (
     <LangProvider initial={lang}>
-      <MotionConfig reducedMotion="user"><Pages /></MotionConfig>
+      <MotionConfig reducedMotion="user"><Root /></MotionConfig>
     </LangProvider>
   );
 }

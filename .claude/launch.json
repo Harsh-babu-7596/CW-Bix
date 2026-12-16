@@ -23,6 +23,15 @@
         "dev:mock"
       ],
       "port": 5173
+    },
+    {
+      "name": "server-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--env-file=C:/Users/harsh/AppData/Local/Temp/claude/s/912369223285/scratchpad/test.env",
+        "server/src/index.js"
+      ],
+      "port": 3100
     }
   ]
 }

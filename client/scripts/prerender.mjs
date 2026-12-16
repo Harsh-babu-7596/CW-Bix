@@ -16,6 +16,10 @@ for (const route of [...publicRoutes, '/404']) {
   await fs.writeFile(route === '/' ? 'dist/index.html' : `dist${route}.html`, html);
 }
 
+// The admin area renders in the browser only: an empty, unindexed shell (the server sends it for /admin/*).
+await fs.writeFile('dist/admin.html', template.replace('<html lang="en">', '<html lang="en" data-route="/admin">')
+  .replace('<!--head-->', '<title>Admin | Computer World</title>\n    <meta name="robots" content="noindex, nofollow">').replace('<!--app-->', ''));
+
 await fs.writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}`);
 if (site) {
   const urls = publicRoutes.map((r) => `  <url><loc>${site}${r}</loc></url>`).join('\n');

@@ -1,0 +1,10 @@
+# ~/.cloudflared/config.yml for a named tunnel (see README section 4).
+tunnel: <TUNNEL-ID>
+credentials-file: /home/<you>/.cloudflared/<TUNNEL-ID>.json   # Windows: C:\Users\<you>\.cloudflared\<TUNNEL-ID>.json
+
+ingress:
+  - hostname: www.example.in
+    service: http://127.0.0.1:3000
+  - hostname: example.in
+    service: http://127.0.0.1:3000
+  - service: http_status:404

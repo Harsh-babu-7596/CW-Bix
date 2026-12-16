@@ -10,6 +10,7 @@ import { devicesFor, serviceBySlug, servicesFor, type DeviceType } from '../conf
 import { useLang } from '../i18n';
 import { api, ApiError, errorKey, type AppointmentCreated, type Availability } from '../lib/api';
 import { emailField, formatDate, formatTime, nameField, newRequestKey, phoneField, todayIST } from '../lib/util';
+import { useLiveSite } from '../lib/live';
 import { Field, ReachUs } from '../components/ui';
 import { PrinterArt, ServiceArt } from '../components/Art';
 
@@ -140,6 +141,12 @@ export default function Booking() {
   const { register, watch, setValue, trigger, handleSubmit, formState: { errors, isSubmitting } } = form;
   const v = watch();
   const centre = isCentre(v.centre) ? v.centre : null;
+  // Services and centres the shop has switched off in the admin area are not offered.
+  const live = useLiveSite();
+  const offered = (c: CentreId, d?: DeviceType | '') =>
+    servicesFor(c, d).filter((s) => !live || live.services.some((x) => x.slug === s.slug && x.centres.includes(c)));
+  const openCentres = live ? centreIds.filter((id) => live.centres.some((c) => c.id === id)) : centreIds;
+  const windowDays = live?.business.bookingWindowDays ?? business.bookingWindowDays;
 
   useEffect(() => {
     if (!moved.current) return;
@@ -159,7 +166,7 @@ export default function Booking() {
   };
   const pickDevice = (d: string) => {
     set('deviceType', d);
-    if (centre && !servicesFor(centre, d as DeviceType).some((s) => s.slug === v.service)) set('service', '');
+    if (centre && !offered(centre, d as DeviceType).some((s) => s.slug === v.service)) set('service', '');
   };
   const next = async () => { if (await trigger(stepFields[step], { shouldFocus: true })) go(step + 1); };
 
@@ -182,13 +189,13 @@ export default function Booking() {
 
   if (done) return <Confirmation {...done} />;
 
-  const days = step === 2 ? Array.from({ length: business.bookingWindowDays + 1 }, (_, i) => todayIST(i)) : [];
+  const days = step === 2 ? Array.from({ length: windowDays + 1 }, (_, i) => todayIST(i)) : [];
   const day = (d: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { ...o, timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
   const titles = [t.booking.centreQ, t.booking.deviceQ, t.booking.dateQ, t.booking.youQ, t.booking.reviewQ];
 
   const panels: ReactNode[] = [
     <div key="c" className="grid gap-4 md:grid-cols-3">
-      {centreIds.map((id) => (
+      {openCentres.map((id) => (
         <button type="button" key={id} onClick={() => pickCentre(id)} aria-pressed={v.centre === id}
           className={`flex flex-col overflow-hidden rounded-panel border-2 text-left transition-colors ${v.centre === id ? 'border-electric' : 'border-line hover:border-electric'}`}>
           <span className={`block p-5 ${id === 'epson' ? 'bg-epson' : id === 'hp' ? 'bg-graphite' : 'bg-[#dbe7ff]'}`}>{id === 'computer-world' ? <ServiceArt slug="computer-sales" className="h-28 w-full" /> : <PrinterArt kind={id === 'hp' ? 'laser' : 'ink'} className="h-28 w-full" />}</span>
@@ -202,7 +209,7 @@ export default function Booking() {
         options={(centre ? devicesFor(centre) : []).map((d) => [d, t.booking.devices[d]])} />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={t.booking.service} error={errors.service?.message}>
-          <select {...register('service')}><option value="">{t.booking.choose}</option>{centre && servicesFor(centre, v.deviceType as DeviceType | '').map((s) => <option key={s.slug} value={s.slug}>{tr(s.name)}</option>)}</select>
+          <select {...register('service')}><option value="">{t.booking.choose}</option>{centre && offered(centre, v.deviceType as DeviceType | '').map((s) => <option key={s.slug} value={s.slug}>{tr(s.name)}</option>)}</select>
         </Field>
         <Field label={t.booking.brand} error={errors.brand?.message}><input {...register('brand')} readOnly={Boolean(centre && centres[centre].brand)} className="read-only:bg-mist" /></Field>
         <Field label={t.booking.model} optional><input {...register('model')} /></Field>

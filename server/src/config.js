@@ -20,7 +20,6 @@ export const config = {
   production: e.NODE_ENV === 'production',
   publicUrl: (e.PUBLIC_URL || '').replace(/\/+$/, ''),
   sessionHours: Number(e.SESSION_HOURS || 12),
-  uploadDir: e.UPLOAD_DIR || path.join(dataDir, 'uploads'),
   backupDir: e.BACKUP_DIR || path.join(dataDir, 'backups'),
   clientDir: path.resolve(serverRoot, '../client/dist'),
   db: {
