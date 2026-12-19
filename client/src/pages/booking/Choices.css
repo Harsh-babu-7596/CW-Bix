@@ -7,7 +7,7 @@
 .choices--three { @apply grid max-w-md grid-cols-3 gap-2; }
 
 /* One selectable button. Also used for dates and time slots. Selected: filled blue plus a thicker border. */
-.choice { @apply min-h-12 rounded-control border border-field-border bg-surface px-4 text-center font-semibold text-ink transition-colors duration-150 hover:border-primary hover:bg-subtle; }
+.choice { @apply min-h-12 rounded-control border border-field-border bg-surface px-4 text-center font-medium text-ink transition-colors duration-150 hover:border-primary hover:bg-subtle; }
 .choice[aria-pressed="true"] { @apply border-2 border-primary-hover bg-primary text-on-primary hover:bg-primary; }
 .choice.choice--narrow { @apply px-1; font-variant-numeric: tabular-nums; }
 /* Day buttons in the date strip: weekday, date and month stacked */

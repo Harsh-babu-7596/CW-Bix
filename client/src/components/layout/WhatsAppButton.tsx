@@ -35,7 +35,7 @@ export function WhatsAppButton() {
   const topics = [first, ...Object.keys(t.wa.labels).filter((k) => k !== first)];
 
   return (
-    <div ref={box} className="whatsapp no-print">
+    <div ref={box} className="whatsapp skin no-print">
       <AnimatePresence>
         {open && (
           <motion.div id="wa-menu" className="whatsapp__menu"

@@ -1,22 +1,17 @@
 @reference "../../styles/index.css";
 
-/* Epson: two-column list with arrows */
-.epson-services { @apply mt-10 grid gap-x-12 md:grid-cols-2; }
-.epson-service { @apply flex min-h-11 items-center justify-between gap-6 border-t border-line py-5 transition-colors duration-150; }
-.epson-service__title { @apply block text-xl font-semibold text-heading; font-family: var(--font-heading); }
-.epson-service__text { @apply mt-1 block text-muted; }
-.epson-service__arrow { @apply shrink-0 text-primary transition-transform duration-150; }
-@media (hover: hover) {
-  .epson-service:hover .epson-service__title { @apply text-primary underline decoration-2 underline-offset-4; }
-  .epson-service:hover .epson-service__arrow { @apply translate-x-1; }
-}
+/* Both lists: open cells on hairlines; the circled arrow fills on hover */
+.epson-service__title, .hp-service__title { @apply block text-lg text-heading uppercase; letter-spacing: 0.045em; }
+html[lang="hi"] :is(.epson-service__title, .hp-service__title) { @apply text-xl; letter-spacing: 0; }
+.epson-service__text, .hp-service__text { @apply mt-2 block text-muted; }
+.brand-services__arrow { @apply text-primary; }
+:is(.epson-service, .hp-service):hover .brand-services__arrow { @apply border-primary bg-primary text-on-primary; }
 
-/* HP: tiles with a border; the border and title turn blue on hover */
-.hp-services { @apply mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4; }
-.hp-service { @apply flex min-h-48 flex-col rounded-panel border border-line bg-surface p-6 transition-colors duration-150 hover:border-primary; }
-.hp-service__title { @apply text-xl font-semibold text-heading; font-family: var(--font-heading); }
-.hp-service__text { @apply mt-2 text-muted; }
-.hp-service__arrow { @apply mt-auto pt-4 text-primary; box-sizing: content-box; }
-@media (hover: hover) {
-  .hp-service:hover .hp-service__title { @apply text-primary underline decoration-2 underline-offset-4; }
-}
+/* Epson: two-column list */
+.epson-services { @apply mt-12 grid gap-x-16 md:grid-cols-2; }
+.epson-service { @apply flex items-center justify-between gap-6 border-t border-line py-6; }
+
+/* HP: four columns */
+.hp-services { @apply mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4; }
+.hp-service { @apply flex min-h-56 flex-col border-t border-line pt-6 pb-10; }
+.hp-service .brand-services__arrow { @apply mt-auto; }

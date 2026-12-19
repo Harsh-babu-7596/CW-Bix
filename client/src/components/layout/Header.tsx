@@ -16,15 +16,32 @@ function NavItem({ to, label, className }: { to: string; label: string; classNam
   return <NavLink to={to} className={({ isActive }) => `${className}${isActive ? ' is-active' : ''}`}>{label}</NavLink>;
 }
 
+/** Where the bar is over the picture that opens most pages (class "under-header"): at its top, further down in it, or past it. */
+function useScenePosition(key: string) {
+  const [position, setPosition] = useState<'top' | 'inside' | 'past'>('top');
+  useEffect(() => {
+    const update = () => {
+      const scene = document.querySelector('.under-header');
+      setPosition(scene && scene.getBoundingClientRect().bottom < 80 ? 'past' : scrollY > 60 ? 'inside' : 'top');
+    };
+    update();
+    addEventListener('scroll', update, { passive: true });
+    return () => removeEventListener('scroll', update);
+  }, [key]);
+  return position;
+}
+
 /**
- * Sticky white top bar. The shop's phone number is always one tap away (a must for a repair service),
- * and "Book Appointment" is the one orange button. Below 1280 px the links move into a full-screen menu.
+ * Sticky top bar. The shop's phone number is always one tap away (a must for a repair service),
+ * and "Book Appointment" is the one filled button. Below 1280 px the links move into a full-screen menu.
+ * Over the picture that opens most pages it is transparent (see Header.css); everywhere else it is solid.
  */
 export function Header() {
   const { t } = useLang();
   const location = useLocation();
   const book = useBookingTarget();
   const [open, setOpen] = useState(false);
+  const position = useScenePosition(location.pathname);
   const toggle = useRef<HTMLButtonElement>(null);
 
   // Close the menu after navigating.
@@ -44,7 +61,7 @@ export function Header() {
   ];
 
   return (
-    <header className="site-header">
+    <header className={`site-header skin site-header--${open ? 'open' : position}`}>
       <div className="site-header__bar">
         <Link to="/" aria-label={business.name}><Logo /></Link>
         <nav aria-label="Main" className="site-header__nav">

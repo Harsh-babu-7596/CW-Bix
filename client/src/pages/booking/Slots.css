@@ -8,6 +8,6 @@
 .slots__notice { @apply rounded-panel border border-line bg-subtle p-5; }
 
 /* The server could not be reached */
-.slots__offline { @apply space-y-4 rounded-panel border border-accent/40 bg-warning-bg p-5; }
+.slots__offline { @apply space-y-4 rounded-panel border border-danger/40 bg-warning-bg p-5; }
 .slots__offline-title { @apply text-lg font-semibold; }
 .slots__retry { @apply min-h-11; }

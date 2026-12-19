@@ -5,6 +5,7 @@ import { ContactSection } from './ContactSection';
 import { HeroSection } from './HeroSection';
 import { ProcessSection } from './ProcessSection';
 import { ProductsSection } from './ProductsSection';
+import { Scene } from './Scene';
 import { ServicesSection } from './ServicesSection';
 
 /** Home page, top to bottom. Each section lives in its own file in this folder. */
@@ -13,11 +14,13 @@ export default function HomePage() {
   const [enquiry, setEnquiry] = useState('');
   return (
     <>
-      <HeroSection />
+      <Scene>
+        <HeroSection />
+        <AboutSection />
+      </Scene>
       <ServicesSection />
       <ProductsSection onEnquire={setEnquiry} />
       <CentresSection />
-      <AboutSection />
       <ProcessSection />
       <ContactSection enquiry={enquiry} />
     </>

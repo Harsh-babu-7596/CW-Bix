@@ -1,7 +1,8 @@
 @reference "../../styles/index.css";
 
-.logo { @apply flex items-center gap-1.5 text-[0.95rem] font-bold tracking-tight whitespace-nowrap text-heading min-[390px]:gap-2 min-[390px]:text-lg sm:text-xl; font-family: var(--font-heading); }
-.logo__mark { @apply h-7 w-8 shrink-0 text-primary; }
-/* In the dark footer */
+/* Mark, thin divider, and the name in wide light capitals */
+.logo { @apply flex items-center text-[0.78rem] font-normal whitespace-nowrap uppercase text-heading min-[390px]:text-[0.85rem] sm:text-lg; font-family: var(--font-heading); letter-spacing: 0.05em; }
+@media (min-width: 640px) { .logo { letter-spacing: 0.14em; } }
+.logo__mark { @apply h-6 w-7 shrink-0; }
+.logo__name { @apply ml-1.5 border-l border-current/40 pl-1.5 sm:ml-3 sm:pl-3; }
 .on-dark .logo { @apply text-white; }
-.on-dark .logo__mark { @apply text-primary-soft; }

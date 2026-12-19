@@ -2,7 +2,7 @@
 
 .whatsapp { @apply fixed right-4 bottom-4 z-30 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6; }
 /* Flat style: a solid border separates the menu from the page instead of a shadow */
-.whatsapp__menu { @apply w-72 origin-bottom-right rounded-panel border-2 border-heading bg-surface p-2; }
+.whatsapp__menu { @apply w-72 origin-bottom-right rounded-panel border border-primary bg-surface p-2; }
 .whatsapp__title { @apply px-3 pt-1 pb-2 font-semibold text-heading; }
 .whatsapp__option { @apply flex min-h-11 items-center rounded-control px-3 hover:bg-subtle; }
 .whatsapp__button { @apply grid size-14 place-items-center rounded-full border-[3px] border-white bg-whatsapp text-white outline-1 outline-whatsapp-dark transition-colors duration-150 hover:bg-whatsapp-dark; }

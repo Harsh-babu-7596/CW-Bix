@@ -9,6 +9,7 @@ import { useLang } from '../../i18n';
 import { api, ApiError, errorKey, type AppointmentCreated } from '../../lib/api';
 import { useLiveSite } from '../../lib/live';
 import { newRequestKey, todayIST } from '../../lib/util';
+import { PageBanner } from '../../components/scene/PageBanner';
 import { ReachUs } from '../../components/common/ReachUs';
 import { Confirmation } from './Confirmation';
 import { bookingSchema, isCentre, STEPS, stepFields, type BookingInput, type BookingValues } from './schema';
@@ -128,8 +129,9 @@ export default function BookingPage() {
   };
 
   return (
+    <>
+    <PageBanner title={t.booking.title} />
     <div className="wrap booking">
-      <h1 className="booking__title">{t.booking.title}</h1>
       <StepProgress step={step} onGo={go} />
       <form onSubmit={onSubmit} noValidate className="booking__form">
         <p className="booking__step-count">{t.booking.stepOf.replace('{n}', String(step + 1))}</p>
@@ -146,12 +148,13 @@ export default function BookingPage() {
         {step > STEPS.centre && (
           <div className="booking__nav">
             <button type="button" className="btn btn-line" onClick={() => go(step - 1)}>{t.common.back}</button>
-            <button type="submit" className="btn btn-primary booking__next" disabled={isSubmitting}>
+            <button type="submit" className="btn btn-accent booking__next" disabled={isSubmitting}>
               {step < STEPS.review ? t.common.next : isSubmitting ? t.booking.submitting : t.booking.submit}
             </button>
           </div>
         )}
       </form>
     </div>
+    </>
   );
 }

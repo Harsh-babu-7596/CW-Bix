@@ -1,19 +1,23 @@
 @reference "../../styles/index.css";
 
-.brand-hero { @apply relative; }
-.brand-hero--epson { @apply bg-epson; }
-.brand-hero--hp { @apply bg-graphite; }
-.brand-hero__grid { @apply grid items-center gap-8 py-14 lg:grid-cols-2 lg:py-20; }
-.brand-hero__eyebrow { @apply text-lg font-medium text-primary-soft; }
-.brand-hero--hp .brand-hero__eyebrow,
-.brand-hero--hp .brand-hero__text { @apply text-[#cbd5e1]; }
-.brand-hero__title { @apply mt-3 text-[clamp(2.25rem,4.6vw,3.6rem)]; }
-.brand-hero__text { @apply mt-5 max-w-[42ch] text-xl text-primary-soft; }
-.brand-hero__actions { @apply mt-8 flex flex-wrap gap-3; }
-/* The documented authorisation, shown as a badge */
-.brand-hero__authorization { @apply mt-8 inline-flex max-w-[48ch] items-start gap-2.5 rounded-control border border-white/40 px-4 py-3 text-[0.95rem] font-medium text-white; }
-.brand-hero__badge { @apply mt-0.5 shrink-0; }
-.brand-hero__art { @apply h-72 w-full sm:h-96 lg:h-[26rem]; }
+.brand-hero { @apply relative isolate overflow-hidden; background: #16331f; }
+.brand-hero__picture { @apply absolute inset-0 -z-20 h-full w-full max-w-none object-cover; }
+.brand-hero--epson .brand-hero__picture { object-position: 50% 36%; }
+.brand-hero--hp .brand-hero__picture { object-position: 50% 78%; }
+/* The centre's tone over the picture, darker behind the text */
+.brand-hero::before { content: ""; @apply absolute inset-0 -z-10; }
+.brand-hero--epson::before { background: linear-gradient(90deg, rgb(15 52 82 / .86), rgb(20 66 102 / .58)); }
+.brand-hero--hp::before { background: linear-gradient(90deg, rgb(20 28 36 / .88), rgb(26 36 45 / .66)); }
 
-.brand-hero__inks { @apply flex h-2; }
+.brand-hero__grid { @apply grid items-center gap-10 pt-30 pb-16 lg:min-h-[44rem] lg:grid-cols-[1.25fr_1fr] lg:pt-32 lg:pb-20; }
+.brand-hero__eyebrow { @apply text-lg; }
+.brand-hero__title { @apply mt-4 text-[clamp(2rem,4.3vw,3.75rem)]; }
+.brand-hero__text { @apply mt-6 max-w-[42ch] text-xl leading-relaxed; }
+.brand-hero__actions { @apply mt-9 flex flex-wrap gap-4; }
+/* The documented authorisation, on a hairline */
+.brand-hero__authorization { @apply mt-10 flex max-w-[52ch] items-start gap-3 border-t border-white/45 pt-5 text-[0.95rem]; }
+.brand-hero__badge { @apply mt-0.5 shrink-0; }
+.brand-hero__art { @apply h-60 w-full sm:h-80 lg:h-[24rem]; }
+
+.brand-hero__inks { @apply flex h-1.5; }
 .brand-hero__ink { @apply flex-1; }

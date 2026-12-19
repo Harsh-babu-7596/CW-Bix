@@ -1,11 +1,6 @@
 @reference "../../styles/index.css";
 
-.home-contact { @apply bg-deep py-16 md:py-24; }
-.home-contact__grid { @apply mt-10 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14; }
-.home-contact__locations { @apply divide-y divide-white/25; }
-.home-contact__locations > * { @apply py-7; }
-.home-contact__locations > *:first-child { @apply pt-0; }
-/* The form card is light again inside the dark section */
-.home-contact__form { @apply self-start rounded-panel bg-surface p-6 text-ink sm:p-9; }
-.home-contact__form :is(h1, h2, h3) { @apply text-heading; }
-.home-contact__form :focus-visible { outline-color: var(--color-primary); }
+.home-contact { @apply bg-surface pb-24 md:pb-36; }
+.home-contact > .wrap > h2 { @apply border-t border-line pt-24 md:pt-32; }
+.home-contact__locations { @apply mt-14 grid gap-12 md:grid-cols-3 md:gap-10; }
+.home-contact__form { @apply mt-20 bg-subtle p-6 sm:p-12 lg:mt-28 lg:p-16; }

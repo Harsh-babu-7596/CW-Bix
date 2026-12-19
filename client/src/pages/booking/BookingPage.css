@@ -1,13 +1,12 @@
 @reference "../../styles/index.css";
 
 .booking { @apply max-w-[60rem] py-10 md:py-14; }
-.booking__title { @apply text-[clamp(2rem,4.4vw,3.2rem)]; }
 /* The form sits on a white card with a thin border */
-.booking__form { @apply mt-8 rounded-panel border border-line bg-surface p-5 sm:p-8; }
+.booking__form { @apply mt-8 rounded-panel border border-line bg-surface p-5 sm:p-10; }
 /* "Step 2 of 5" on phones, where the progress bar has no labels */
 .booking__step-count { @apply text-muted sm:hidden; }
-.booking__step-title { @apply mb-6 text-[clamp(1.5rem,3vw,2rem)] outline-none; }
-.booking__failure { @apply mb-7 space-y-3 rounded-panel border border-accent/40 bg-warning-bg p-5; }
+.booking .booking__step-title { @apply mb-8 text-[clamp(1.35rem,2.6vw,1.9rem)] outline-none; }
+.booking__failure { @apply mb-7 space-y-3 rounded-panel border border-danger/40 bg-warning-bg p-5; }
 .booking__failure-text { @apply font-medium; }
 /* Back and Continue: stacked on phones (Continue on top), side by side from tablet width */
 .booking__nav { @apply mt-10 flex flex-col-reverse justify-between gap-3 border-t border-line pt-6 sm:flex-row; }

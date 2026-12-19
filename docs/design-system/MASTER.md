@@ -114,4 +114,6 @@ moving circuit lines, and all other looping illustration animations.
 
 ## 8. Page overrides
 
-None yet. If a page needs to differ, add `docs/design-system/pages/<page>.md`; its rules override this file for that page.
+- [Home page, header and footer](pages/home.md)
+
+If another page needs to differ, add `docs/design-system/pages/<page>.md`; its rules override this file for that page.

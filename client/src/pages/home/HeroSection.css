@@ -1,16 +1,15 @@
 @reference "../../styles/index.css";
 
-.home-hero__main { @apply bg-deep; }
-.home-hero__grid { @apply grid items-center gap-8 pt-12 pb-20 lg:grid-cols-[1.05fr_1fr] lg:pt-16 lg:pb-24; }
-.home-hero__text { @apply mt-5 max-w-[40ch] text-xl leading-relaxed text-primary-soft; }
-.home-hero__actions { @apply mt-8 flex flex-wrap gap-3; }
-.home-hero__centres { @apply mt-8 flex flex-wrap gap-x-6 gap-y-1; }
-.home-hero__centre-link { @apply inline-flex min-h-11 items-center gap-2 font-medium text-white underline decoration-primary-soft/60 underline-offset-4 hover:decoration-white; }
-.home-hero__visual { @apply relative h-56 sm:h-96 lg:h-[30rem]; }
-.home-hero__art { @apply absolute inset-0 m-auto h-full w-full; }
+.home-hero { @apply flex flex-col pt-32 pb-8; min-height: 100svh; }
+.home-hero__main { @apply my-auto pb-12; }
+.home-hero__title { @apply max-w-[20ch] text-[clamp(2rem,4.6vw,4.25rem)]; letter-spacing: 0.09em; line-height: 1.22; }
+html[lang="hi"] .home-hero__title { letter-spacing: 0; line-height: 1.45; }
+.home-hero__text { @apply mt-6 max-w-[42ch] text-xl leading-relaxed; }
+.home-hero__actions { @apply mt-9 flex flex-wrap gap-4; }
+.home-hero__discover { @apply mb-5 flex min-h-11 items-center justify-between gap-4 text-sm; }
+.home-hero__discover .ring { @apply size-12; }
+.home-hero__discover:hover .ring { @apply bg-white text-deep; }
 
-/* Facts card overlapping the bottom of the blue area */
-.trust-strip { @apply relative -mt-10 grid gap-x-6 gap-y-3 rounded-panel border border-line bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4 lg:p-6; }
-.trust-strip__item { @apply flex items-start gap-3 text-[0.95rem] leading-snug font-medium text-ink; }
-.trust-strip__icon { @apply mt-0.5 shrink-0 text-primary; }
-.trust-strip__link { @apply font-semibold text-primary underline decoration-2 underline-offset-4; }
+/* Facts on a hairline at the bottom of the screen */
+.home-hero__facts { @apply grid gap-x-10 gap-y-2 border-t border-white/45 pt-5 text-[0.95rem] leading-snug sm:grid-cols-2 lg:grid-cols-[1.7fr_1.2fr_1fr_auto] lg:pr-12; }
+.home-hero__phone { @apply -my-2.5 inline-flex min-h-11 items-center font-medium underline underline-offset-4; }

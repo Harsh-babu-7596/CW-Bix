@@ -1,0 +1,37 @@
+@reference "../../styles/index.css";
+
+/* --lift crops a little sky, so that the lake shows on the first screen. */
+/* --travel goes from 0 (top of the page) to 1 (end of the landscape); set by Scene.tsx while scrolling. */
+.scene { --travel: 0; --front-height: 160.2vw; --lift: 4.5vw; @apply relative isolate; background: #16331f; }
+@media (max-aspect-ratio: 4/5) { .scene { --front-height: 338.7vw; --lift: 0px; } }
+
+/* As tall as the content, so that the picture stops where the content stops */
+.scene__track { @apply pointer-events-none absolute inset-0 -z-10; }
+/* Stays on screen while the content scrolls over it. lvh: no jump when a phone hides its address bar. */
+.scene__view { @apply sticky top-0 overflow-hidden; height: 100lvh; }
+.scene__layer { @apply absolute inset-x-0 top-0 h-auto w-full max-w-none; will-change: transform; }
+.scene__layer--front { transform: translate3d(0, calc(var(--travel) * (100lvh - 100% + var(--lift)) - var(--lift)), 0); }
+.scene__layer--back { transform: translate3d(0, calc(var(--travel) * (100lvh - var(--front-height)) * .82 - var(--lift)), 0); }
+
+/* Keeps white text readable: darker under the header and on the text side, and everywhere once the board fills the screen */
+.scene__shade { @apply absolute inset-0; background:
+  linear-gradient(rgb(10 44 70 / .66), rgb(10 44 70 / .40) 9%, transparent 24%),
+  linear-gradient(transparent 70%, rgb(6 34 44 / .62) 88%),
+  linear-gradient(90deg, rgb(8 38 42 / .60), rgb(8 38 42 / .54) 50%, transparent 76%),
+  rgb(8 30 34 / calc(var(--travel) * .58)); }
+@media (max-aspect-ratio: 4/5) {
+  .scene__shade { background: linear-gradient(rgb(10 40 60 / .62), rgb(8 36 42 / .50) 22%, rgb(8 36 42 / .62) 50%), rgb(8 30 34 / calc(.04 + var(--travel) * .5)); }
+}
+
+/* Dark mode: the same place at dusk */
+:root[data-theme="dark"] .scene__layer { filter: brightness(.58) saturate(.85); }
+
+/* Without scripts, or with reduced motion, nothing follows the scroll: one still picture behind the whole part */
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  .scene__view { @apply static h-full; }
+  .scene__layer--back { transform: none; }
+  .scene__layer--front { @apply h-full object-cover object-bottom; transform: none; }
+  .scene__layer--back { @apply hidden; }
+  .scene { background: #4a7189; }
+  .scene__shade { background: rgb(8 30 34 / .62); }
+}

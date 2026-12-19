@@ -4,15 +4,18 @@
  *   theme.css       colours, fonts, radii (design tokens, usable as Tailwind classes and CSS variables)
  *   base.css        element defaults: body, headings, focus ring
  *   components.css  small building blocks used everywhere: .wrap .band .btn .field .link .skeleton .surface
+ *   skin.css        the new look, inside class="skin" (all public pages)
  *   animations.css  movement for the few animated illustrations
  *   print.css       what to hide when printing a booking confirmation
  */
 @import "@fontsource-variable/figtree/wght.css";
 @import "@fontsource-variable/noto-sans/wght.css";
+@import "@fontsource-variable/jost/wght.css";
 @import "@fontsource-variable/noto-sans-devanagari/wght.css";
 @import "tailwindcss";
 @import "./theme.css";
 @import "./base.css";
 @import "./components.css";
+@import "./skin.css";
 @import "./animations.css";
 @import "./print.css";

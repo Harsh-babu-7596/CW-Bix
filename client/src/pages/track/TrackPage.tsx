@@ -7,6 +7,7 @@ import { useLang } from '../../i18n';
 import { api, errorKey, type Tracking } from '../../lib/api';
 import { phoneField } from '../../lib/util';
 import { Field } from '../../components/common/Field';
+import { PageBanner } from '../../components/scene/PageBanner';
 import { ReachUs } from '../../components/common/ReachUs';
 import { TrackResult } from './TrackResult';
 import './TrackPage.css';
@@ -34,8 +35,9 @@ export default function TrackPage() {
   const startAgain = () => { setData(null); reset({ reference: '', phone: '' }); };
 
   return (
+    <>
+    <PageBanner title={t.track.title} />
     <div className="wrap track">
-      <h1 className="track__title">{t.track.title}</h1>
       {data ? <TrackResult data={data} onReset={startAgain} /> : (
         <form onSubmit={search} noValidate className="track-form">
           <p className="track-form__intro">{t.track.text}</p>
@@ -49,9 +51,10 @@ export default function TrackPage() {
               <ReachUs message={t.wa.messages.appointment} />
             </div>
           )}
-          <button className="btn btn-primary track-form__submit" disabled={isSubmitting}>{isSubmitting ? t.track.searching : t.track.submit}</button>
+          <button className="btn btn-accent track-form__submit" disabled={isSubmitting}>{isSubmitting ? t.track.searching : t.track.submit}</button>
         </form>
       )}
     </div>
+    </>
   );
 }

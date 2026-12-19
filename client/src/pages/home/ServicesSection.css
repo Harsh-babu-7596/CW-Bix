@@ -1,15 +1,14 @@
 @reference "../../styles/index.css";
 
-.services__title { @apply max-w-[22ch]; }
-.services__grid { @apply mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4; }
+.services { @apply bg-surface py-24 md:py-36; }
+.services__title { @apply max-w-[20ch]; }
+/* Open cells on hairlines instead of boxes */
+.services__grid { @apply mt-14 grid gap-x-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4; }
 
-/* Flat card: white, thin border; the border turns blue on hover (no lift, no shadow) */
-.service-card { @apply flex flex-col overflow-hidden rounded-panel border border-line bg-surface transition-colors duration-150 hover:border-primary; }
-.service-card__picture { @apply border-b border-line bg-subtle px-6 py-3 sm:py-5; }
-.service-card__art { @apply mx-auto h-20 w-full max-w-56 sm:h-28; }
-.service-card__content { @apply flex flex-1 flex-col p-5; }
-.service-card__title { @apply text-lg leading-snug; }
-.service-card__text { @apply mt-2 text-[0.95rem] text-muted; }
-.service-card__actions { @apply mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5; }
-.service-card__book { @apply min-h-11 px-4; }
-.service-card__ask { @apply inline-flex min-h-11 items-center font-semibold text-primary underline decoration-2 underline-offset-4 hover:text-primary-hover; }
+.service-card { @apply flex flex-col border-t border-line pt-8 pb-12; }
+.service-card__icon { @apply mb-7 size-12 text-primary; }
+.service-card__text { @apply mt-3 text-muted; }
+.service-card__actions { @apply mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-6; }
+.service-card__book { @apply inline-flex min-h-11 items-center gap-3 text-[0.95rem] font-medium text-primary; }
+.service-card__book:hover .ring { @apply bg-primary text-on-primary; }
+.service-card__ask { @apply inline-flex min-h-11 items-center text-[0.95rem] text-primary underline underline-offset-4 hover:decoration-2; }

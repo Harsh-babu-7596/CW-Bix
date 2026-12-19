@@ -9,8 +9,7 @@ export const en = {
     title: 'Your Technology. Our Expertise.',
     text: 'Computer sales, expert repairs, printer servicing and toner refilling — all under one roof in Bhind.',
     primary: 'Book a Service', secondary: 'Explore Our Services',
-    epson: 'Epson service centre', hp: 'HP printer service',
-    sceneAlt: 'An open laptop with a processor, RAM, SSD and graphics card floating around it, beside a printer feeding out a page',
+    discover: 'Scroll down to explore',
   },
   services: {
     title: 'What can we fix, build or refill for you?', book: 'Book', ask: 'Ask on WhatsApp',

@@ -5,18 +5,20 @@ import { render, headHtml, publicRoutes } from '../dist-ssr/entry-server.js';
 
 const out = process.env.CW_OUT_DIR || 'dist';
 const site = (loadEnv('production', process.cwd()).VITE_SITE_URL ?? '').replace(/\/+$/, '');
-// Preload the two critical fonts (Latin headings and text) so headings do not jump when they arrive.
+// Preload the critical Latin fonts so headings do not jump when they arrive.
 // Hindi (Devanagari) loads on demand: the browser only fetches it when Hindi text is shown.
 const assets = await fs.readdir(`${out}/assets`);
-const fonts = [/^figtree-latin-wght-normal.*\.woff2$/, /^noto-sans-latin-wght-normal.*\.woff2$/]
-  .map((re) => assets.find((f) => re.test(f))).filter(Boolean);
-const template = (await fs.readFile(`${out}/index.html`, 'utf8'))
-  .replace('<!--head-->', `${fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin>`).join('\n    ')}\n    <!--head-->`);
+// The home page uses one font for everything; the other pages also use it, for the header and footer.
+const [jost, ...others] = [/^jost-latin-wght-normal.*\.woff2$/, /^figtree-latin-wght-normal.*\.woff2$/, /^noto-sans-latin-wght-normal.*\.woff2$/]
+  .map((re) => assets.find((f) => re.test(f)));
+const preload = (route) => (route === '/' ? [jost] : [jost, ...others]).filter(Boolean)
+  .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin>`).join('\n    ');
+const template = await fs.readFile(`${out}/index.html`, 'utf8');
 
 for (const route of [...publicRoutes, '/404']) {
   const body = await render(route);
   const html = template.replace('<html lang="en">', `<html lang="en" data-route="${route}">`)
-    .replace('<!--head-->', () => headHtml(route)).replace('<!--app-->', () => body);
+    .replace('<!--head-->', () => `${preload(route)}\n    ${headHtml(route)}`).replace('<!--app-->', () => body);
   await fs.writeFile(route === '/' ? `${out}/index.html` : `${out}${route}.html`, html);
 }
 

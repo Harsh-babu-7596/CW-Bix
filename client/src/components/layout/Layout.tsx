@@ -10,14 +10,14 @@ export function Layout({ children }: { children: ReactNode }) {
   const { t } = useLang();
   return (
     <>
-      <a href="#main" className="btn btn-primary skip-link">{t.skip}</a>
+      <a href="#main" className="skin btn btn-accent skip-link">{t.skip}</a>
       {import.meta.env.MODE === 'mock' && (
         <p role="region" aria-label="Preview notice" className="preview-notice no-print">
           Preview with test data. Bookings and enquiries made here are not saved or sent to the shop.
         </p>
       )}
       <Header />
-      <main id="main" tabIndex={-1} className="site-main">{children}</main>
+      <main id="main" tabIndex={-1} className="site-main skin">{children}</main>
       <Footer />
       <WhatsAppButton />
     </>

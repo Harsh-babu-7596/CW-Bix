@@ -4,4 +4,6 @@
 .skip-link { @apply fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0; }
 /* Only in `npm run dev:mock` */
 .preview-notice { @apply bg-[#fef3c7] px-4 py-1.5 text-center text-sm font-medium text-[#422006]; }
-.site-main { @apply outline-none; }
+.site-main { @apply bg-surface outline-none; }
+/* The picture at the top of a page starts behind the header */
+.under-header { @apply -mt-18; }

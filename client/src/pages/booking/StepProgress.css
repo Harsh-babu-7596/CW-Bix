@@ -1,9 +1,9 @@
 @reference "../../styles/index.css";
 
-.step-progress { @apply mt-8 flex gap-2; }
+.step-progress { @apply flex gap-2; }
 .step-progress__item { @apply flex-1; }
 .step-progress__button { @apply w-full text-left disabled:cursor-default; }
-.step-progress__bar { @apply block h-2 overflow-hidden rounded-full bg-tint; }
+.step-progress__bar { @apply block h-1 overflow-hidden rounded-full bg-tint; }
 .step-progress__fill { @apply block h-full origin-left bg-primary; }
 /* Step names show from tablet width up */
 .step-progress__label { @apply mt-2 hidden items-center gap-1.5 text-[0.95rem] text-muted sm:flex; }

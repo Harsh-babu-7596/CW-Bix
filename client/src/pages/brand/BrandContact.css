@@ -1,10 +1,9 @@
 @reference "../../styles/index.css";
 
-.brand-contact { @apply py-16 md:py-20; }
+.brand-contact { @apply py-20 md:py-28; }
 .brand-contact--epson { @apply bg-epson; }
 .brand-contact--hp { @apply bg-graphite; }
 .brand-contact__grid { @apply grid gap-10 lg:grid-cols-2 lg:gap-16; }
 .brand-contact__location { @apply mt-8; }
 .brand-contact__side { @apply flex flex-col items-start justify-end gap-6; }
 .brand-contact__independence { @apply max-w-[52ch] text-[0.95rem] text-primary-soft; }
-.brand-contact--hp .brand-contact__independence { @apply text-[#cbd5e1]; }

@@ -1,11 +1,13 @@
 @reference "../../styles/index.css";
 
-.site-footer { @apply bg-deep text-white; }
-.site-footer__grid { @apply grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1.2fr]; }
-.site-footer__about { @apply space-y-4; }
-.site-footer__note { @apply max-w-[46ch] text-[0.95rem] text-primary-soft; }
-.site-footer__page { @apply flex min-h-11 items-center text-white underline-offset-4 hover:underline; }
-.site-footer__contact { @apply flex min-h-11 items-center gap-2.5 text-white underline-offset-4 hover:underline; }
+.site-footer { @apply border-t border-line bg-surface; }
+.site-footer__grid { @apply grid gap-x-10 gap-y-8 py-16 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr] lg:py-20; }
+.site-footer__page { @apply flex min-h-11 w-fit items-center text-[0.9rem] text-primary uppercase underline-offset-8 hover:underline; letter-spacing: 0.05em; }
+html[lang="hi"] .site-footer__page { @apply text-base; letter-spacing: 0; }
+.site-footer__contact { @apply flex min-h-11 w-fit items-center gap-3 text-primary underline-offset-4 hover:underline; }
 .site-footer__contact--email { @apply break-all; }
 .site-footer__icon { @apply shrink-0; }
-.site-footer__social { @apply flex min-h-11 items-center capitalize text-white underline-offset-4 hover:underline; }
+.site-footer__social { @apply flex min-h-11 w-fit items-center text-primary capitalize underline-offset-4 hover:underline; }
+/* Closing line: logo on the left, trademark note on the right */
+.site-footer__end { @apply flex flex-col gap-6 border-t border-line pt-8 pb-24 md:flex-row md:items-center md:justify-between md:gap-12 md:pr-16; }
+.site-footer__note { @apply max-w-[62ch] text-[0.9rem] text-muted; }

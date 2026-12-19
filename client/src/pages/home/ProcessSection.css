@@ -1,13 +1,12 @@
 @reference "../../styles/index.css";
 
-.process { @apply bg-subtle; }
-.process__steps { @apply mt-12 grid gap-8 lg:grid-cols-6 lg:gap-5; }
+.process { @apply bg-surface pt-24 pb-24 md:pt-36; }
+.process__steps { @apply mt-16 grid gap-10 lg:grid-cols-6 lg:gap-6; }
 
-/* Each step: a number on a line; the line runs to the next step */
-.process__step { @apply relative pl-16 lg:pt-16 lg:pl-0; }
-.process__step::before { content: ""; @apply absolute top-12 bottom-[-2rem] left-[1.45rem] w-0.5 bg-line lg:top-6 lg:right-[-1.25rem] lg:bottom-auto lg:left-14 lg:h-0.5 lg:w-auto; }
+/* Each step: a number in a thin circle; a hairline runs to the next one */
+.process__step { @apply relative pl-18 lg:pt-20 lg:pl-0; }
+.process__step::before { content: ""; @apply absolute top-14 bottom-[-2rem] left-[1.5rem] w-px bg-line lg:top-6 lg:right-[-1rem] lg:bottom-auto lg:left-16 lg:h-px lg:w-auto; }
 .process__step:last-child::before { @apply hidden; }
-.process__number { @apply absolute top-0 left-0 grid size-12 place-items-center rounded-full bg-primary text-lg font-bold text-on-primary; font-family: var(--font-heading); }
-.process__title { @apply text-lg; }
-.process__text { @apply mt-1.5 text-muted; }
-.process__cta { @apply mt-12; }
+.process__number { @apply absolute top-0 left-0 grid size-12 place-items-center rounded-full border border-primary text-lg text-primary; }
+.process__text { @apply mt-2 text-muted; }
+.process__cta { @apply mt-16; }

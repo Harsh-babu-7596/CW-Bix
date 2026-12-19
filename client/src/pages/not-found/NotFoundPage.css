@@ -1,6 +1,7 @@
 @reference "../../styles/index.css";
 
-.not-found { @apply grid min-h-[70vh] content-center justify-items-center gap-5 py-16 text-center; }
-.not-found__art { @apply h-48; }
-.not-found__title { @apply text-[clamp(2rem,4vw,2.75rem)]; }
-.not-found__text { @apply text-muted; }
+.not-found { @apply relative isolate grid min-h-[85svh] content-center overflow-hidden pt-28 pb-20; background: #16331f; }
+.not-found__picture { @apply absolute inset-0 -z-20 h-full w-full max-w-none object-cover object-top; }
+.not-found::before { content: ""; @apply absolute inset-0 -z-10; background: rgb(8 38 48 / .64); }
+.not-found__title { @apply max-w-[18ch] text-[clamp(2rem,4.6vw,4rem)]; }
+.not-found__text { @apply mt-5 mb-9 max-w-[40ch] text-xl; }

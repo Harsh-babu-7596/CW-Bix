@@ -1,0 +1,65 @@
+/*
+ * The "summit" look: steel blue on white, thin wide capitals, hairlines and round shapes
+ * (docs/design-system/pages/home.md). It applies inside any element with class="skin": every public page (Layout.tsx), but not the admin area.
+ * Everything inside keeps using the same role names (bg-primary, text-muted ...); only their values change here.
+ */
+@layer components {
+  .skin {
+    --font-sans: "Jost Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+    --font-heading: var(--font-sans);
+    --radius-control: 1.5rem;
+    --radius-panel: 0;
+
+    --color-primary: #255479;        /* steel blue: links, outlines, selected (white on it 7.9:1) */
+    --color-primary-hover: #183e5c;
+    --color-primary-soft: #dbe8f2;
+    --color-on-primary: #ffffff;
+    --color-accent: #255479;         /* the main action of a page: the only filled button */
+    --color-accent-hover: #183e5c;
+    --color-heading: #255479;
+    --color-deep: #183e5c;           /* text on white buttons over dark pictures */
+    --color-ink: #1c3347;
+    --color-muted: #42586b;          /* 7.4:1 on white */
+    --color-surface: #ffffff;
+    --color-subtle: #f3f7fa;
+    --color-tint: #dbe8f2;
+    --color-line: #cfdde8;
+    --color-field-border: #6b8296;
+    --color-epson: #17466b;          /* Epson: steel blue; HP: graphite */
+    --color-graphite: #1f2a33;
+
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  :root[data-theme="dark"] .skin {
+    --color-primary: #a5cbe8;
+    --color-primary-hover: #d3e7f6;
+    --color-primary-soft: #cfe1ef;
+    --color-on-primary: #0b1b29;
+    --color-heading: #dcebf7;
+    --color-ink: #e3ebf2;
+    --color-muted: #adbfce;
+    --color-surface: #0b1b29;
+    --color-subtle: #102536;
+    --color-tint: #1b3a52;
+    --color-line: #2a475d;
+    --color-field-border: #7590a6;
+    --color-epson: #123753;
+  }
+
+  .skin :is(h1, h2, h3) { font-weight: 300; text-transform: uppercase; letter-spacing: 0.045em; line-height: 1.3; }
+  .skin h2 { font-size: clamp(1.75rem, 3.5vw, 3rem); }
+  .skin h3 { font-weight: 400; font-size: 1.125rem; }
+  /* Hindi has no capitals, and extra letter spacing breaks its joined letters. */
+  html[lang="hi"] .skin :is(h1, h2, h3, .btn, .caps) { letter-spacing: 0; line-height: 1.5; }
+
+  /* Small capitals for navigation and labels */
+  .caps { text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .skin .btn { @apply border px-7 text-[0.9rem] font-medium uppercase; letter-spacing: 0.06em; }
+  .skin .btn-primary { @apply border-primary bg-transparent text-primary hover:bg-primary hover:text-on-primary; }
+  .skin .btn-line { @apply bg-transparent; }
+
+  /* A thin circle around an arrow, used next to text links */
+  .ring { @apply grid size-10 shrink-0 place-items-center rounded-full border border-current transition-colors duration-200; }
+}

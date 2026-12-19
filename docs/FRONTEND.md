@@ -16,13 +16,14 @@ client/src/
     theme.css              colours, fonts, radii (design tokens: primary, accent, deep, ink, muted, subtle, line ...)
     base.css               element defaults: body, headings, focus ring
     components.css         shared classes: .wrap .band .surface .btn .btn-* .field .link .skeleton
+    skin.css               the new look inside class="skin": home page, header, footer (see design-system/pages/home.md)
     animations.css         movement for illustrations, only inside .art-live (one or two per view)
     print.css              print rules (.no-print)
 
   components/
     layout/                Header, Footer, WhatsAppButton, Logo, LangSwitch, Layout
     common/                Field, EnquiryForm, Location, ReachUs
-    art/                   flat SVG illustrations (DeskArt, PrinterArt, ServiceArt) and palette.ts
+    art/                   flat SVG illustrations (PrinterArt, ServiceArt) and palette.ts
     routing/               ErrorBoundary, PageSkeleton, ScrollManager
 
   pages/                   one folder per page
