@@ -1,23 +1,22 @@
 @reference "../../styles/index.css";
 
 /* Epson: two-column list with arrows */
-.epson-services { @apply mt-10 grid gap-x-14 md:grid-cols-2; }
-.epson-service { @apply flex items-center justify-between gap-6 border-t border-line py-6; }
-.epson-service__title { @apply block text-xl font-semibold; }
+.epson-services { @apply mt-10 grid gap-x-12 md:grid-cols-2; }
+.epson-service { @apply flex min-h-11 items-center justify-between gap-6 border-t border-line py-5 transition-colors duration-150; }
+.epson-service__title { @apply block text-xl font-semibold text-heading; font-family: var(--font-heading); }
 .epson-service__text { @apply mt-1 block text-muted; }
-.epson-service__arrow { @apply shrink-0 text-epson transition-transform; }
+.epson-service__arrow { @apply shrink-0 text-primary transition-transform duration-150; }
 @media (hover: hover) {
-  .epson-service:hover .epson-service__title { @apply text-epson; }
-  .epson-service:hover .epson-service__arrow { @apply translate-x-1.5; }
+  .epson-service:hover .epson-service__title { @apply text-primary underline decoration-2 underline-offset-4; }
+  .epson-service:hover .epson-service__arrow { @apply translate-x-1; }
 }
 
-/* HP: grid of tiles that turn graphite on hover */
-.hp-services { @apply mt-10 grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-2 lg:grid-cols-4; }
-.hp-service { @apply flex min-h-52 flex-col bg-white p-7 transition-colors hover:bg-graphite hover:text-white; }
-.hp-service__title { @apply text-xl font-semibold; }
+/* HP: tiles with a border; the border and title turn blue on hover */
+.hp-services { @apply mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4; }
+.hp-service { @apply flex min-h-48 flex-col rounded-panel border border-line bg-surface p-6 transition-colors duration-150 hover:border-primary; }
+.hp-service__title { @apply text-xl font-semibold text-heading; font-family: var(--font-heading); }
 .hp-service__text { @apply mt-2 text-muted; }
-.hp-service__arrow { @apply mt-auto text-electric; }
+.hp-service__arrow { @apply mt-auto pt-4 text-primary; box-sizing: content-box; }
 @media (hover: hover) {
-  .hp-service:hover .hp-service__text { @apply text-white/85; }
-  .hp-service:hover .hp-service__arrow { @apply text-glow; }
+  .hp-service:hover .hp-service__title { @apply text-primary underline decoration-2 underline-offset-4; }
 }

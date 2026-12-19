@@ -1,7 +1,0 @@
-@reference "../../styles/index.css";
-
-.hero-visual { @apply relative; }
-.hero-visual__art { @apply absolute inset-0 m-auto h-full max-h-[34rem] w-full transition-opacity duration-700; }
-.hero-visual__scene { @apply absolute inset-0 transition-opacity duration-700; }
-.hero-visual__art.is-hidden,
-.hero-visual__scene.is-hidden { @apply opacity-0; }

@@ -1,5 +1,6 @@
 // Global styles first, so component styles (imported by each component) come after them.
 import './styles/index.css';
+import './lib/zod-setup';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';

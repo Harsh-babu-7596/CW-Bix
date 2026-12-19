@@ -13,18 +13,16 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fontsource-variable/anek-devanagari": "^5.3.1",
-    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/noto-sans": "^5.3.1",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.2",
     "@hookform/resolvers": "^7.0.16",
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
     "framer-motion": "^15.0.2",
     "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.93.0",
     "react-router-dom": "^7.18.7",
-    "three": "^0.187.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -33,7 +31,6 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",

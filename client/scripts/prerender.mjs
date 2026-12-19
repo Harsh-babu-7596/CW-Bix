@@ -5,10 +5,13 @@ import { render, headHtml, publicRoutes } from '../dist-ssr/entry-server.js';
 
 const out = process.env.CW_OUT_DIR || 'dist';
 const site = (loadEnv('production', process.cwd()).VITE_SITE_URL ?? '').replace(/\/+$/, '');
-// Preload the main font so headings do not jump when it arrives.
-const font = (await fs.readdir(`${out}/assets`)).find((f) => /^anek-latin-latin-wdth.*\.woff2$/.test(f));
+// Preload the two critical fonts (Latin headings and text) so headings do not jump when they arrive.
+// Hindi (Devanagari) loads on demand: the browser only fetches it when Hindi text is shown.
+const assets = await fs.readdir(`${out}/assets`);
+const fonts = [/^figtree-latin-wght-normal.*\.woff2$/, /^noto-sans-latin-wght-normal.*\.woff2$/]
+  .map((re) => assets.find((f) => re.test(f))).filter(Boolean);
 const template = (await fs.readFile(`${out}/index.html`, 'utf8'))
-  .replace('<!--head-->', `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin>\n    <!--head-->`);
+  .replace('<!--head-->', `${fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin>`).join('\n    ')}\n    <!--head-->`);
 
 for (const route of [...publicRoutes, '/404']) {
   const body = await render(route);

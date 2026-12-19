@@ -1,11 +1,11 @@
 @reference "../../styles/index.css";
 
-.site-footer { @apply bg-navy text-white; }
-.site-footer__grid { @apply grid gap-10 border-t border-white/12 py-14 md:grid-cols-[1.6fr_1fr_1.2fr]; }
+.site-footer { @apply bg-deep text-white; }
+.site-footer__grid { @apply grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1.2fr]; }
 .site-footer__about { @apply space-y-4; }
-.site-footer__note { @apply max-w-[46ch] text-[0.95rem] text-white/75; }
-.site-footer__page { @apply block py-1.5 text-white/85 hover:text-white hover:underline; }
-.site-footer__contact { @apply flex items-center gap-2.5 py-1.5 text-white/85 hover:text-white; }
+.site-footer__note { @apply max-w-[46ch] text-[0.95rem] text-primary-soft; }
+.site-footer__page { @apply flex min-h-11 items-center text-white underline-offset-4 hover:underline; }
+.site-footer__contact { @apply flex min-h-11 items-center gap-2.5 text-white underline-offset-4 hover:underline; }
 .site-footer__contact--email { @apply break-all; }
 .site-footer__icon { @apply shrink-0; }
-.site-footer__social { @apply block py-1.5 capitalize text-white/85 hover:text-white; }
+.site-footer__social { @apply flex min-h-11 items-center capitalize text-white underline-offset-4 hover:underline; }

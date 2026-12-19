@@ -1,6 +1,7 @@
 # Frontend guide (client/)
 
 How the website and admin area are organised, and the rules to follow when changing them.
+The visual design rules (colours, fonts, motion, components) are in [design-system/MASTER.md](design-system/MASTER.md).
 
 ## Folder layout
 
@@ -12,16 +13,16 @@ client/src/
 
   styles/                  global CSS only
     index.css              entry: fonts, Tailwind, then the files below
-    theme.css              colours, font, radius (design tokens)
+    theme.css              colours, fonts, radii (design tokens: primary, accent, deep, ink, muted, subtle, line ...)
     base.css               element defaults: body, headings, focus ring
-    components.css         shared classes: .wrap .band .btn .btn-* .field .link .skeleton
-    animations.css         .a-* movement classes for the SVG illustrations
+    components.css         shared classes: .wrap .band .surface .btn .btn-* .field .link .skeleton
+    animations.css         movement for illustrations, only inside .art-live (one or two per view)
     print.css              print rules (.no-print)
 
   components/
     layout/                Header, Footer, WhatsAppButton, Logo, LangSwitch, Layout
-    common/                Field, EnquiryForm, Location, ReachUs, Reveal, Tilt
-    art/                   SVG illustrations (DeskArt, PrinterArt, ServiceArt, Circuit), HeroVisual, palette.ts
+    common/                Field, EnquiryForm, Location, ReachUs
+    art/                   flat SVG illustrations (DeskArt, PrinterArt, ServiceArt) and palette.ts
     routing/               ErrorBoundary, PageSkeleton, ScrollManager
 
   pages/                   one folder per page
@@ -43,7 +44,6 @@ client/src/
   config/                  verified business facts and the service catalogue (also used by server tests)
   i18n/                    English and Hindi text (en.ts, hi.ts must have the same keys; a test checks)
   lib/                     public API client, live site data, SEO tags, small helpers
-  three/                   the optional 3D hero scene
 ```
 
 **One component per file.** A component's styles live next to it with the same name: `Header.tsx` + `Header.css`.
@@ -102,12 +102,28 @@ in it would also beat the base rule's `sm:h-96 lg:h-[28rem]`. Repeat the breakpo
 When two variants of the same specificity set the same property, the one written **later** in the file wins.
 Comments mark the places where that order matters (`ServicesSection.css`, `TrackResult.css`).
 
-### 4. Colours come from the theme
+### 4. Colours come from the theme, by role
 
-Add or change colours in `styles/theme.css`, then use them by name: `bg-sky`, `text-electric`, `border-field-border`.
-Do not write hex values in component CSS, except one-off decorative ones (ink colours live in `components/art/palette.ts`).
+Add or change colours in `styles/theme.css`, then use them by role: `bg-primary`, `text-muted`, `border-line`, `bg-subtle`.
+Do not write hex values in component CSS (ink colours for illustrations live in `components/art/palette.ts`).
+Check any new text colour against its background: 7:1 is the target (see MASTER.md).
 
-### 5. One stylesheet in the build
+**Dark mode** works by overriding the same tokens under `html[data-theme="dark"]` (bottom of `theme.css`), so a
+component that uses role tokens is dark-mode ready with no extra CSS. Things that break it:
+`text-white` on `bg-primary` (use `text-on-primary`), `bg-white` for cards (use `bg-surface`), `text-deep` for headings
+(use `text-heading`), and hex values. The toggle and the stored choice are in `lib/theme.ts`; `index.html` applies the
+theme before the first paint with a small inline script, which the server allows by its hash (keep it inline).
+
+### 5. Design rules that are easy to break
+
+- **One `.btn-accent` per screen**: it is the main action (booking). Everything else is `.btn-primary` or `.btn-line`.
+- **Flat**: no `shadow-*`, no gradients. Use borders (`border-line`) and tinted backgrounds instead.
+- **Motion**: keep it to one or two meaningful movements per view. Illustrations only move inside `.art-live`.
+- **Errors**: never colour alone. Keep the text, and the "!" marker the error classes add.
+- **Contact must stay visible**: the phone in the header and the trust strip are required by the design (MASTER.md §1).
+- **Test both themes**: the browser tests include dark mode (`e2e/tests/theme.spec.js`).
+
+### 6. One stylesheet in the build
 
 `vite.config.ts` sets `cssCodeSplit: false`, so all component CSS is bundled into one file linked from every prerendered page.
 Pages therefore render styled before any JavaScript runs, and still render styled with JavaScript off. Keep it that way.

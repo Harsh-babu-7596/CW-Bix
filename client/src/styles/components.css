@@ -1,23 +1,30 @@
 /* Small building blocks shared by every page. Use them as class names in JSX. */
 @layer components {
   /* Page-width container with side padding */
-  .wrap { @apply mx-auto w-full max-w-[77rem] px-5 sm:px-8; }
+  .wrap { @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8; }
   /* Vertical spacing of a full-width section */
-  .band { @apply py-18 md:py-28; }
+  .band { @apply py-16 md:py-24; }
+  /* White card with a thin border (flat style: borders instead of shadows) */
+  .surface { @apply rounded-panel border border-line bg-surface; }
 
-  /* Buttons: .btn plus one look */
-  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-center font-semibold leading-snug transition-colors duration-200; }
-  .btn-primary { @apply bg-electric text-white hover:bg-electric-dark; }
-  .btn-light { @apply bg-white text-navy hover:bg-[#dfe9ff]; }
-  .btn-line { @apply border border-line text-ink hover:border-ink; }
-  .btn-line-dark { @apply border border-white/35 text-white hover:border-white hover:bg-white/10; }
+  /*
+   * Buttons: .btn plus one look. Only one .btn-accent per screen: it marks the main action.
+   * All buttons are at least 48px tall (44px is the minimum touch target).
+   */
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-control border-2 border-transparent px-5 py-2.5 text-center font-semibold leading-snug transition-colors duration-150; font-family: var(--font-heading); }
+  .btn:disabled { @apply opacity-50; }
+  .btn-accent { @apply bg-accent text-white hover:bg-accent-hover; }
+  .btn-primary { @apply bg-primary text-on-primary hover:bg-primary-hover; }
+  .btn-light { @apply bg-white text-deep hover:bg-primary-soft; }
+  .btn-line { @apply border-primary bg-surface text-primary hover:bg-subtle; }
+  .btn-line-dark { @apply border-white text-white hover:bg-white/10; }
 
   /* Text inputs, selects and text areas (added automatically by <Field>) */
-  .field { @apply min-h-12 w-full rounded-xl border border-field-border bg-white px-4 py-2.5 text-base text-ink placeholder:text-[#66748c]; }
-  .field:focus { outline: 3px solid color-mix(in srgb, var(--color-electric) 30%, transparent); outline-offset: 0; border-color: var(--color-electric); }
-  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+  .field { @apply min-h-12 w-full rounded-control border border-field-border bg-surface px-4 py-2.5 text-base text-ink placeholder:text-muted; }
+  .field:focus { outline: 3px solid var(--color-primary-soft); outline-offset: 0; border-color: var(--color-primary); }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); border-width: 2px; }
 
-  .link { @apply font-semibold text-electric-dark underline decoration-electric/30 underline-offset-4 hover:decoration-electric; }
+  .link { @apply font-semibold text-primary underline decoration-2 underline-offset-4 hover:text-primary-hover; }
   /* Grey placeholder block shown while something loads */
-  .skeleton { @apply animate-pulse rounded-xl bg-line/70; }
+  .skeleton { @apply animate-pulse rounded-control bg-tint; }
 }

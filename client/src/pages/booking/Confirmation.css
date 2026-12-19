@@ -1,14 +1,14 @@
 @reference "../../styles/index.css";
 
 .confirmation { @apply max-w-[50rem] py-14 md:py-20; }
-.confirmation__icon { @apply text-electric; }
-.confirmation__title { @apply mt-5 text-[clamp(2.1rem,4.5vw,3.4rem)] outline-none; }
+.confirmation__icon { @apply text-success; }
+.confirmation__title { @apply mt-5 text-[clamp(2rem,4.4vw,3.2rem)] outline-none; }
 .confirmation__text { @apply mt-4 text-lg; }
-.confirmation__reference-box { @apply mt-9 rounded-panel bg-sky p-7; }
-.confirmation__reference { @apply text-[clamp(1.8rem,7vw,2.8rem)] leading-tight font-semibold [font-stretch:112%] select-all; }
+.confirmation__reference-box { @apply mt-9 rounded-panel border-2 border-primary bg-subtle p-7; }
+.confirmation__reference { @apply text-[clamp(1.8rem,7vw,2.8rem)] leading-tight font-bold text-heading select-all; font-family: var(--font-heading); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 .confirmation__keep { @apply mt-2; }
-.confirmation__summary { @apply mt-8; }
-.confirmation__row { @apply grid gap-1 border-b border-line py-3.5 sm:grid-cols-[11rem_1fr]; }
+.confirmation__summary { @apply mt-8 rounded-panel border border-line px-5; }
+.confirmation__row { @apply grid gap-1 border-b border-line py-3.5 last:border-b-0 sm:grid-cols-[11rem_1fr]; }
 .confirmation__label { @apply text-muted; }
 .confirmation__value { @apply font-medium; }
 .confirmation__actions { @apply mt-9 flex flex-wrap gap-3; }

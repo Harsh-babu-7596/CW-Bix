@@ -1,10 +1,10 @@
-// Colours shared by the illustrations. They match styles/theme.css.
-export const N = '#0a1630'; // navy
-export const B = '#1c64f2'; // electric blue
-export const G = '#6ea8ff'; // glow
+// Colours shared by the illustrations. They match the tokens in styles/theme.css.
+export const N = '#1e3a8a'; // deep blue
+export const B = '#1e40af'; // primary blue
+export const G = '#93c5fd'; // light blue
 export const W = '#ffffff';
-export const M = '#d7dfeb'; // line grey
-export const D = '#22262e'; // graphite
+export const M = '#bfdbfe'; // line blue
+export const D = '#1e293b'; // slate
 
 export type ArtProps = { className?: string };
 

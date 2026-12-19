@@ -140,7 +140,7 @@ export default function BookingPage() {
             {failure !== 'slot_full' && <ReachUs centre={centre ?? undefined} message={t.wa.messages.appointment} />}
           </div>
         )}
-        <motion.div key={step} initial={moved.current ? { opacity: 0, x: 24 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.28 }}>
+        <motion.div key={step} initial={moved.current ? { opacity: 0, x: 16 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.2, ease: 'easeOut' }}>
           {panel}
         </motion.div>
         {step > STEPS.centre && (

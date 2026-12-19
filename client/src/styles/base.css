@@ -1,24 +1,29 @@
 /* Defaults for plain HTML elements. Component styles build on these. */
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-white text-ink text-[1.0625rem] leading-relaxed antialiased; overflow-x: clip; }
+  body { @apply bg-surface text-ink text-[1.0625rem] leading-[1.65] antialiased; overflow-x: clip; }
 
-  h1, h2, h3 { font-stretch: 116%; line-height: 1.1; text-wrap: balance; letter-spacing: -0.015em; }
-  h1 { @apply text-[clamp(2.4rem,5.4vw,4.5rem)] font-semibold; }
-  h2 { @apply text-[clamp(1.85rem,3.6vw,3rem)] font-semibold; }
+  h1, h2, h3 { font-family: var(--font-heading); color: var(--color-heading); line-height: 1.15; text-wrap: balance; letter-spacing: -0.01em; }
+  h1 { @apply text-[clamp(2.25rem,5vw,3.75rem)] font-bold; }
+  h2 { @apply text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold; }
   h3 { @apply text-xl font-semibold; }
   /* Devanagari has tall marks above and below the line, so it needs more room. */
-  html[lang="hi"] :is(h1, h2, h3) { line-height: 1.32; letter-spacing: 0; }
+  html[lang="hi"] :is(h1, h2, h3) { line-height: 1.4; letter-spacing: 0; }
   p { text-wrap: pretty; }
 
-  :focus-visible { outline: 3px solid var(--color-electric); outline-offset: 3px; border-radius: 4px; }
-  /* Put .on-dark on any dark section so its focus ring stays visible. */
+  /* Focus: 3px ring, always visible for keyboard users */
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: 2px; }
+  /* Put .on-dark on any dark section: white text, white focus ring, headings white too. */
+  .on-dark { color: #fff; }
+  .on-dark :is(h1, h2, h3) { color: #fff; }
   .on-dark :focus-visible { outline-color: #fff; }
 
   button, summary, select, label[for], [type="checkbox"] { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
+  a, button { touch-action: manipulation; }
   /* A fieldset is as wide as its content by default, so a scrolling row inside it would widen the whole page on phones. */
   fieldset { min-width: 0; }
+  [lang="hi"] { font-family: "Noto Sans Devanagari Variable", var(--font-sans); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,13 +1,14 @@
 @reference "../../styles/index.css";
 
 .choices__legend { @apply mb-2 font-semibold; }
-.choices__error { @apply mt-1.5 text-[0.95rem] text-danger; }
+.choices__error { @apply mt-1.5 text-[0.95rem] font-medium text-danger; }
+.choices__error::before { content: "!" / ""; margin-inline-end: 0.35em; font-weight: 800; }
 .choices--devices { @apply grid grid-cols-2 gap-2 sm:grid-cols-4; }
 .choices--three { @apply grid max-w-md grid-cols-3 gap-2; }
 
-/* One selectable button. Also used for dates and time slots. */
-.choice { @apply min-h-12 rounded-xl border border-field-border bg-white px-4 text-center font-semibold transition-colors hover:border-electric; }
-.choice[aria-pressed="true"] { @apply border-electric bg-electric text-white; }
-.choice.choice--narrow { @apply px-1; }
+/* One selectable button. Also used for dates and time slots. Selected: filled blue plus a thicker border. */
+.choice { @apply min-h-12 rounded-control border border-field-border bg-surface px-4 text-center font-semibold text-ink transition-colors duration-150 hover:border-primary hover:bg-subtle; }
+.choice[aria-pressed="true"] { @apply border-2 border-primary-hover bg-primary text-on-primary hover:bg-primary; }
+.choice.choice--narrow { @apply px-1; font-variant-numeric: tabular-nums; }
 /* Day buttons in the date strip: weekday, date and month stacked */
 .choice.choice--day { @apply w-19 shrink-0 snap-start px-1 py-2.5 leading-tight; }

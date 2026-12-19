@@ -1,11 +1,11 @@
 @reference "../../styles/index.css";
 
-.about__grid { @apply grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20; }
+.about__grid { @apply grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16; }
 /* The heading stays in view while the points scroll past on desktop */
 .about__intro { @apply lg:sticky lg:top-28 lg:self-start; }
 .about__text { @apply mt-5 max-w-[46ch] text-lg text-muted; }
-.about__points { @apply grid gap-x-12 sm:grid-cols-2; }
-.about__point { @apply border-t border-line py-7; }
-.about__icon { @apply text-electric; }
-.about__point-title { @apply mt-4; }
+.about__points { @apply grid gap-4 sm:grid-cols-2; }
+.about__point { @apply rounded-panel border border-line p-5; }
+.about__icon { @apply box-content rounded-control bg-subtle p-2.5 text-primary; }
+.about__point-title { @apply mt-4 text-lg; }
 .about__point-text { @apply mt-1.5 text-muted; }

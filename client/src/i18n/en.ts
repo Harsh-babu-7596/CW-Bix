@@ -4,7 +4,7 @@ type Item = [title: string, text: string, serviceSlug: string];
 export const en = {
   skip: 'Skip to content',
   nav: { home: 'Home', products: 'Products', services: 'Services', epson: 'Epson Service Centre', hp: 'HP Service Centre', about: 'About Us', contact: 'Contact', book: 'Book Appointment', track: 'Track a repair', menu: 'Open menu', close: 'Close menu', language: 'Language' },
-  common: { call: 'Call', whatsapp: 'WhatsApp', directions: 'Get directions', book: 'Book a service', back: 'Back', next: 'Continue', retry: 'Try again', loading: 'Loading', optional: 'optional', tbc: 'To be confirmed', hours: 'Opening hours', address: 'Address', phone: 'Phone', email: 'Email', notFound: 'This page does not exist', notFoundText: 'The address may have changed. Start again from the home page.', goHome: 'Go to home page', crash: 'This page could not load. Check your connection and reload.', reload: 'Reload' },
+  common: { darkMode: 'Dark mode', call: 'Call', whatsapp: 'WhatsApp', directions: 'Get directions', book: 'Book a service', back: 'Back', next: 'Continue', retry: 'Try again', loading: 'Loading', optional: 'optional', tbc: 'To be confirmed', hours: 'Opening hours', address: 'Address', phone: 'Phone', email: 'Email', notFound: 'This page does not exist', notFoundText: 'The address may have changed. Start again from the home page.', goHome: 'Go to home page', crash: 'This page could not load. Check your connection and reload.', reload: 'Reload' },
   hero: {
     title: 'Your Technology. Our Expertise.',
     text: 'Computer sales, expert repairs, printer servicing and toner refilling — all under one roof in Bhind.',

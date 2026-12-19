@@ -1,13 +1,14 @@
 @reference "../../styles/index.css";
 
-.admin-shell { @apply min-h-dvh bg-mist lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]; }
-.admin-shell__sidebar { @apply sticky top-0 z-20 bg-navy text-white lg:h-dvh; }
+.admin-shell { @apply min-h-dvh bg-subtle lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]; }
+.admin-shell__sidebar { @apply sticky top-0 z-20 bg-deep text-white lg:h-dvh; }
 .admin-shell__top { @apply flex items-center justify-between gap-3 px-4 py-3 lg:block; }
 .admin-shell__brand { @apply flex items-center gap-2 font-semibold; }
-.admin-shell__sign-out { @apply flex min-h-11 items-center gap-2 rounded-lg px-2 text-white/85 hover:text-white lg:mt-2; }
+.admin-shell__tools { @apply flex items-center gap-1 lg:mt-2; }
+.admin-shell__sign-out { @apply flex min-h-11 items-center gap-2 rounded-control px-2 text-primary-soft hover:text-white; }
 /* Scrolls sideways on phones, a column on desktop */
 .admin-shell__nav { @apply flex gap-1 overflow-x-auto px-2 pb-2 lg:grid lg:px-3; }
-.admin-shell__link { @apply flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-3 text-[0.95rem] text-white/85 hover:bg-white/10; }
-.admin-shell__link.is-active { @apply bg-white text-navy hover:bg-white; }
-.admin-shell__user { @apply hidden px-4 pt-4 text-sm text-white/70 lg:block; }
+.admin-shell__link { @apply flex min-h-11 shrink-0 items-center gap-2 rounded-control px-3 text-[0.95rem] text-primary-soft hover:bg-white/10 hover:text-white; }
+.admin-shell__link.is-active { @apply bg-white text-deep hover:bg-white; }
+.admin-shell__user { @apply hidden px-4 pt-4 text-sm text-primary-soft lg:block; }
 .admin-shell__main { @apply mx-auto w-full min-w-0 max-w-6xl p-4 sm:p-6; }

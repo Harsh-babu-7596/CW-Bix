@@ -1,6 +1,9 @@
 @reference "../../styles/index.css";
 
-.form-field__label { @apply mb-1.5 block font-semibold; }
+.form-field__label { @apply mb-1.5 block font-semibold text-ink; }
 .form-field__optional { @apply font-normal text-muted; }
 .form-field__hint { @apply mt-1.5 text-[0.95rem] text-muted; }
-.form-field__error { @apply mt-1.5 text-[0.95rem] text-danger; }
+/* Errors: red text with a marker, so colour is not the only signal */
+.form-field__error { @apply mt-1.5 text-[0.95rem] font-medium text-danger; }
+/* The "!" is decorative: the alt text after the slash keeps screen readers from announcing it. */
+.form-field__error::before { content: "!" / ""; margin-inline-end: 0.35em; font-weight: 800; }

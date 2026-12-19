@@ -5,7 +5,7 @@
 .appointment-filters__dates { @apply grid grid-cols-2 gap-2; }
 
 /* Date | customer and device | status; stacked on phones */
-.appointment-row { @apply grid gap-1 py-3 hover:bg-mist sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4; }
+.appointment-row { @apply grid gap-1 py-3 hover:bg-subtle sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4; }
 .appointment-row__strong { @apply block font-semibold; }
 .appointment-row__phone { @apply font-normal text-muted; }
 

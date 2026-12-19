@@ -1,15 +1,13 @@
 @reference "../../styles/index.css";
 
-.process { @apply bg-mist; }
-.process__steps { @apply relative mt-14 grid gap-9 pl-14 lg:grid-cols-6 lg:gap-6 lg:pt-16 lg:pl-0; }
+.process { @apply bg-subtle; }
+.process__steps { @apply mt-12 grid gap-8 lg:grid-cols-6 lg:gap-5; }
 
-/* Grey line behind the numbers, with the blue fill on top */
-.process__track { @apply absolute top-2 bottom-2 left-[1.2rem] w-0.5 bg-line lg:inset-x-0 lg:top-5 lg:bottom-auto lg:left-0 lg:h-0.5 lg:w-full; }
-.process__fill { @apply size-full bg-electric; }
-.process__fill--down { @apply block origin-top lg:hidden; }
-.process__fill--across { @apply hidden origin-left lg:block; }
-
-.process__step { @apply relative; }
-.process__number { @apply absolute -left-14 grid size-10 place-items-center rounded-full bg-navy font-semibold text-white lg:-top-16 lg:left-0; }
+/* Each step: a number on a line; the line runs to the next step */
+.process__step { @apply relative pl-16 lg:pt-16 lg:pl-0; }
+.process__step::before { content: ""; @apply absolute top-12 bottom-[-2rem] left-[1.45rem] w-0.5 bg-line lg:top-6 lg:right-[-1.25rem] lg:bottom-auto lg:left-14 lg:h-0.5 lg:w-auto; }
+.process__step:last-child::before { @apply hidden; }
+.process__number { @apply absolute top-0 left-0 grid size-12 place-items-center rounded-full bg-primary text-lg font-bold text-on-primary; font-family: var(--font-heading); }
+.process__title { @apply text-lg; }
 .process__text { @apply mt-1.5 text-muted; }
 .process__cta { @apply mt-12; }

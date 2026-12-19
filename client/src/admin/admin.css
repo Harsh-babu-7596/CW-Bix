@@ -12,13 +12,14 @@
 .admin-muted { @apply text-muted; }
 
 /* Inputs, selects and text areas */
-.admin-input { @apply min-h-11 w-full min-w-0 rounded-lg border border-field-border bg-white px-3 py-2 text-base; }
+.admin-input { @apply min-h-11 w-full min-w-0 rounded-control border border-field-border bg-surface px-3 py-2 text-base text-ink; }
+.admin-input:focus { outline: 3px solid var(--color-primary-soft); outline-offset: 0; border-color: var(--color-primary); }
 
 /* Buttons: .admin-btn plus one look */
-.admin-btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 font-semibold transition-colors disabled:opacity-60; }
-.admin-btn--primary { @apply bg-electric text-white hover:bg-electric-dark; }
-.admin-btn--line { @apply border border-line bg-white hover:border-ink; }
-.admin-btn--danger { @apply border border-red-300 bg-white text-danger hover:bg-red-50; }
+.admin-btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control border-2 border-transparent px-4 py-2 font-semibold transition-colors duration-150 disabled:opacity-50; font-family: var(--font-heading); }
+.admin-btn--primary { @apply bg-primary text-on-primary hover:bg-primary-hover; }
+.admin-btn--line { @apply border-primary bg-surface text-primary hover:bg-subtle; }
+.admin-btn--danger { @apply border-danger bg-surface text-danger hover:bg-danger/10; }
 .admin-btn--fit { @apply w-fit; }
 
 /* Form grids: one column on phones, 2 or 3 from tablet width. .admin-span-all takes a whole row. */

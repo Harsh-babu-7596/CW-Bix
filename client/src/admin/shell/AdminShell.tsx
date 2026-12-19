@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { CalendarCheck, ClipboardList, LayoutDashboard, LogOut, MessageSquare, Package, Plus, Settings, Store, Wrench } from 'lucide-react';
+import { ThemeToggle } from '../../components/layout/ThemeToggle';
 import './AdminShell.css';
 
 /** Admin menu. Add a screen here and a <Route> in AdminApp.tsx. */
@@ -22,7 +23,10 @@ export function AdminShell({ username, onSignOut, children }: { username: string
       <header className="admin-shell__sidebar">
         <div className="admin-shell__top">
           <Link to="/admin" className="admin-shell__brand"><ClipboardList size={20} /> Computer World</Link>
-          <button onClick={onSignOut} className="admin-shell__sign-out"><LogOut size={18} />Sign out</button>
+          <div className="admin-shell__tools">
+            <ThemeToggle className="theme-toggle--on-dark" />
+            <button onClick={onSignOut} className="admin-shell__sign-out"><LogOut size={18} />Sign out</button>
+          </div>
         </div>
         <nav aria-label="Admin" className="admin-shell__nav">
           {nav.map(([to, label, Icon]) => (

@@ -1,31 +1,73 @@
 /*
- * Design tokens. Each one becomes a CSS variable (var(--color-navy)) and a Tailwind class (bg-navy, text-navy).
- * Change a colour here and it changes everywhere.
+ * Design tokens (docs/design-system/MASTER.md). Each becomes a CSS variable (var(--color-primary))
+ * and a Tailwind class (bg-primary, text-primary). Use these names in component CSS, never raw hex values.
+ *
+ * Palette: "Home Services" profile of the UI/UX Pro Max dataset — trust blue, one orange for the main
+ * call to action, slate greys. Every text pair below is checked: contrast in brackets, on its usual background.
  */
 @theme {
-  --font-sans: "Anek Latin Variable", "Anek Devanagari Variable", system-ui, sans-serif;
+  /* Fonts: Figtree for headings, Noto Sans for text, Noto Sans Devanagari for Hindi */
+  --font-sans: "Noto Sans Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  --font-heading: "Figtree Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
 
-  /* Brand blues and neutrals */
-  --color-navy: #0a1630;         /* header, footer, dark sections */
-  --color-navy-2: #12234a;
-  --color-ink: #10192b;          /* body text */
-  --color-muted: #51607a;        /* secondary text */
-  --color-graphite: #22262e;     /* HP page */
-  --color-graphite-2: #30353f;
-  --color-electric: #1c64f2;     /* primary actions */
-  --color-electric-dark: #1550cc;
-  --color-glow: #6ea8ff;         /* accents on dark backgrounds */
-  --color-mist: #eff3f9;         /* light section backgrounds */
-  --color-line: #d7dfeb;         /* borders and dividers */
-  --color-epson: #0b3fa0;        /* Epson page */
-  --color-danger: #b3261e;       /* errors */
+  /* Brand */
+  --color-primary: #1e40af;        /* buttons, links, active states (white on it 8.7:1) */
+  --color-primary-hover: #1e3a8a;
+  --color-primary-soft: #dbeafe;   /* pale blue fills, text on deep blue (8.5:1) */
+  --color-deep: #1e3a8a;           /* dark section backgrounds (white on it 10.4:1) */
+  --color-heading: #1e3a8a;        /* heading text (10.4:1 on white) */
+  --color-on-primary: #ffffff;     /* text on primary buttons and selected chips */
+  --color-tint: #dbeafe;           /* pale fills without text: skeletons, progress track */
+  --color-accent: #9a3412;         /* the one main call to action per screen (white on it 7.3:1) */
+  --color-accent-hover: #7c2d12;
 
-  /* Colours used in a few places that have no Tailwind name */
-  --color-sky: #dbe7ff;          /* pale blue panels */
-  --color-warning-bg: #fff3d6;   /* "something went wrong" boxes */
-  --color-field-border: #8391a8; /* form controls */
+  /* Neutrals */
+  --color-ink: #0f172a;            /* body text (17.9:1) */
+  --color-muted: #415166;          /* secondary text (8.1:1 on white, 7.4:1 on subtle) */
+  --color-surface: #ffffff;        /* cards, forms */
+  --color-subtle: #eff6ff;         /* tinted sections */
+  --color-line: #bfdbfe;           /* borders and dividers */
+  --color-field-border: #64748b;   /* form control borders (4.8:1, meets 3:1 for controls) */
+
+  /* Status */
+  --color-danger: #b91c1c;         /* errors (6.5:1) */
+  --color-success: #15803d;
+  --color-warning-bg: #fff7ed;     /* "something went wrong" boxes */
+
+  /* Centre identities */
+  --color-epson: #1e3a8a;          /* Epson page: deep blue */
+  --color-graphite: #1e293b;       /* HP page: slate (white on it 14.6:1) */
+  --color-graphite-2: #334155;
   --color-whatsapp: #0b7a3e;
   --color-whatsapp-dark: #096332;
 
-  --radius-panel: 1.75rem;       /* large rounded cards */
+  /* Shape: flat style, small corners, no shadows */
+  --radius-control: 0.375rem;      /* buttons, inputs, chips (6px) */
+  --radius-panel: 0.5rem;          /* cards and panels (8px) */
 }
+
+/*
+ * Dark mode: the same roles with lighter, softer tones (not an inverted palette), checked separately.
+ * Text pairs: ink 14.5:1, muted 8.4:1 (8.0 on subtle), heading 14.6:1, links 9.9:1, danger 9.4:1, on-primary 9.9:1.
+ * Set by the theme toggle (lib/theme.ts) as data-theme="dark" on <html>; the dark sections (hero, footer) stay dark in both.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #93c5fd;
+  --color-primary-hover: #bfdbfe;
+  --color-on-primary: #0f172a;
+  --color-heading: #dbeafe;
+  --color-deep: #172554;
+  --color-tint: #1e2d4d;
+  --color-ink: #e2e8f0;
+  --color-muted: #a8b3c4;
+  --color-surface: #0f172a;
+  --color-subtle: #131c31;
+  --color-line: #334766;
+  --color-field-border: #6b7a90;
+  --color-danger: #fca5a5;
+  --color-success: #86efac;
+  --color-warning-bg: #2a1608;
+  --color-epson: #172554;
+}
+:root { color-scheme: light; }

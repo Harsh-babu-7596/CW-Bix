@@ -1,4 +1,4 @@
 @reference "../../styles/index.css";
 
 .reach-us { @apply flex flex-wrap gap-3; }
-.reach-us__button { @apply bg-white; }
+.reach-us__button { @apply bg-surface; }

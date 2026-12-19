@@ -43,7 +43,7 @@ export function Confirmation({ result, data }: { result: AppointmentCreated; dat
         ))}
       </dl>
       <div className="confirmation__actions no-print">
-        <button className="btn btn-primary" onClick={() => window.print()}><Printer size={18} />{t.booking.print}</button>
+        <button className="btn btn-primary" onClick={() => window.print()}><Printer size={18} aria-hidden />{t.booking.print}</button>
         <Link className="btn btn-line" to="/track-service" state={{ reference: result.reference, phone: data.phone }}>{t.booking.track}</Link>
         <a className="btn btn-line" href={waLink(`${t.wa.messages.appointment} (${result.reference})`)} target="_blank" rel="noreferrer">{t.services.ask}</a>
       </div>

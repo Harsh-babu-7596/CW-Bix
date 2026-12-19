@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a1630" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Light/dark mode before the first paint (see src/lib/theme.ts). Allowed by the server's CSP via its hash. -->
+    <script>try{var t=localStorage.getItem('cw_theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name="theme-color"]').setAttribute('content','#0f172a')}catch(e){}</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!--head-->
   </head>

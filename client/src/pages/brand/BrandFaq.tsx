@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { ShieldQuestion } from 'lucide-react';
 import { bookingPath } from '../../config/business';
 import { useLang } from '../../i18n';
-import { Reveal } from '../../components/common/Reveal';
 import type { BrandId } from './BrandPage';
 import './BrandFaq.css';
 
@@ -24,12 +23,12 @@ export function BrandFaq({ id }: { id: BrandId }) {
             ))}
           </div>
         </div>
-        <Reveal className="warranty-box">
+        <aside className="warranty-box">
           <ShieldQuestion size={38} strokeWidth={1.5} className="warranty-box__icon" aria-hidden />
           <h3 className="warranty-box__title">{t.brand.warrantyTitle}</h3>
           <p className="warranty-box__text">{b.warranty}</p>
           <Link to={bookingPath(id, 'warranty-enquiry')} className="link warranty-box__link">{t.nav.book}</Link>
-        </Reveal>
+        </aside>
       </div>
     </section>
   );

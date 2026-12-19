@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../../i18n';
 import { inkColours } from '../../components/art/palette';
 import { PrinterArt } from '../../components/art/PrinterArt';
-import { Reveal } from '../../components/common/Reveal';
 import './CentresSection.css';
 
 function CentrePanel({ brand, decoration, art, title, text, cta }: {
@@ -29,14 +28,14 @@ export function CentresSection() {
     <section className="home-centres on-dark">
       <CentrePanel brand="epson"
         decoration={<div className="home-centre__inks">{inkColours.map((c) => <i key={c} className="home-centre__ink" style={{ background: c }} />)}</div>}
-        art={<Reveal><PrinterArt className="home-centre__art" /></Reveal>}
+        art={<PrinterArt className="home-centre__art" />}
         title={t.centres.epsonTitle} text={t.centres.epsonText}
         cta={<Link to="/epson-service-center" className="btn btn-light home-centre__cta">{t.centres.epsonCta}</Link>} />
       <CentrePanel brand="hp"
         decoration={<div className="home-centre__shape" />}
-        art={<Reveal delay={0.1}><PrinterArt kind="laser" className="home-centre__art" /></Reveal>}
+        art={<PrinterArt kind="laser" className="home-centre__art" />}
         title={t.centres.hpTitle} text={t.centres.hpText}
-        cta={<Link to="/hp-service-center" className="btn btn-primary home-centre__cta">{t.centres.hpCta}</Link>} />
+        cta={<Link to="/hp-service-center" className="btn btn-light home-centre__cta">{t.centres.hpCta}</Link>} />
     </section>
   );
 }

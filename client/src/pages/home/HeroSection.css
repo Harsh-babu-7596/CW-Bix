@@ -1,12 +1,16 @@
 @reference "../../styles/index.css";
 
-.home-hero { @apply relative isolate overflow-hidden bg-navy text-white; }
-/* Circuit lines fade in towards the picture side */
-.home-hero__circuit { @apply absolute inset-0 -z-10 size-full [mask-image:linear-gradient(to_bottom,transparent_45%,#000_65%)] lg:[mask-image:linear-gradient(to_right,transparent_42%,#000_60%)]; }
-.home-hero__grid { @apply grid min-h-[min(46rem,calc(100svh-4.5rem))] items-center gap-4 pt-12 pb-8 lg:grid-cols-[1fr_1.15fr] lg:py-6; }
-.home-hero__text { @apply mt-6 max-w-[34ch] text-xl leading-relaxed text-white/85; }
-.home-hero__actions { @apply mt-9 flex flex-wrap gap-3; }
-.home-hero__centres { @apply mt-9 flex flex-wrap gap-x-7 gap-y-1 text-white/85; }
-.home-hero__centre-link { @apply inline-flex min-h-11 items-center gap-2 hover:text-white hover:underline; }
-.home-hero__centre-icon { @apply text-glow; }
-.home-hero__visual { @apply h-80 sm:h-[26rem] lg:-mr-16 lg:h-[38rem]; }
+.home-hero__main { @apply bg-deep; }
+.home-hero__grid { @apply grid items-center gap-8 pt-12 pb-20 lg:grid-cols-[1.05fr_1fr] lg:pt-16 lg:pb-24; }
+.home-hero__text { @apply mt-5 max-w-[40ch] text-xl leading-relaxed text-primary-soft; }
+.home-hero__actions { @apply mt-8 flex flex-wrap gap-3; }
+.home-hero__centres { @apply mt-8 flex flex-wrap gap-x-6 gap-y-1; }
+.home-hero__centre-link { @apply inline-flex min-h-11 items-center gap-2 font-medium text-white underline decoration-primary-soft/60 underline-offset-4 hover:decoration-white; }
+.home-hero__visual { @apply relative h-56 sm:h-96 lg:h-[30rem]; }
+.home-hero__art { @apply absolute inset-0 m-auto h-full w-full; }
+
+/* Facts card overlapping the bottom of the blue area */
+.trust-strip { @apply relative -mt-10 grid gap-x-6 gap-y-3 rounded-panel border border-line bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4 lg:p-6; }
+.trust-strip__item { @apply flex items-start gap-3 text-[0.95rem] leading-snug font-medium text-ink; }
+.trust-strip__icon { @apply mt-0.5 shrink-0 text-primary; }
+.trust-strip__link { @apply font-semibold text-primary underline decoration-2 underline-offset-4; }

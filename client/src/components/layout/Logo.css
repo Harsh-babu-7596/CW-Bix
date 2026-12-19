@@ -1,4 +1,7 @@
 @reference "../../styles/index.css";
 
-.logo { @apply flex items-center gap-2 text-base min-[360px]:text-lg font-semibold tracking-tight whitespace-nowrap text-white sm:text-xl [font-stretch:112%]; }
-.logo__mark { @apply h-7 w-8 shrink-0; }
+.logo { @apply flex items-center gap-1.5 text-[0.95rem] font-bold tracking-tight whitespace-nowrap text-heading min-[390px]:gap-2 min-[390px]:text-lg sm:text-xl; font-family: var(--font-heading); }
+.logo__mark { @apply h-7 w-8 shrink-0 text-primary; }
+/* In the dark footer */
+.on-dark .logo { @apply text-white; }
+.on-dark .logo__mark { @apply text-primary-soft; }

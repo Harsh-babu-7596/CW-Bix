@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { business } from '../../config/business';
+import { Menu, Phone, X } from 'lucide-react';
+import { business, formatPhone } from '../../config/business';
 import { useLang } from '../../i18n';
 import { LangSwitch } from './LangSwitch';
 import { Logo } from './Logo';
+import { ThemeToggle } from './ThemeToggle';
 import { useBookingTarget } from './navigation';
 import './Header.css';
 
@@ -15,7 +16,10 @@ function NavItem({ to, label, className }: { to: string; label: string; classNam
   return <NavLink to={to} className={({ isActive }) => `${className}${isActive ? ' is-active' : ''}`}>{label}</NavLink>;
 }
 
-/** Sticky top bar. Below 1280 px the links move into a full-screen menu. */
+/**
+ * Sticky white top bar. The shop's phone number is always one tap away (a must for a repair service),
+ * and "Book Appointment" is the one orange button. Below 1280 px the links move into a full-screen menu.
+ */
 export function Header() {
   const { t } = useLang();
   const location = useLocation();
@@ -40,15 +44,19 @@ export function Header() {
   ];
 
   return (
-    <header className="site-header on-dark">
+    <header className="site-header">
       <div className="site-header__bar">
         <Link to="/" aria-label={business.name}><Logo /></Link>
         <nav aria-label="Main" className="site-header__nav">
           {links.map(([to, label]) => <NavItem key={to} to={to} label={label} className="site-header__link" />)}
         </nav>
         <div className="site-header__actions">
+          <a href={`tel:${business.phone}`} className="site-header__call" aria-label={`${t.common.call} ${formatPhone(business.phone)}`}>
+            <Phone size={18} aria-hidden /><span className="site-header__call-number">{formatPhone(business.phone)}</span>
+          </a>
+          <ThemeToggle className="site-header__theme" />
           <LangSwitch />
-          <Link to={book} className="btn btn-primary site-header__book">{t.nav.book}</Link>
+          <Link to={book} className="btn btn-accent site-header__book">{t.nav.book}</Link>
           <button ref={toggle} className="site-header__toggle" aria-expanded={open} aria-controls="mobile-menu"
             aria-label={open ? t.nav.close : t.nav.menu} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
@@ -60,8 +68,10 @@ export function Header() {
           <motion.nav id="mobile-menu" aria-label="Main" className="mobile-menu"
             initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
             {links.map(([to, label]) => <NavItem key={to} to={to} label={label} className="mobile-menu__link" />)}
-            <NavItem to="/track-service" label={t.nav.track} className="mobile-menu__link mobile-menu__link--last" />
-            <Link to={book} className="btn btn-primary mobile-menu__book">{t.nav.book}</Link>
+            <NavItem to="/track-service" label={t.nav.track} className="mobile-menu__link" />
+            {/* On phones the dark-mode switch lives here; from 640 px it is an icon in the header bar */}
+            <ThemeToggle withLabel className="mobile-menu__theme" />
+            <Link to={book} className="btn btn-accent mobile-menu__book">{t.nav.book}</Link>
           </motion.nav>
         )}
       </AnimatePresence>

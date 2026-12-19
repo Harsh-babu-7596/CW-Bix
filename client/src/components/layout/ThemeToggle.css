@@ -1,0 +1,11 @@
+@reference "../../styles/index.css";
+
+.theme-toggle { @apply grid size-11 shrink-0 place-items-center rounded-control text-heading transition-colors duration-150 hover:bg-subtle; }
+/* In the admin sidebar (always dark) */
+.theme-toggle.theme-toggle--on-dark { @apply text-primary-soft hover:bg-white/10 hover:text-white; }
+/* Labelled row in the phone menu: icon, "Dark mode", and a small switch drawn in CSS (no words to translate) */
+.theme-toggle.theme-toggle--labelled { @apply flex h-auto min-h-12 w-full items-center gap-3 border-b border-line py-3 text-left text-xl font-medium; }
+.theme-toggle__switch { @apply relative ml-auto h-7 w-12 shrink-0 rounded-full border-2 border-field-border bg-subtle transition-colors duration-150; }
+.theme-toggle__switch::after { content: ""; @apply absolute top-0.5 left-0.5 size-5 rounded-full bg-field-border transition-transform duration-150; }
+.theme-toggle[aria-pressed="true"] .theme-toggle__switch { @apply border-primary bg-primary; }
+.theme-toggle[aria-pressed="true"] .theme-toggle__switch::after { @apply translate-x-5 bg-on-primary; }

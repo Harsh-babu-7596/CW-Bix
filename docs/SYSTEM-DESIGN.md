@@ -42,7 +42,7 @@ removes CORS entirely and lets the admin cookie be `SameSite=Strict`.
 
 | Part | Technology | Job |
 |---|---|---|
-| Public pages | React 19 + TypeScript, prerendered to HTML at build time | Home, Epson centre, HP centre, booking, tracking, 404. Readable with JavaScript off; Hindi/English switch; 3D hero only on capable devices. |
+| Public pages | React 19 + TypeScript, prerendered to HTML at build time | Home, Epson centre, HP centre, booking, tracking, 404. Readable with JavaScript off; Hindi/English switch; flat design per docs/design-system/MASTER.md. |
 | Admin app | Same React bundle, loaded only under `/admin` (separate chunk) | Dashboard, appointments, walk-ins, enquiries, products, services, centres and hours, holidays, settings. |
 | API | Express 5, zod validation, helmet, express-rate-limit | Public: site data, availability, booking, tracking, enquiries. Admin: everything above, behind a session. |
 | Database | MySQL 8 / MariaDB 10.4+, InnoDB, utf8mb4 | Source of truth. All times stored in UTC; slot dates/times are India time. |
@@ -54,7 +54,7 @@ removes CORS entirely and lets the admin cookie be `SameSite=Strict`.
 ```
 client/
   src/styles/        global CSS: theme tokens, base, shared classes, animations, print
-  src/components/    layout (header, footer), common (forms, contact), art (illustrations, 3D wrapper), routing
+  src/components/    layout (header, footer), common (forms, contact), art (flat SVG illustrations), routing
   src/pages/         one folder per page; each section or step in its own .tsx + .css (see docs/FRONTEND.md)
   src/admin/         staff area: shell, dashboard, appointments, manage, shared ui and hooks
   src/config/        business.ts, services.ts — verified business facts used to prerender pages
@@ -212,9 +212,9 @@ JSON shape (a tunnel error page, for example) as *offline* and shows the shop's 
 ## 7. Performance and reliability
 
 - Public pages are static HTML with hashed, long-cached assets (`/assets/*` cached a year; HTML revalidated).
-  Measured Lighthouse (before the backend existed, same pages): Accessibility, Best Practices and SEO 100; Performance
-  92–98 on mobile for the Epson, HP and booking pages, 87–91 for the home page with its 3D hero.
-- The 3D scene loads only on capable devices, after first interaction on phones, and never with reduced motion or data saver.
+  Measured Lighthouse after the redesign (home, Epson, booking; mobile and desktop): Performance 99–100,
+  Accessibility, Best Practices and SEO 100; CLS 0. Visual rules: `docs/design-system/MASTER.md`.
+- No 3D or heavy animation libraries: the hero is a flat SVG illustration, and only one or two elements per view move.
 - Database pool of 6 connections; transactions retry on deadlock; the server shuts down cleanly on SIGINT/SIGTERM.
 - `/api/health` reports database reachability for monitoring.
 - Expected load (a few hundred visitors and a few dozen bookings a day) is far below what one Node process and MariaDB handle on a phone-class CPU.

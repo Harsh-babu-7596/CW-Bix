@@ -1,8 +1,11 @@
 @reference "../../styles/index.css";
 
-.home-contact { @apply bg-navy py-18 text-white md:py-28; }
-.home-contact__grid { @apply mt-12 grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16; }
-.home-contact__locations { @apply divide-y divide-white/15; }
-.home-contact__locations > * { @apply py-8; }
+.home-contact { @apply bg-deep py-16 md:py-24; }
+.home-contact__grid { @apply mt-10 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14; }
+.home-contact__locations { @apply divide-y divide-white/25; }
+.home-contact__locations > * { @apply py-7; }
 .home-contact__locations > *:first-child { @apply pt-0; }
-.home-contact__form { @apply self-start rounded-panel bg-white p-6 text-ink sm:p-9; }
+/* The form card is light again inside the dark section */
+.home-contact__form { @apply self-start rounded-panel bg-surface p-6 text-ink sm:p-9; }
+.home-contact__form :is(h1, h2, h3) { @apply text-heading; }
+.home-contact__form :focus-visible { outline-color: var(--color-primary); }

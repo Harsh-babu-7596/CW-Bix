@@ -23,7 +23,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'], ...(ci ? {} : { channel: 'chrome' }) } },
-    { name: 'desktop', use: { viewport: { width: 1280, height: 900 } }, testMatch: /admin|public/ },
+    { name: 'desktop', use: { viewport: { width: 1280, height: 900 } }, testMatch: /admin|public|theme/ },
   ],
   webServer: {
     command: 'node ../server/src/index.js',

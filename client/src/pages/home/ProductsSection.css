@@ -1,22 +1,21 @@
 @reference "../../styles/index.css";
 
-.products { @apply bg-mist; }
-.products__grid { @apply grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16; }
+.products { @apply bg-subtle; }
+.products__grid { @apply grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14; }
 .products__text { @apply mt-4 max-w-[46ch] text-muted; }
-/* Pills on phones, a list on desktop */
-.products__tabs { @apply mt-8 flex flex-wrap gap-2 lg:block; }
+/* Chips on phones, a list with a blue bar on the chosen item on desktop */
+.products__tabs { @apply mt-8 flex flex-wrap gap-2 lg:grid lg:gap-0 lg:rounded-panel lg:border lg:border-line lg:bg-surface; }
 
 .product-tab {
-  @apply min-h-11 rounded-full bg-white px-4 text-left transition-colors
-    lg:flex lg:w-full lg:items-center lg:justify-between lg:rounded-none lg:border-b lg:border-line lg:bg-transparent lg:px-0 lg:py-2.5 lg:text-xl lg:font-medium lg:hover:text-electric;
+  @apply min-h-11 rounded-control border border-line bg-surface px-4 text-left font-medium transition-colors duration-150 hover:border-primary
+    lg:flex lg:w-full lg:items-center lg:justify-between lg:rounded-none lg:border-0 lg:border-b lg:border-l-4 lg:border-l-transparent lg:px-4 lg:py-3 lg:text-lg lg:last:border-b-0 lg:hover:bg-subtle;
 }
-.product-tab[aria-pressed="true"] { @apply bg-navy text-white lg:bg-transparent lg:text-electric; }
+.product-tab[aria-pressed="true"] { @apply border-primary bg-primary text-on-primary lg:border-line lg:border-l-primary lg:bg-subtle lg:font-semibold lg:text-primary; }
 .product-tab__arrow { @apply invisible hidden lg:block; }
 .product-tab[aria-pressed="true"] .product-tab__arrow { @apply visible; }
 
-.product-panel { @apply relative isolate flex min-h-104 flex-col justify-end overflow-hidden rounded-panel bg-navy p-7 text-white sm:p-10; }
-.product-panel__circuit { @apply absolute inset-0 -z-10 size-full [mask-image:linear-gradient(#000_40%,transparent_58%)]; }
-.product-panel__icon { @apply mx-auto mb-10 size-44 text-glow sm:size-56; }
-.product-panel__title { @apply text-3xl; }
-.product-panel__note { @apply mt-2 text-lg text-white/85; }
+.product-panel { @apply flex min-h-96 flex-col justify-end rounded-panel border border-line bg-surface p-7 sm:p-10; }
+.product-panel__icon { @apply mx-auto mb-8 size-36 text-primary sm:size-44; }
+.product-panel__title { @apply text-2xl sm:text-3xl; }
+.product-panel__note { @apply mt-2 text-lg text-muted; }
 .product-panel__actions { @apply mt-6 flex flex-wrap gap-3; }

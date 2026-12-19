@@ -1,13 +1,13 @@
 @reference "../../../styles/index.css";
 
 .centre-options { @apply grid gap-4 md:grid-cols-3; }
-.centre-option { @apply flex flex-col overflow-hidden rounded-panel border-2 border-line text-left transition-colors hover:border-electric; }
-.centre-option[aria-pressed="true"] { @apply border-electric; }
+.centre-option { @apply flex flex-col overflow-hidden rounded-panel border-2 border-line bg-surface text-left transition-colors duration-150 hover:border-primary; }
+.centre-option[aria-pressed="true"] { @apply border-primary bg-subtle; }
 .centre-option__picture { @apply block p-5; }
-.centre-option__picture--computer-world { @apply bg-sky; }
+.centre-option__picture--computer-world { @apply bg-tint; }
 .centre-option__picture--epson { @apply bg-epson; }
 .centre-option__picture--hp { @apply bg-graphite; }
-.centre-option__art { @apply h-28 w-full; }
+.centre-option__art { @apply h-24 w-full; }
 .centre-option__text { @apply block p-5; }
-.centre-option__name { @apply block text-xl font-semibold; }
+.centre-option__name { @apply block text-xl font-semibold text-heading; font-family: var(--font-heading); }
 .centre-option__about { @apply mt-1 block text-muted; }

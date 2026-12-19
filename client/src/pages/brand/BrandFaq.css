@@ -1,20 +1,19 @@
 @reference "../../styles/index.css";
 
-.brand-faq--hp { @apply bg-mist; }
-.brand-faq__grid { @apply grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20; }
-.brand-faq__list { @apply mt-8; }
+.brand-faq--hp { @apply bg-subtle; }
+.brand-faq__grid { @apply grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16; }
+.brand-faq__list { @apply mt-8 rounded-panel border border-line bg-surface; }
 
-.faq-item { @apply border-t border-line py-1 last:border-b; }
-.faq-item__question { @apply flex min-h-14 list-none items-center justify-between gap-5 text-lg font-semibold; }
+.faq-item { @apply border-b border-line last:border-b-0; }
+.faq-item__question { @apply flex min-h-14 list-none items-center justify-between gap-5 px-5 py-3 text-lg font-semibold text-heading hover:bg-subtle; font-family: var(--font-heading); }
 .faq-item__question::-webkit-details-marker { display: none; }
 /* The + turns into × when the answer is open */
-.faq-item__icon { @apply text-2xl font-normal text-electric transition-transform; }
+.faq-item__icon { @apply grid size-8 shrink-0 place-items-center rounded-full bg-subtle text-xl font-normal text-primary transition-transform duration-150; }
 .faq-item[open] .faq-item__icon { @apply rotate-45; }
-.faq-item__answer { @apply max-w-[62ch] pb-5 text-muted; }
+.faq-item__answer { @apply max-w-[62ch] px-5 pb-5 text-muted; }
 
-.warranty-box { @apply self-start rounded-panel bg-white p-8; }
-.brand-faq--epson .warranty-box { @apply bg-sky; }
-.warranty-box__icon { @apply text-electric; }
+.warranty-box { @apply self-start rounded-panel border-2 border-primary bg-surface p-7; }
+.warranty-box__icon { @apply text-primary; }
 .warranty-box__title { @apply mt-4 text-2xl; }
 .warranty-box__text { @apply mt-3; }
 .warranty-box__link { @apply mt-4 inline-flex min-h-11 items-center; }

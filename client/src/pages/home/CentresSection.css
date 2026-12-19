@@ -1,18 +1,19 @@
 @reference "../../styles/index.css";
 
-.home-centres { @apply grid text-white lg:grid-cols-2; }
+.home-centres { @apply grid lg:grid-cols-2; }
 .home-centre { @apply relative isolate overflow-hidden; }
 .home-centre--epson { @apply bg-epson; }
 .home-centre--hp { @apply bg-graphite; }
 
-.home-centre__inner { @apply mx-auto flex h-full max-w-[40rem] flex-col px-5 py-18 sm:px-12 md:py-24; }
-.home-centre__art { @apply mb-8 h-64 w-full; }
-.home-centre__title { @apply text-[clamp(1.85rem,3vw,2.6rem)]; }
-.home-centre__text { @apply mt-4 mb-8 max-w-[42ch] text-lg text-white/90; }
+.home-centre__inner { @apply mx-auto flex h-full max-w-[38rem] flex-col px-5 py-16 sm:px-12 md:py-20; }
+.home-centre__art { @apply mb-8 h-56 w-full; }
+.home-centre__title { @apply text-[clamp(1.75rem,3vw,2.25rem)]; }
+.home-centre__text { @apply mt-3 mb-8 max-w-[44ch] text-lg text-primary-soft; }
+.home-centre--hp .home-centre__text { @apply text-[#cbd5e1]; }
 .home-centre__cta { @apply mt-auto self-start; }
 
-/* Epson: ink strip along the bottom */
-.home-centre__inks { @apply absolute inset-x-0 bottom-0 -z-10 flex h-2.5; }
+/* Epson: ink colours along the bottom */
+.home-centre__inks { @apply absolute inset-x-0 bottom-0 -z-10 flex h-2; }
 .home-centre__ink { @apply flex-1; }
-/* HP: lighter slanted block on the right */
-.home-centre__shape { @apply absolute inset-y-0 right-0 -z-10 w-3/5 bg-graphite-2 [clip-path:polygon(45%_0,100%_0,100%_100%,0_100%)]; }
+/* HP: a plain darker band on the right */
+.home-centre__shape { @apply absolute inset-y-0 right-0 -z-10 w-2/5 bg-graphite-2; }
