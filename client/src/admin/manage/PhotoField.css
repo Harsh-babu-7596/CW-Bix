@@ -1,0 +1,6 @@
+@reference "../../styles/index.css";
+
+.photo-field { @apply flex min-w-0 items-start gap-4; }
+.photo-field__picture { @apply size-24 shrink-0 rounded-control border border-line bg-white object-contain; }
+.photo-field__picture--empty { @apply grid place-items-center bg-subtle text-muted; }
+.photo-field__controls { @apply min-w-0 flex-1 space-y-2; }

@@ -10,14 +10,16 @@ type Handler = () => void;
 let onSignedOut: Handler = () => {};
 export const whenSignedOut = (h: Handler) => { onSignedOut = h; };
 
+/** A Blob (a product photo) is sent as it is; everything else as JSON. */
 export async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const blob = body instanceof Blob ? body : null;
   let res: Response;
   try {
     res = await fetch(`/api/admin${path}`, {
       method, credentials: 'same-origin',
-      headers: { ...(body !== undefined && { 'Content-Type': 'application/json' }), ...(method !== 'GET' && { 'X-CSRF-Token': csrf }) },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(20000),
+      headers: { ...(body !== undefined && { 'Content-Type': blob ? blob.type : 'application/json' }), ...(method !== 'GET' && { 'X-CSRF-Token': csrf }) },
+      body: body === undefined ? undefined : blob ?? JSON.stringify(body),
+      signal: AbortSignal.timeout(blob ? 60000 : 20000),
     });
   } catch { throw new AdminError('offline', 'The server is not reachable. Check the connection and try again.'); }
   const json = await res.json().catch(() => null) as { ok: boolean; data: T; error?: { code: string; message: string; fields?: Record<string, string> } } | null;

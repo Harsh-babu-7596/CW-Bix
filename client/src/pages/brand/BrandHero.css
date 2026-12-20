@@ -18,6 +18,8 @@
 .brand-hero__authorization { @apply mt-10 flex max-w-[52ch] items-start gap-3 border-t border-white/45 pt-5 text-[0.95rem]; }
 .brand-hero__badge { @apply mt-0.5 shrink-0; }
 .brand-hero__art { @apply h-60 w-full sm:h-80 lg:h-[24rem]; }
+/* Leans towards the mouse */
+.brand-hero__printer { @apply cursor-pointer; transform: perspective(60rem) rotateY(calc(var(--px) * 9deg)) rotateX(calc(var(--py) * -7deg)); }
 
 .brand-hero__inks { @apply flex h-1.5; }
 .brand-hero__ink { @apply flex-1; }

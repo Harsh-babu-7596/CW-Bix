@@ -1,4 +1,4 @@
-// Writes a compressed copy of the database to the backup folder and keeps the newest 14.
+// Writes a compressed copy of the database to the backup folder and keeps the newest 14, plus a copy of the product photos.
 // Usage: npm run db:backup     (set MYSQLDUMP to the full path of mysqldump if it is not on PATH)
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -27,6 +27,8 @@ try {
   const old = fs.readdirSync(config.backupDir).filter((f) => /^computer-world-.*\.sql\.gz$/.test(f)).sort().reverse().slice(KEEP);
   for (const f of old) fs.unlinkSync(path.join(config.backupDir, f));
   if (old.length) console.log(`Removed ${old.length} older backup(s).`);
+  // Photos never change once stored, so only new ones need copying.
+  if (fs.existsSync(config.uploadDir)) fs.cpSync(config.uploadDir, path.join(config.backupDir, 'photos'), { recursive: true, force: false });
 } catch (err) {
   fs.rmSync(file, { force: true });
   console.error(err.code === 'ENOENT' ? 'mysqldump was not found. Install it or set MYSQLDUMP to its full path.' : `Backup failed: ${err.message}`);

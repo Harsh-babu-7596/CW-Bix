@@ -1,0 +1,11 @@
+@reference "../../styles/index.css";
+
+.product-import { @apply space-y-5; }
+.product-import__steps { @apply max-w-[75ch] list-decimal space-y-1 pl-5; }
+.product-import__row { @apply flex flex-wrap items-end gap-4; }
+.product-import__errors { @apply rounded-panel border border-danger/40 bg-warning-bg p-4; }
+.product-import__errors ul { @apply mt-2 list-disc pl-5; }
+.product-import__preview { @apply max-h-96 overflow-auto rounded-panel border border-line; }
+.product-import__table { @apply w-full text-left text-[0.95rem]; }
+.product-import__table :is(th, td) { @apply border-b border-line px-3 py-2; }
+.product-import__table th { @apply sticky top-0 bg-subtle font-semibold; }

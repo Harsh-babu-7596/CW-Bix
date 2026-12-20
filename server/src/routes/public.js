@@ -2,11 +2,12 @@ import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 import { config } from '../config.js';
-import { DEVICE_TYPES, ENQUIRY_TOPICS, WARRANTY } from '../constants.js';
+import { DEVICE_TYPES, ENQUIRY_TOPICS, MAX_PER_ITEM, WARRANTY } from '../constants.js';
 import { pool, query } from '../db.js';
 import { dateStr, HttpError, ok, optionalText, phone, timeStr, validate } from '../lib/http.js';
 import { availability, centreBySlug } from '../services/availability.js';
 import { createAppointment, track } from '../services/booking.js';
+import { createOrder, trackOrder } from '../services/orders.js';
 import { publicSite } from '../services/site.js';
 
 const limited = (limit, minutes, extra = {}) => rateLimit({
@@ -38,6 +39,18 @@ const appointmentSchema = z.object({
 const trackSchema = z.object({
   reference: z.string().trim().toUpperCase().regex(/^CW-[A-Z0-9]{6,12}$/),
   phone,
+});
+
+const orderSchema = z.object({
+  requestKey: z.uuid().optional(),
+  items: z.array(z.object({ productId: z.number().int().positive(), quantity: z.number().int().min(1).max(MAX_PER_ITEM) })).min(1).max(20),
+  /** The total the customer saw, in rupees. */
+  total: z.number().positive(),
+  name: text(2, 100),
+  phone,
+  email: z.union([z.literal(''), z.email().max(150)]).optional().transform((v) => v || null),
+  notes: optionalText(500),
+  consent: z.literal(true),
 });
 
 const enquirySchema = z.object({
@@ -84,6 +97,17 @@ export function publicRoutes() {
     const { reference, phone: mobile } = validate(trackSchema, req.body);
     res.set('Cache-Control', 'no-store');
     ok(res, await track(reference, mobile));
+  });
+
+  r.post('/orders', limited(6, 10), async (req, res) => {
+    const { repeated, ...order } = await createOrder(validate(orderSchema, req.body));
+    if (!repeated) console.log(`[order] ${order.reference} ${order.total}`);
+    ok(res, order, repeated ? 200 : 201);
+  });
+
+  r.post('/orders/track', limited(10, 15), perReference, async (req, res) => {
+    const { reference, phone: mobile } = validate(trackSchema.extend({ reference: z.string().trim().toUpperCase().regex(/^CWS-[A-Z0-9]{6,12}$/) }), req.body);
+    ok(res, await trackOrder(reference, mobile));
   });
 
   r.post('/enquiries', limited(5, 10), async (req, res) => {

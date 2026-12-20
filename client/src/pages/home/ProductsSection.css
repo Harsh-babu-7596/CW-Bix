@@ -1,20 +1,23 @@
 @reference "../../styles/index.css";
 
 .products { @apply bg-subtle py-24 md:py-36; }
-.products__grid { @apply grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20; }
+.products__cart { @apply sticky bottom-5 z-10 mt-8 lg:ml-[24.5rem]; font-variant-numeric: tabular-nums; }
+.products__grid { @apply mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[21rem_1fr] lg:gap-14; }
+.products__list { @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-3; }
 .products__text { @apply mt-5 max-w-[46ch] text-lg text-muted; }
 
 /* Categories: chips on phones; on desktop large thin capitals, the chosen one in full colour with a bar in front */
-.products__tabs { @apply mt-10 flex flex-wrap gap-2 lg:mt-14 lg:block; }
+.products__tabs { @apply flex flex-wrap content-start gap-2 lg:block; }
+/* Colours fade only under the mouse: when products load and the chosen category changes, it must be readable at once */
 .product-tab {
-  @apply min-h-11 rounded-control border border-line bg-surface px-4 text-left text-primary transition-colors duration-200 hover:border-primary
-    lg:flex lg:w-full lg:items-center lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-1.5 lg:text-[1.75rem] lg:leading-snug lg:font-light lg:text-muted lg:uppercase lg:hover:text-primary;
+  @apply min-h-11 rounded-control border border-line bg-surface px-4 text-left text-primary hover:border-primary hover:transition-colors hover:duration-200
+    lg:flex lg:w-full lg:items-center lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-1.5 lg:text-[1.4rem] lg:leading-snug lg:font-light lg:text-muted lg:uppercase lg:hover:text-primary;
 }
 .product-tab::before { content: ""; @apply hidden h-px w-0 bg-current transition-[width,margin] duration-300 lg:block; }
 .product-tab[aria-pressed="true"] { @apply border-primary bg-primary text-on-primary lg:bg-transparent lg:font-normal lg:text-primary; }
 .product-tab[aria-pressed="true"]::before { @apply lg:mr-5 lg:w-12; }
 
-.product-panel { @apply flex min-h-96 flex-col justify-center border border-line bg-surface p-7 sm:p-12 lg:self-center; }
+.product-panel { @apply flex min-h-96 flex-col justify-center border border-line bg-surface p-7 sm:p-12; }
 .product-panel__icon { @apply mb-10 size-32 text-primary sm:size-44; }
 .product-panel .product-panel__title { @apply text-2xl font-light sm:text-3xl; }
 .product-panel__note { @apply mt-3 text-lg text-muted; }

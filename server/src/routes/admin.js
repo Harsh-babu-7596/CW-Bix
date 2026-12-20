@@ -1,13 +1,15 @@
-import { Router } from 'express';
+import express, { Router } from 'express';
 import { z } from 'zod';
 import { changePassword, login, loginLimits, logout, requireAdmin, session } from '../auth.js';
-import { DEVICE_TYPES, ENQUIRY_STATUSES, ENQUIRY_TOPICS, STATUSES, WARRANTY } from '../constants.js';
+import { DEVICE_TYPES, ENQUIRY_STATUSES, ENQUIRY_TOPICS, ORDER_STATUSES, STATUSES, WARRANTY } from '../constants.js';
 import { iso, one, pool, query, transaction } from '../db.js';
 import { dateStr, HttpError, id, ok, optionalText, phone, timeStr, validate } from '../lib/http.js';
 import { csvCell } from '../lib/csv.js';
 import { hhmm, nowIST } from '../lib/time.js';
 import { availability, centreBySlug } from '../services/availability.js';
 import { createAppointment, lockSlot } from '../services/booking.js';
+import { listOrders, setOrderStatus } from '../services/orders.js';
+import { savePhoto } from '../services/photos.js';
 import { getSettings } from '../services/site.js';
 
 const text = (min, max) => z.string().trim().min(min).max(max);
@@ -102,7 +104,7 @@ const productSchema = z.object({
   category: text(1, 60), name: text(2, 120), brand: optionalText(60), description_en: optionalText(500), description_hi: optionalText(500),
   // Images are served from this site only.
   image_url: z.union([z.literal(''), z.null(), z.string().regex(/^\/[A-Za-z0-9/_.-]{1,290}$/)]).optional().transform((v) => v || null),
-  price: money.optional(), enabled: bool.optional(), sort_order: z.coerce.number().int().min(-999).max(9999).optional(),
+  price: money.optional(), stock: z.coerce.number().int().min(0).max(9999).optional(), enabled: bool.optional(), sort_order: z.coerce.number().int().min(-999).max(9999).optional(),
 });
 
 const SETTINGS = {
@@ -135,6 +137,7 @@ export function adminRoutes() {
         (SELECT COUNT(*) FROM appointments WHERE status = 'awaiting_approval') AS awaiting_approval,
         (SELECT COUNT(*) FROM appointments WHERE status = 'ready') AS ready,
         (SELECT COUNT(*) FROM customer_enquiries WHERE status = 'new') AS new_enquiries,
+        (SELECT COUNT(*) FROM orders WHERE status = 'placed') AS new_orders,
         (SELECT COUNT(*) FROM repair_jobs j JOIN appointments a ON a.id = j.appointment_id WHERE a.status = 'completed' AND j.completed_at >= ?) AS completed_month,
         (SELECT COALESCE(SUM(j.final_charge), 0) FROM repair_jobs j JOIN appointments a ON a.id = j.appointment_id WHERE a.status = 'completed' AND j.completed_at >= ?) AS charged_month`,
     [today, ACTIVE, month, month]);
@@ -142,7 +145,7 @@ export function adminRoutes() {
     ok(res, {
       today, kpis: {
         today: k.today, awaitingConfirmation: k.awaiting_confirmation, inWorkshop: k.in_workshop, awaitingApproval: k.awaiting_approval,
-        ready: k.ready, newEnquiries: k.new_enquiries, completedThisMonth: k.completed_month, chargedThisMonth: Number(k.charged_month),
+        ready: k.ready, newEnquiries: k.new_enquiries, newOrders: k.new_orders, completedThisMonth: k.completed_month, chargedThisMonth: Number(k.charged_month),
       },
       upcoming: upcoming.map(listRow),
     });
@@ -381,8 +384,45 @@ export function adminRoutes() {
     ok(res, {});
   });
 
+  // The admin screen shrinks photos before sending them, so 2 MB is plenty. Read only after the session check above.
+  r.post('/products/photo', express.raw({ type: ['image/webp', 'image/jpeg'], limit: '2mb' }), async (req, res) => {
+    ok(res, { url: await savePhoto(req.body) }, 201);
+  });
+
+  // Rows from the Excel upload. A product with the same name is updated, others are added; all rows are saved or none.
+  // Only the columns that were filled in are sent, so an empty cell never erases what is already there.
+  r.post('/products/import', async (req, res) => {
+    const { products } = validate(z.object({ products: z.array(productSchema).min(1).max(500) }), req.body);
+    const categories = Object.fromEntries((await query('SELECT id, slug FROM product_categories')).map((c) => [c.slug, c.id]));
+    const result = await transaction(async (conn) => {
+      const count = { created: 0, updated: 0 };
+      for (const [i, { category, ...all }] of products.entries()) {
+        if (!categories[category]) throw new HttpError(400, 'invalid', `Unknown category "${category}"`, { [`products.${i}.category`]: 'choose' });
+        const given = req.body.products[i];
+        const set = { ...Object.fromEntries(Object.entries(all).filter(([k]) => k in given)), category_id: categories[category] };
+        const [[existing]] = await conn.query('SELECT id FROM products WHERE name = ? ORDER BY id LIMIT 1 FOR UPDATE', [all.name]);
+        if (existing) { await conn.query('UPDATE products SET ? WHERE id = ?', [set, existing.id]); count.updated++; }
+        else { await conn.query('INSERT INTO products SET ?', [set]); count.created++; }
+      }
+      return count;
+    });
+    console.log(`[admin] imported products: ${result.created} new, ${result.updated} updated`);
+    ok(res, result);
+  });
+
   r.delete('/products/:id', async (req, res) => {
     await query('DELETE FROM products WHERE id = ?', [validate(id, req.params.id)]);
+    ok(res, {});
+  });
+
+  // ---------- Orders ----------
+  r.get('/orders', async (req, res) => {
+    ok(res, await listOrders(validate(z.object({ status: z.enum(ORDER_STATUSES).optional(), page: z.coerce.number().int().min(1).max(10_000).default(1) }), req.query)));
+  });
+
+  r.patch('/orders/:id', async (req, res) => {
+    const { status } = validate(z.object({ status: z.enum(ORDER_STATUSES) }), req.body);
+    await setOrderStatus(validate(id, req.params.id), status);
     ok(res, {});
   });
 

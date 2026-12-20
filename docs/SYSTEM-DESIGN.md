@@ -88,6 +88,9 @@ erDiagram
   appointments ||--|| repair_jobs : "estimate, charge"
   product_categories ||--o{ products : "contains"
   products ||--o{ customer_enquiries : "asked about"
+  customers ||--o{ orders : "places"
+  orders ||--|{ order_items : "contains"
+  products ||--o{ order_items : "ordered as"
   admins ||--o{ admin_sessions : "signed in"
 ```
 
@@ -168,7 +171,8 @@ after `SESSION_HOURS` (12 by default), on sign-out, and for all other devices wh
 | Service switched off | Disappears from the booking form at once (`/api/site`); the API also refuses it. |
 | Centre switched off | Not offered for booking. |
 | Hours, slot length, places per slot, holidays | Change availability immediately. |
-| Products | Epson page list updates from the database; a price appears only when entered. |
+| Products | The home page shop and the Epson page update from the database. A product can be ordered online once it has a price and stock; without a price it shows "Ask on WhatsApp". Add products one by one or upload an Excel file (matched by name; all rows are saved or none). |
+| Orders | Reserved online, paid and collected at the shop. Placing an order takes the pieces out of stock under a row lock, so the last piece cannot be sold twice; cancelling puts them back. The server works out the total itself. At most 5 of one product per order. Orders do not expire: cancel the ones nobody collects. |
 | Auto-confirm setting | New online bookings become *confirmed* instead of *requested*. |
 | Contact details, address, hours *text* | Stored for the API, but the prerendered pages use `client/src/config/business.ts`. Change both and rebuild (a known limitation; see §8). |
 
@@ -181,7 +185,7 @@ after `SESSION_HOURS` (12 by default), on sign-out, and for all other devices wh
 | CSRF | Per-session token in a header for every admin write, *plus* an Origin check on every POST/PATCH/PUT/DELETE, *plus* JSON-only bodies (forms on other sites cannot send JSON). |
 | Brute force | Login: 10 failures per IP and 5 per username in 15 minutes. Tracking, booking and enquiries also rate-limited. Real visitor IP taken from cloudflared (trusted only from loopback). |
 | SQL injection | Parameterised queries everywhere (mysql2 placeholders); `LIKE` wildcards escaped in search. |
-| Input | zod schemas on every route, with length limits; unknown settings keys rejected; product images limited to paths on this site; map links must be https. |
+| Input | zod schemas on every route, with length limits; unknown settings keys rejected; product images limited to paths on this site; uploaded photos checked by content (JPEG or WebP, 2 MB) and stored outside the project under a generated name; map links must be https. |
 | XSS | React escapes output; strict CSP: scripts only from this site plus the exact hashes of React's two inline scripts, `frame-ancestors 'none'`, `object-src 'none'`. |
 | Headers | helmet: CSP, nosniff, Referrer-Policy, COOP/CORP, no X-Powered-By; HSTS once a permanent HTTPS domain is set; Permissions-Policy denies camera, mic, location, payment. |
 | CORS | None: same origin only. No `Access-Control-Allow-Origin` is ever sent. |
@@ -197,13 +201,14 @@ after `SESSION_HOURS` (12 by default), on sign-out, and for all other devices wh
 All responses are `{ "ok": true, "data": … }` or `{ "ok": false, "error": { "code", "message", "fields"? } }` with a matching HTTP status.
 
 **Public:** `GET /api/health` · `GET /api/site` · `GET /api/availability?centre&date` · `POST /api/appointments` ·
-`POST /api/appointments/track` · `POST /api/enquiries`
+`POST /api/appointments/track` · `POST /api/enquiries` ·
+`POST /api/orders` · `POST /api/orders/track`
 
 **Admin** (session + CSRF): `POST login | logout | password` · `GET session | dashboard` ·
 `GET/POST appointments` · `GET appointments.csv` · `GET/PATCH appointments/:id` · `POST appointments/:id/status | reschedule | notes` ·
 `PUT appointments/:id/job` · `GET availability` · `GET centres`, `PATCH centres/:id`, `PUT centres/:id/hours` ·
 `GET/POST blocked-dates`, `DELETE blocked-dates/:id` · `GET services`, `PATCH services/:id` ·
-`GET/POST products`, `PATCH/DELETE products/:id` · `GET enquiries`, `PATCH enquiries/:id` · `GET/PATCH settings`
+`GET/POST products`, `PATCH/DELETE products/:id`, `POST products/import`, `POST products/photo` · `GET orders`, `PATCH orders/:id` · `GET enquiries`, `PATCH enquiries/:id` · `GET/PATCH settings`
 
 Error codes the site understands: `invalid`, `slot_full`, `slot_unavailable`, `not_found`, `rate_limited`, `unauthorized`,
 `csrf`, `forbidden_origin`, `unavailable` (database down), `generic`. The website treats anything that is not this
@@ -228,4 +233,5 @@ JSON shape (a tunnel error page, for example) as *offline* and shows the shop's 
 - **Rate limits are in memory.** Fine for one process; a restart resets them. Several processes would need a shared store.
 - **One admin role.** Every admin can do everything; there is no per-staff permission level or audit log beyond "who changed status/notes".
 - **Android/Termux deployment is documented but untested.**
-- **No image upload.** Product images must already be in `client/public/images`.
+- **No online payment or delivery.** Orders are paid for and collected at the shop.
+- **Photos are not cleaned up.** Uploaded product photos stay in `~/.computer-world/uploads` after a product is deleted or its photo replaced.

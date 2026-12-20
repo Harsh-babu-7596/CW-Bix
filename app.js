@@ -3,7 +3,7 @@ const STORE_KEY = 'cw_bookings';
 const SLOT_CAPACITY = 3; // bookings allowed per slot per branch
 const SLOTS = ['10:30','11:30','12:30','13:30','14:30','15:30','16:30','17:30','18:30','19:30'];
 const BRANCHES = {
-  service: { name: 'Service Centre – Gwalior Road', phone: '919513445311' },
+  service: { name: 'Service Centre – Gwalior Road', phone: '919243503404' },
   store:   { name: 'Store – Nawada Bhag, Ater Road', phone: '919907070513' }
 };
 const PRODUCTS = [

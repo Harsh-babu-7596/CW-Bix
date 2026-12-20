@@ -1,3 +1,4 @@
+import { MAX_PER_ITEM } from '../constants.js';
 import { pool, query } from '../db.js';
 import { hhmm } from '../lib/time.js';
 
@@ -27,7 +28,7 @@ export async function publicSite() {
     LEFT JOIN service_device_types d ON d.service_id = s.id
     WHERE s.enabled = 1 GROUP BY s.id ORDER BY s.sort_order, s.id`);
   const categories = await query('SELECT id, slug, name_en, name_hi FROM product_categories ORDER BY sort_order, id');
-  const products = await query(`SELECT p.id, c.slug AS category, p.name, p.brand, p.description_en, p.description_hi, p.image_url, p.price
+  const products = await query(`SELECT p.id, c.slug AS category, p.name, p.brand, p.description_en, p.description_hi, p.image_url, p.price, p.stock
     FROM products p JOIN product_categories c ON c.id = p.category_id WHERE p.enabled = 1 ORDER BY p.sort_order, p.id`);
   return {
     business: {
@@ -45,6 +46,8 @@ export async function publicSite() {
     })),
     services: services.map((x) => ({ slug: x.slug, name: { en: x.name_en, hi: x.name_hi }, featured: Boolean(x.featured), centres: x.centres.split(','), devices: x.devices ? x.devices.split(',') : [] })),
     categories: categories.map((c) => ({ slug: c.slug, name: { en: c.name_en, hi: c.name_hi } })),
-    products: products.map((p) => ({ id: p.id, category: p.category, name: p.name, brand: p.brand, description: p.description_en ? { en: p.description_en, hi: p.description_hi || p.description_en } : null, image: p.image_url, price: p.price })),
+    products: products.map((p) => ({ id: p.id, category: p.category, name: p.name, brand: p.brand, description: p.description_en ? { en: p.description_en, hi: p.description_hi || p.description_en } : null, image: p.image_url, price: p.price,
+      // How many can go in one order: 0 means it cannot be bought online. The exact stock stays private.
+      canOrder: p.price > 0 ? Math.min(p.stock, MAX_PER_ITEM) : 0 })),
   };
 }

@@ -114,6 +114,6 @@ moving circuit lines, and all other looping illustration animations.
 
 ## 8. Page overrides
 
-- [Home page, header and footer](pages/home.md)
+- [All public pages](pages/public.md): the tokens, fonts and shapes below now apply to the admin area only
 
 If another page needs to differ, add `docs/design-system/pages/<page>.md`; its rules override this file for that page.

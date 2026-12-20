@@ -12,6 +12,10 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     @keyframes rise { from { opacity: 0; transform: translateY(3rem); } }
-    .about__title, .about__text, .about__point { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    .about__text, .about__point { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    /* The statement lights up word by word */
+    @keyframes light-up { from { opacity: .5; } }
+    .about__title { view-timeline: --statement; }
+    .about__word { animation: light-up linear both; animation-timeline: --statement; animation-range: cover calc(12% + var(--i) * 4%) cover calc(20% + var(--i) * 4%); }
   }
 }

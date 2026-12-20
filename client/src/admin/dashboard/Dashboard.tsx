@@ -21,6 +21,7 @@ export function Dashboard() {
     ['In workshop', k.inWorkshop, list('status=active')],
     ['Awaiting approval', k.awaitingApproval, list('status=awaiting_approval')],
     ['Ready for pickup', k.ready, list('status=ready')],
+    ['New orders', k.newOrders, '/admin/orders'],
     ['New enquiries', k.newEnquiries, '/admin/enquiries'],
     ['Completed this month', k.completedThisMonth, list('status=completed')],
     ['Charged this month', money(k.chargedThisMonth), list('status=completed')],

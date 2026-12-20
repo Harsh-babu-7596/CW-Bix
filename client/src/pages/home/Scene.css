@@ -2,16 +2,18 @@
 
 /* --lift crops a little sky, so that the lake shows on the first screen. */
 /* --travel goes from 0 (top of the page) to 1 (end of the landscape); set by Scene.tsx while scrolling. */
-.scene { --travel: 0; --front-height: 160.2vw; --lift: 4.5vw; @apply relative isolate; background: #16331f; }
-@media (max-aspect-ratio: 4/5) { .scene { --front-height: 338.7vw; --lift: 0px; } }
+.scene { --travel: 0; --front-height: 166.6vw; --lift: 6vw; @apply relative isolate; background: #16331f; }
+@media (max-aspect-ratio: 4/5) { .scene { --front-height: 352.3vw; --lift: 0px; } }
 
 /* As tall as the content, so that the picture stops where the content stops */
 .scene__track { @apply pointer-events-none absolute inset-0 -z-10; }
 /* Stays on screen while the content scrolls over it. lvh: no jump when a phone hides its address bar. */
 .scene__view { @apply sticky top-0 overflow-hidden; height: 100lvh; }
-.scene__layer { @apply absolute inset-x-0 top-0 h-auto w-full max-w-none; will-change: transform; }
-.scene__layer--front { transform: translate3d(0, calc(var(--travel) * (100lvh - 100% + var(--lift)) - var(--lift)), 0); }
-.scene__layer--back { transform: translate3d(0, calc(var(--travel) * (100lvh - var(--front-height)) * .82 - var(--lift)), 0); }
+/* A little wider than the screen: the layers also drift sideways with the mouse, the near one further than the far one */
+.scene__layer { @apply absolute top-0 left-[-2%] h-auto w-[104%] max-w-none; will-change: transform; }
+.scene__layer--front { transform: translate3d(0, calc(var(--travel) * (100lvh - 100% + var(--lift)) - var(--lift)), 0); translate: calc(var(--px) * -1.4vw); }
+.scene__layer--back { transform: translate3d(0, calc(var(--travel) * (100lvh - var(--front-height)) * .82 - var(--lift)), 0); translate: calc(var(--px) * -.4vw); }
+.scene .scene-light { @apply z-0; }
 
 /* Keeps white text readable: darker under the header and on the text side, and everywhere once the board fills the screen */
 .scene__shade { @apply absolute inset-0; background:

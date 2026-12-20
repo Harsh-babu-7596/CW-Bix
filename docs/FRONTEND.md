@@ -16,21 +16,22 @@ client/src/
     theme.css              colours, fonts, radii (design tokens: primary, accent, deep, ink, muted, subtle, line ...)
     base.css               element defaults: body, headings, focus ring
     components.css         shared classes: .wrap .band .surface .btn .btn-* .field .link .skeleton
-    skin.css               the new look inside class="skin": home page, header, footer (see design-system/pages/home.md)
+    skin.css               the new look inside class="skin": all public pages (see design-system/pages/public.md)
     animations.css         movement for illustrations, only inside .art-live (one or two per view)
     print.css              print rules (.no-print)
 
   components/
     layout/                Header, Footer, WhatsAppButton, Logo, LangSwitch, Layout
     common/                Field, EnquiryForm, Location, ReachUs
-    art/                   flat SVG illustrations (PrinterArt, ServiceArt) and palette.ts
+    art/                   flat SVG illustrations (PrinterArt) and palette.ts
+    scene/                 the landscape pictures, SceneFront (a crop) and PageBanner (title strip)
     routing/               ErrorBoundary, PageSkeleton, ScrollManager
 
   pages/                   one folder per page
-    home/                  HomePage + one file per section (HeroSection, ServicesSection, ...)
+    home/                  HomePage + one file per section (HeroSection, ServicesSection, ...); shop/ = product cards, cart, checkout
     brand/                 BrandPage (Epson and HP) + its sections
     booking/               BookingPage, schema.ts, StepProgress, Choices, Slots, Confirmation, steps/*
-    track/                 TrackPage, TrackResult
+    track/                 TrackPage, TrackResult (repairs), OrderResult (shop orders)
     not-found/             NotFoundPage
 
   admin/                   staff area at /admin (loaded only when opened)

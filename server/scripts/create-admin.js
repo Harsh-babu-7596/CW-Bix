@@ -6,8 +6,8 @@ import { pool } from '../src/db.js';
 import { ask } from './prompt.js';
 
 try {
-  const username = (process.env.CW_ADMIN_USER || await ask('Admin username: ')).toLowerCase();
-  if (!/^[a-z0-9._-]{3,50}$/.test(username)) throw new Error('Use 3-50 letters, digits, dots, dashes or underscores.');
+  const username = (process.env.CW_ADMIN_USER || await ask('Admin email or username: ')).toLowerCase();
+  if (!/^[a-z0-9._@+-]{3,50}$/.test(username)) throw new Error('Use an email address, or 3-50 letters, digits, dots, dashes or underscores.');
   const password = process.env.CW_ADMIN_PASSWORD || await ask('Password (at least 10 characters): ', { hidden: true });
   const rule = passwordRule.safeParse(password);
   if (!rule.success) throw new Error(rule.error.issues[0].message);

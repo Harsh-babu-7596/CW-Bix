@@ -1,6 +1,6 @@
 @reference "../../styles/index.css";
 
-.booking { @apply max-w-[60rem] py-10 md:py-14; }
+.booking { @apply py-10 md:py-14; }
 /* The form sits on a white card with a thin border */
 .booking__form { @apply mt-8 rounded-panel border border-line bg-surface p-5 sm:p-10; }
 /* "Step 2 of 5" on phones, where the progress bar has no labels */

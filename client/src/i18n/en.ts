@@ -3,8 +3,8 @@ type Item = [title: string, text: string, serviceSlug: string];
 
 export const en = {
   skip: 'Skip to content',
-  nav: { home: 'Home', products: 'Products', services: 'Services', epson: 'Epson Service Centre', hp: 'HP Service Centre', about: 'About Us', contact: 'Contact', book: 'Book Appointment', track: 'Track a repair', menu: 'Open menu', close: 'Close menu', language: 'Language' },
-  common: { darkMode: 'Dark mode', call: 'Call', whatsapp: 'WhatsApp', directions: 'Get directions', book: 'Book a service', back: 'Back', next: 'Continue', retry: 'Try again', loading: 'Loading', optional: 'optional', tbc: 'To be confirmed', hours: 'Opening hours', address: 'Address', phone: 'Phone', email: 'Email', notFound: 'This page does not exist', notFoundText: 'The address may have changed. Start again from the home page.', goHome: 'Go to home page', crash: 'This page could not load. Check your connection and reload.', reload: 'Reload' },
+  nav: { home: 'Home', products: 'Products', services: 'Services', epson: 'Epson Service Centre', hp: 'HP Care', about: 'About Us', contact: 'Contact', book: 'Book Appointment', track: 'Track a repair or order', menu: 'Open menu', close: 'Close menu', language: 'Language' },
+  common: { darkMode: 'Dark mode', music: 'Background music', call: 'Call', whatsapp: 'WhatsApp', directions: 'Get directions', book: 'Book a service', back: 'Back', next: 'Continue', retry: 'Try again', loading: 'Loading', optional: 'optional', tbc: 'To be confirmed', hours: 'Opening hours', address: 'Address', phone: 'Phone', email: 'Email', notFound: 'This page does not exist', notFoundText: 'The address may have changed. Start again from the home page.', goHome: 'Go to home page', crash: 'This page could not load. Check your connection and reload.', reload: 'Reload' },
   hero: {
     title: 'Your Technology. Our Expertise.',
     text: 'Computer sales, expert repairs, printer servicing and toner refilling — all under one roof in Bhind.',
@@ -24,10 +24,18 @@ export const en = {
       networking: 'Wi-Fi, LAN cabling and shared printers for offices and schools.',
     } as Record<string, string>,
   },
-  products: { title: 'Products at the shop', text: 'Pick a category and ask us what is available. We reply with current models and prices.', ask: 'Ask on WhatsApp', write: 'Send an enquiry', msg: 'Hello Computer World, I want to know about' },
+  products: { title: 'Products at the shop', text: 'Order online and collect from the shop. If a product has no price yet, ask us on WhatsApp.', ask: 'Ask on WhatsApp', write: 'Send an enquiry', msg: 'Hello Computer World, I want to know about' },
+  shop: {
+    add: 'Add to cart', soldOut: 'Not in stock', cart: 'Your cart', open: 'View cart', empty: 'Your cart is empty.', close: 'Close', each: 'each',
+    less: 'One less', more: 'One more', remove: 'Remove', total: 'Total', payAtShop: 'Nothing to pay now. Pay at the shop when you collect.', collect: 'Collect from',
+    details: 'Your details', notes: 'Note for the shop', place: 'Place order', placing: 'Placing order', consent: 'I agree that Computer World may store these details to handle my order.',
+    done: 'Order placed', doneText: 'We will get it ready and contact you. Please wait for our call or check the order status before coming.', reference: 'Order reference', keep: 'Keep this reference and your mobile number to check the order.', track: 'Check order status',
+    current: 'Order status', placedOn: 'Ordered', cancelled: 'This order was cancelled. Contact the shop if you did not expect this.',
+    statuses: { placed: 'Order received', ready: 'Ready to collect', collected: 'Collected', cancelled: 'Cancelled' } as Record<string, string>,
+  },
   centres: {
     epsonTitle: 'Epson Service Centre, Bhind', epsonText: 'Ink tank and inkjet printer servicing on Gwalior Road, opposite the Govt Hospital.', epsonCta: 'Visit Epson Service Centre',
-    hpTitle: 'HP Service Centre, Bhind', hpText: 'LaserJet, DeskJet and ink printer servicing, with toner and cartridge help.', hpCta: 'Visit HP Service Centre',
+    hpTitle: 'HP Care, Bhind', hpText: 'LaserJet, DeskJet and ink printer servicing, with toner and cartridge help.', hpCta: 'Visit HP Care',
   },
   about: {
     title: 'One local team for the whole desk',
@@ -53,7 +61,7 @@ export const en = {
     ] as Pair[],
   },
   contact: {
-    title: 'Visit, call or write', hoursTbc: 'Hours to be confirmed. Please call before visiting.', addressTbc: 'HP service address to be confirmed. Please call for directions.', phoneTbc: 'Main shop number',
+    title: 'Visit, call or write', hoursTbc: 'Hours to be confirmed. Please call before visiting.', addressTbc: 'HP Care address to be confirmed. Please call for directions.', phoneTbc: 'Main shop number',
     formTitle: 'Send an enquiry', name: 'Your name', phone: 'Mobile number', email: 'Email', topic: 'About', message: 'Message', send: 'Send enquiry', sending: 'Sending',
     sent: 'Enquiry received', sentText: 'The shop has your message and number.', another: 'Send another',
     topics: { general: 'General question', product: 'A product', computer: 'Computer or laptop repair', epson: 'Epson printer', hp: 'HP printer', appointment: 'An appointment' } as Record<string, string>,
@@ -96,7 +104,7 @@ export const en = {
       ] as Pair[],
     },
     hp: {
-      title: 'HP printer service in Bhind', text: 'Paper not feeding, toner smudges or a printer that shows offline? Book a time for your HP LaserJet, DeskJet or ink printer.', cta: 'Book HP service',
+      title: 'HP Care, Bhind', text: 'Paper not feeding, toner smudges or a printer that shows offline? Book a time for your HP LaserJet, DeskJet or ink printer.', cta: 'Book HP Care',
       warranty: 'Bring your bill and the serial number. We will help you find out the warranty status. Cover for any repair is decided by HP, not by this website.',
       items: [
         ['LaserJet servicing', 'Faded pages, smudges, noise and worn rollers.', 'hp-laserjet'],
@@ -133,19 +141,19 @@ export const en = {
     when: 'When', where: 'Service centre', device: 'Device', contact: 'Contact',
   },
   track: {
-    title: 'Track your repair', text: 'Enter the booking reference and the mobile number you booked with.', reference: 'Booking reference', refHint: 'It starts with CW-', mobile: 'Mobile number', submit: 'Show status', searching: 'Checking',
-    current: 'Current status', history: 'Updates', estimate: 'Estimated cost', cancelled: 'This appointment was cancelled. Contact the shop if you did not expect this.', again: 'Check another booking',
+    title: 'Track a repair or order', text: 'Enter your reference and the mobile number you gave.', reference: 'Reference', refHint: 'It starts with CW- for a repair or CWS- for an order', mobile: 'Mobile number', submit: 'Show status', searching: 'Checking',
+    current: 'Current status', history: 'Updates', estimate: 'Estimated cost', cancelled: 'This appointment was cancelled. Contact the shop if you did not expect this.', again: 'Check another one',
     statuses: { requested: 'Appointment requested', confirmed: 'Appointment confirmed', received: 'Device received', diagnosing: 'Under diagnosis', awaiting_approval: 'Awaiting your approval', awaiting_parts: 'Awaiting spare parts', repairing: 'Repair in progress', ready: 'Ready for collection', completed: 'Completed', cancelled: 'Cancelled' } as Record<string, string>,
   },
   errors: {
-    required: 'Please fill this in', name: 'Enter your full name', mobile: 'Enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9', email: 'This email address looks incomplete', problem: 'Describe the problem in a few words', consent: 'We need your agreement to store the booking', choose: 'Please choose one', reference: 'Enter the reference from your booking, starting with CW-',
-    offline: 'The server could not be reached, so we cannot confirm that this was sent. Try again, or call or WhatsApp us.', slot_full: 'That time was just taken. Please choose another.', not_found: 'No booking matches this reference and mobile number.', rate_limited: 'Too many attempts. Please wait a few minutes.', generic: 'Something went wrong. Please try again, or call the shop.',
+    required: 'Please fill this in', name: 'Enter your full name', mobile: 'Enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9', email: 'This email address looks incomplete', problem: 'Describe the problem in a few words', consent: 'We need your agreement to store the booking', choose: 'Please choose one', reference: 'Enter the reference from your booking, starting with CW- or CWS-',
+    offline: 'The server could not be reached, so we cannot confirm that this was sent. Try again, or call or WhatsApp us.', out_of_stock: 'Something in your cart is no longer available in that quantity. We have updated the cart; please check it.', price_changed: 'A price has just changed. Please check the new total and order again.', slot_full: 'That time was just taken. Please choose another.', not_found: 'No booking or order matches this reference and mobile number.', rate_limited: 'Too many attempts. Please wait a few minutes.', generic: 'Something went wrong. Please try again, or call the shop.',
   } as Record<string, string>,
   footer: { trademarks: 'Epson and EcoTank are trademarks of Seiko Epson Corporation. HP, LaserJet and DeskJet are trademarks of HP Inc. This website is run by Computer World.', visit: 'Pages', reach: 'Contact' },
   seo: {
     '/': ['Computer World Bhind | Computer, Laptop & Printer Repair', 'Computer shop in Bhind, Madhya Pradesh for laptop and computer repair, printer servicing, toner refilling, accessories and sales. Book a service online.'],
     '/epson-service-center': ['Epson Service Centre Bhind | Computer World', 'Epson printer service in Bhind on Gwalior Road: EcoTank and inkjet servicing, print quality, paper jams and error diagnosis. Book online.'],
-    '/hp-service-center': ['HP Printer Service Centre Bhind | Computer World', 'HP printer service in Bhind by Computer World: LaserJet, DeskJet and inkjet servicing, toner, paper feeding and connection problems. Book online.'],
+    '/hp-service-center': ['HP Care Bhind: Printer Service | Computer World', 'HP Care by Computer World, Bhind: LaserJet, DeskJet and inkjet servicing, toner, paper feeding and connection problems. Book online.'],
     '/book-appointment': ['Book a Repair Appointment | Computer World Bhind', 'Choose a service centre, date and time for your computer or printer repair in Bhind.'],
     '/track-service': ['Track Your Repair | Computer World Bhind', 'Check your appointment and repair status with your booking reference and mobile number.'],
   } as Record<string, Pair>,

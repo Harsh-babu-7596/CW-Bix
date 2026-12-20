@@ -46,6 +46,8 @@ export const config = {
   production: e.NODE_ENV === 'production',
   publicUrl: (e.PUBLIC_URL || '').replace(/\/+$/, ''),
   sessionHours: Number(e.SESSION_HOURS || 12),
+  /** Product photos added in the admin area, served at /uploads. */
+  uploadDir: e.UPLOAD_DIR || path.join(dataDir, 'uploads'),
   backupDir: e.BACKUP_DIR || path.join(dataDir, 'backups'),
   clientDir: e.CLIENT_DIR || releaseDir || path.resolve(serverRoot, '../client/dist'),
   /** Commit of the running website build, when started by a deploy. */

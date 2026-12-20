@@ -44,6 +44,7 @@ If your root account cannot log in with a password (Termux, some Linux installs)
 | `DB_SSL` / `DB_SSL_CA` | off | Only for a database on another machine: use TLS, verified against the given CA file. Not needed on 127.0.0.1. |
 | `PUBLIC_URL` | empty | Your permanent address, e.g. `https://www.example.in`. Turns on HSTS and `/sitemap.xml`. Leave empty while using temporary trycloudflare links. |
 | `SESSION_HOURS` | `12` | How long an admin stays signed in. |
+| `UPLOAD_DIR` | `~/.computer-world/uploads` | Product photos added in the admin area. |
 | `BACKUP_DIR` | `~/.computer-world/backups` | Where `npm run db:backup` writes. |
 | `MYSQLDUMP` / `MYSQL` | `mysqldump` / `mysql` | Full paths if they are not on PATH (XAMPP: `C:/xampp/mysql/bin/mysqldump.exe`). |
 
@@ -117,7 +118,7 @@ that shares source code and anything else in the folder.
 ## 5. Backups
 
 ```bash
-npm run db:backup                         # compressed dump in ~/.computer-world/backups, newest 14 kept
+npm run db:backup                         # compressed dump in ~/.computer-world/backups, newest 14 kept, plus product photos
 npm run db:restore -- <file.sql.gz>       # asks you to type RESTORE first; stop the site while restoring
 ```
 
@@ -158,10 +159,10 @@ supported by every Vite binary. Turn off battery optimisation for Termux and run
 
 The site shows only verified details. Where something was not known, it says so instead of guessing:
 
-- **HP service centre:** address, phone, opening hours, and the exact wording of your authorisation with HP.
+- **HP Care:** address, phone, opening hours, and the exact wording of your authorisation with HP.
 - **Epson centre (Gwalior Road):** opening hours (booking uses Tue–Sun 10:30–20:30 until you confirm in Admin → Centres).
 - Whether **+91 99070 70513** is on WhatsApp (all WhatsApp buttons use it).
-- **Product prices:** none are shown until entered in Admin → Products.
+- **Product prices and stock:** products can be ordered online only after both are entered in Admin → Products, one by one or with **Upload Excel**.
 - A Hindi-speaking proofreader for the Hindi text.
 
 Public contact details are in `client/src/config/business.ts` (baked into the pages for search engines)

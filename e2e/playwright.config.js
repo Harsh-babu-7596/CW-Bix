@@ -1,6 +1,8 @@
 // Browser tests against the real server and a real (test) database.
 // Needs: client built (npm run build), database settings in the environment or CW_ENV_FILE,
 // and a database whose name contains "test". See README "Tests".
+import os from 'node:os';
+import path from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
 const port = Number(process.env.E2E_PORT || 3100);
@@ -23,12 +25,12 @@ export default defineConfig({
   },
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'], ...(ci ? {} : { channel: 'chrome' }) } },
-    { name: 'desktop', use: { viewport: { width: 1280, height: 900 } }, testMatch: /admin|public|theme/ },
+    { name: 'desktop', use: { viewport: { width: 1280, height: 900 } }, testMatch: /admin|public|shop|theme/ },
   ],
   webServer: {
     command: 'node ../server/src/index.js',
     url: `http://127.0.0.1:${port}/api/health`,
-    env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', NODE_ENV: 'development' },
+    env: { ...process.env, UPLOAD_DIR: path.join(os.tmpdir(), 'cw-e2e-uploads'), PORT: String(port), HOST: '127.0.0.1', NODE_ENV: 'development' },
     reuseExistingServer: !ci,
     timeout: 60_000,
     stdout: 'ignore',

@@ -15,6 +15,7 @@ export default async function globalSetup() {
   await pool.query("UPDATE services SET enabled = 1");
   await pool.query("UPDATE service_centers SET enabled = 1");
   await pool.query("DELETE FROM blocked_dates");
+  await pool.query("DELETE FROM products WHERE name LIKE 'E2E %'"); // shop.spec.js adds its own
   // A fresh random password each run, handed to the tests through the environment.
   process.env.E2E_ADMIN_USER = 'e2e-admin';
   process.env.E2E_ADMIN_PASSWORD = crypto.randomBytes(18).toString('base64url');

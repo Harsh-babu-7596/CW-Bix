@@ -25,3 +25,7 @@
 .track-update { @apply border-t border-line py-3.5; }
 .track-update__status { @apply font-medium; }
 .track-update__time { @apply text-[0.95rem] text-muted; }
+
+/* Online orders */
+.order-line { @apply flex justify-between gap-5 border-t border-line py-3.5; font-variant-numeric: tabular-nums; }
+.order-line--total { @apply text-xl text-heading; }

@@ -11,10 +11,10 @@ export const CENTERS = [
   { slug: 'epson', name_en: 'Epson Service Centre', name_hi: 'एप्सन सर्विस सेंटर', brand: 'Epson',
     address_en: 'Shop No 4, Gwalior Road, in front of Govt Hospital, Bhind, Madhya Pradesh 477001',
     address_hi: 'दुकान नं. 4, ग्वालियर रोड, शासकीय अस्पताल के सामने, भिंड, मध्य प्रदेश 477001',
-    phone: '+919513445311', maps_url: 'https://maps.google.com/maps?cid=5282672005469116753',
+    phone: '+919243503404', maps_url: 'https://maps.google.com/maps?cid=5282672005469116753',
     latitude: 26.5363185, longitude: 78.7179049,
     authorization_note: "Listed as an Epson Authorised Service Centre in Epson India's partner directory", hours_confirmed: 0 },
-  { slug: 'hp', name_en: 'HP Service Centre', name_hi: 'एचपी सर्विस सेंटर', brand: 'HP',
+  { slug: 'hp', name_en: 'HP Care', name_hi: 'HP केयर', brand: 'HP',
     address_en: null, address_hi: null, phone: null, maps_url: null, latitude: null, longitude: null,
     authorization_note: null, hours_confirmed: 0 },
 ];

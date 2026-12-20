@@ -1,0 +1,5 @@
+@reference "../../../styles/index.css";
+
+.quantity { @apply inline-flex items-center rounded-full border border-primary text-primary; }
+.quantity__button { @apply grid size-11 place-items-center rounded-full hover:bg-subtle disabled:opacity-40; }
+.quantity__value { @apply min-w-6 text-center text-ink; font-variant-numeric: tabular-nums; }

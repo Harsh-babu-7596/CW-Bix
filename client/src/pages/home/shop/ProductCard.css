@@ -1,0 +1,13 @@
+@reference "../../../styles/index.css";
+
+.shop-card { @apply flex flex-col border border-line bg-surface p-5; }
+.shop-card__picture { @apply grid h-40 place-items-center; }
+.shop-card__picture:has(img) { @apply bg-white; }
+.shop-card__image { @apply h-40 w-full object-contain; }
+.shop-card__icon { @apply size-24 text-primary; }
+.skin .shop-card__name { @apply mt-5 text-lg leading-snug; }
+.shop-card__text { @apply mt-1.5 text-[0.95rem] text-muted; }
+.shop-card__buy { @apply mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-5; }
+.shop-card__price { @apply text-2xl text-heading; font-variant-numeric: tabular-nums; }
+.shop-card__sold-out { @apply text-[0.95rem] text-muted; }
+.skin .shop-card__add { @apply px-5 text-[0.8rem]; }

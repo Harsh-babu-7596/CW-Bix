@@ -7,6 +7,7 @@ import { NewAppointment } from './appointments/NewAppointment';
 import { Dashboard } from './dashboard/Dashboard';
 import { Centres } from './manage/Centres';
 import { Enquiries } from './manage/Enquiries';
+import { Orders } from './manage/Orders';
 import { Products } from './manage/Products';
 import { Services } from './manage/Services';
 import { Settings } from './manage/Settings';
@@ -43,6 +44,7 @@ export default function AdminApp() {
         <Route path="appointments/:id" element={<AppointmentDetail />} />
         <Route path="new" element={<NewAppointment />} />
         <Route path="enquiries" element={<Enquiries />} />
+        <Route path="orders" element={<Orders />} />
         <Route path="products" element={<Products />} />
         <Route path="services" element={<Services />} />
         <Route path="centres" element={<Centres />} />

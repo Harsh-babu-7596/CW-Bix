@@ -1,6 +1,6 @@
 @reference "../../styles/index.css";
 
-.track { @apply min-h-[55vh] max-w-[60rem] py-10 md:py-14; }
+.track { @apply min-h-[55vh] py-10 md:py-14; }
 .track-form { @apply mt-6 max-w-xl space-y-5 rounded-panel border border-line bg-surface p-5 sm:p-10; }
 .track-form__intro { @apply mb-6 text-lg text-muted; }
 .track-form__reference { @apply uppercase; font-variant-numeric: tabular-nums; }

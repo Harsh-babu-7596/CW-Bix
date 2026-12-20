@@ -57,7 +57,7 @@ export const centres: Record<CentreId, Centre> = {
       hi: 'दुकान नं. 4, ग्वालियर रोड, शासकीय अस्पताल के सामने, भिंड, मध्य प्रदेश 477001',
     },
     landmarkShort: { en: 'Gwalior Road, opposite Govt Hospital', hi: 'ग्वालियर रोड, शासकीय अस्पताल के सामने' },
-    phone: '+919513445311',
+    phone: '+919243503404',
     mapsUrl: 'https://maps.google.com/maps?cid=5282672005469116753',
     geo: { lat: 26.5363185, lng: 78.7179049 },
     hours: null,
@@ -68,7 +68,7 @@ export const centres: Record<CentreId, Centre> = {
   },
   hp: {
     id: 'hp',
-    name: { en: 'HP Service Centre', hi: 'HP सर्विस सेंटर' },
+    name: { en: 'HP Care', hi: 'HP केयर' },
     brand: 'HP',
     address: null,
     landmarkShort: null,

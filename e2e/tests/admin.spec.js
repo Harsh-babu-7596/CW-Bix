@@ -38,7 +38,7 @@ test('staff handle a booking and the customer sees only public updates', async (
   noErrors();
 
   await customer.goto('/track-service');
-  await customer.getByLabel('Booking reference').fill(reference);
+  await customer.getByLabel('Reference').fill(reference);
   await customer.getByLabel('Mobile number').fill(phone);
   await customer.getByRole('button', { name: 'Show status' }).click();
   const main = customer.locator('main');

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { CalendarCheck, ClipboardList, LayoutDashboard, LogOut, MessageSquare, Package, Plus, Settings, Store, Wrench } from 'lucide-react';
+import { CalendarCheck, ClipboardList, LayoutDashboard, LogOut, MessageSquare, Package, Plus, Settings, ShoppingCart, Store, Wrench } from 'lucide-react';
 import { ThemeToggle } from '../../components/layout/ThemeToggle';
 import './AdminShell.css';
 
@@ -9,6 +9,7 @@ const nav = [
   ['/admin', 'Dashboard', LayoutDashboard],
   ['/admin/appointments', 'Appointments', CalendarCheck],
   ['/admin/new', 'New booking', Plus],
+  ['/admin/orders', 'Orders', ShoppingCart],
   ['/admin/enquiries', 'Enquiries', MessageSquare],
   ['/admin/products', 'Products', Package],
   ['/admin/services', 'Services', Wrench],

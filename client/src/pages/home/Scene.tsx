@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { SceneFront, UPRIGHT } from '../../components/scene/SceneFront';
+import { SceneLight } from '../../components/scene/SceneLight';
 import tallBack from '../../components/scene/tall-back.webp';
 import wideBack from '../../components/scene/wide-back.webp';
 import './Scene.css';
@@ -29,7 +30,7 @@ export function Scene({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} className="scene under-header on-dark">
+    <div ref={ref} className="scene live-scene under-header on-dark">
       <div className="scene__track" aria-hidden="true"><div className="scene__view">
         <picture>
           <source media={UPRIGHT} srcSet={tallBack} />
@@ -37,6 +38,7 @@ export function Scene({ children }: { children: ReactNode }) {
         </picture>
         <SceneFront className="scene__layer scene__layer--front" />
         <div className="scene__shade" />
+        <SceneLight />
       </div></div>
       {children}
     </div>

@@ -16,6 +16,9 @@ export const formatTime = (t: string) => {
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
 };
 
+/** ₹1,499 or ₹1,499.50 */
+export const formatMoney = (n: number) => `₹${n.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
+
 /** Accepts 98765 43210, +91 98765-43210 or 098765 43210 and returns the 10 digits. */
 export const cleanPhone = (v: string) => v.replace(/[\s-]/g, '').replace(/^(\+91|91(?=\d{10}$)|0)/, '');
 

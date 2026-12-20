@@ -1,0 +1,29 @@
+@reference "../../../styles/index.css";
+
+/* A panel on the right on desktop, the whole screen on phones */
+.cart { @apply fixed inset-0 m-0 ml-auto h-full max-h-none w-full max-w-none overflow-y-auto border-l border-line bg-surface text-ink sm:w-[34rem]; }
+.cart::backdrop { background: rgb(8 30 42 / .6); }
+.cart__body { @apply px-5 pb-10 sm:px-10; }
+.cart__head { @apply sticky top-0 z-10 mb-4 flex items-center justify-between border-b border-line bg-surface py-4; }
+.cart .cart__title { @apply text-2xl outline-none; }
+.cart__close { @apply grid size-11 place-items-center rounded-full text-primary hover:bg-subtle; }
+.cart__empty { @apply py-10 text-lg text-muted; }
+
+.cart-line { @apply flex items-center justify-between gap-4 border-b border-line py-4; }
+.cart-line__name { @apply min-w-0 text-lg leading-snug; }
+.cart-line__each { @apply block text-[0.95rem] text-muted; }
+.cart__total { @apply flex justify-between pt-5 text-2xl text-heading; font-variant-numeric: tabular-nums; }
+.cart__note { @apply mt-1 text-muted; }
+
+.cart__form { @apply mt-8 space-y-6 border-t border-line pt-7; }
+.cart__fields { @apply grid gap-5 sm:grid-cols-2; }
+.cart__consent { @apply flex min-h-11 items-start gap-3; }
+.cart__consent-box { @apply mt-1 size-5 shrink-0 accent-primary; }
+.cart__consent-error { @apply mt-1.5 text-[0.95rem] font-medium text-danger; }
+.cart__submit { @apply w-full; }
+.cart__failure { @apply mb-4 space-y-3 border border-danger/40 bg-warning-bg p-4; }
+
+.cart__done { @apply space-y-6 pt-4; }
+.cart__done-icon { @apply text-success; }
+.cart__reference-box { @apply border border-primary bg-subtle p-6; }
+.cart__reference { @apply my-1 text-3xl text-heading select-all; font-variant-numeric: tabular-nums; }

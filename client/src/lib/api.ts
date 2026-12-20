@@ -33,6 +33,19 @@ export interface Tracking {
 /** POST /api/enquiries */
 export interface EnquiryInput { name: string; phone: string; email?: string; topic: string; message: string }
 
+/** POST /api/orders. Nothing is paid online: the customer pays when collecting. */
+export interface OrderInput {
+  requestKey: string;
+  items: { productId: number; quantity: number }[];
+  /** The total the customer saw. The server works out its own and refuses the order if they differ. */
+  total: number;
+  name: string; phone: string; email?: string; notes?: string; consent: true;
+}
+export type OrderStatus = 'placed' | 'ready' | 'collected' | 'cancelled';
+export interface OrderCreated { reference: string; status: OrderStatus; total: number }
+/** POST /api/orders/track */
+export interface OrderTracking extends OrderCreated { placedAt: string; items: { name: string; price: number; quantity: number }[] }
+
 export class ApiError extends Error {
   constructor(public code: string) { super(code); }
 }
@@ -58,6 +71,8 @@ export const api = {
   availability: (centre: CentreId, date: string) => call<Availability>(`/availability?centre=${centre}&date=${date}`),
   createAppointment: (input: AppointmentInput) => call<AppointmentCreated>('/appointments', input),
   track: (reference: string, phone: string) => call<Tracking>('/appointments/track', { reference, phone }),
+  createOrder: (input: OrderInput) => call<OrderCreated>('/orders', input),
+  trackOrder: (reference: string, phone: string) => call<OrderTracking>('/orders/track', { reference, phone }),
   enquire: (input: EnquiryInput) => call<{ id: number }>('/enquiries', input),
 };
 

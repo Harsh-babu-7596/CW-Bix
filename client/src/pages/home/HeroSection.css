@@ -6,10 +6,10 @@
 html[lang="hi"] .home-hero__title { letter-spacing: 0; line-height: 1.45; }
 .home-hero__text { @apply mt-6 max-w-[42ch] text-xl leading-relaxed; }
 .home-hero__actions { @apply mt-9 flex flex-wrap gap-4; }
-.home-hero__discover { @apply mb-5 flex min-h-11 items-center justify-between gap-4 text-sm; }
+.home-hero__discover { @apply mb-5 lg:pr-12 flex min-h-11 items-center justify-between gap-4 text-sm; }
 .home-hero__discover .ring { @apply size-12; }
 .home-hero__discover:hover .ring { @apply bg-white text-deep; }
 
 /* Facts on a hairline at the bottom of the screen */
-.home-hero__facts { @apply grid gap-x-10 gap-y-2 border-t border-white/45 pt-5 text-[0.95rem] leading-snug sm:grid-cols-2 lg:grid-cols-[1.7fr_1.2fr_1fr_auto] lg:pr-12; }
+.home-hero__facts { @apply grid gap-x-8 gap-y-2 max-sm:pr-14 border-t border-white/45 pt-5 text-[0.95rem] leading-snug sm:grid-cols-2 lg:grid-cols-[1.5fr_auto_auto_auto] lg:pr-12; }
 .home-hero__phone { @apply -my-2.5 inline-flex min-h-11 items-center font-medium underline underline-offset-4; }

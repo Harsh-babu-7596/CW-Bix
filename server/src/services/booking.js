@@ -7,9 +7,9 @@ import { getSettings } from './site.js';
 
 // No 0/O, 1/I/L or U, so a reference read out over the phone is not misheard.
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTVWXYZ';
-export function newReference() {
+export function newReference(prefix = 'CW-') {
   const bytes = crypto.randomBytes(8);
-  let s = 'CW-';
+  let s = prefix;
   for (const b of bytes) s += ALPHABET[b % ALPHABET.length]; // 256 % 30 bias is negligible for a lookup key
   return s;
 }
@@ -96,7 +96,7 @@ export async function createAppointment(input, { source = 'web', adminId = null,
   }
 }
 
-function samePhone(a, b) {
+export function samePhone(a, b) {
   const x = Buffer.from(String(a)), y = Buffer.from(String(b));
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }

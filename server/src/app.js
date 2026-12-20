@@ -36,7 +36,9 @@ function sameOrigin(req, res, next) {
     if (!allowed) return res.status(403).json({ ok: false, error: { code: 'forbidden_origin', message: 'Requests from other sites are not accepted' } });
   }
   // Bodies must be JSON. A form on another site can only send form or text types, which are refused here.
-  if (req.get('content-type') && !req.is('application/json')) {
+  // The one exception is a product photo; another site cannot send image types either without asking first (CORS preflight).
+  const photo = req.path === '/admin/products/photo' && req.is(['image/webp', 'image/jpeg']);
+  if (req.get('content-type') && !photo && !req.is('application/json')) {
     return res.status(415).json({ ok: false, error: { code: 'invalid', message: 'Send JSON' } });
   }
   next();
@@ -88,6 +90,8 @@ export function createApp({ clientDir = config.clientDir, log = true } = {}) {
   }
 
   const api = express.Router();
+  // A product list from Excel is the one large request; it still needs a signed-in admin.
+  api.use('/admin/products/import', express.json({ limit: '1mb' }));
   api.use(express.json({ limit: '32kb' }));
   api.use(sameOrigin);
   api.use((req, res, next) => { res.set('Cache-Control', 'no-store'); res.set('X-Robots-Tag', 'noindex'); next(); });
@@ -103,6 +107,8 @@ export function createApp({ clientDir = config.clientDir, log = true } = {}) {
       res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${config.publicUrl}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
     });
   }
+
+  app.use('/uploads', express.static(config.uploadDir, { index: false, redirect: false, immutable: true, maxAge: '1y' }));
 
   if (fs.existsSync(clientDir)) {
     const html = (file) => (req, res) => res.set('Cache-Control', 'no-cache').sendFile(path.join(clientDir, file));

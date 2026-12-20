@@ -16,7 +16,7 @@ test('a customer books online and tracks the booking', async ({ page }) => {
 test('tracking with the wrong mobile number shows nothing', async ({ page }) => {
   const { reference } = await bookOnline(page, { centre: 'hp' });
   await page.goto('/track-service');
-  await page.getByLabel('Booking reference').fill(reference);
+  await page.getByLabel('Reference').fill(reference);
   await page.getByLabel('Mobile number').fill('9999999999');
   await page.getByRole('button', { name: 'Show status' }).click();
   await expect(page.getByRole('alert')).toContainText('No booking');

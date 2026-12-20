@@ -1,6 +1,9 @@
 // Runs against a real MySQL/MariaDB database. It EMPTIES the tables, so it refuses any database
 // whose name does not contain "test". Usage: CW_ENV_FILE=/path/to/test.env npm test
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { config } from '../../src/config.js';
 
@@ -16,6 +19,7 @@ const { createAppointment } = await import('../../src/services/booking.js');
 const { addDays, nowIST, weekday } = await import('../../src/lib/time.js');
 const bcrypt = (await import('bcryptjs')).default;
 
+config.uploadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cw-photos-'));
 let server, base;
 const ORIGIN = () => base;
 
@@ -52,13 +56,14 @@ const booking = (over = {}) => ({
 before(async () => {
   await migrate(() => {});
   await query('SET FOREIGN_KEY_CHECKS = 0');
-  for (const t of ['admin_sessions', 'internal_notes', 'appointment_status_history', 'repair_jobs', 'appointments', 'appointment_slots', 'customers', 'customer_enquiries', 'blocked_dates', 'admins']) {
+  for (const t of ['admin_sessions', 'internal_notes', 'appointment_status_history', 'repair_jobs', 'appointments', 'appointment_slots', 'order_items', 'orders', 'customers', 'customer_enquiries', 'blocked_dates', 'admins']) {
     await query(`DELETE FROM ${t}`);
   }
   await query('SET FOREIGN_KEY_CHECKS = 1');
   await query("UPDATE business_settings SET setting_value = '0' WHERE setting_key = 'auto_confirm'");
   await query("UPDATE service_centers SET slot_capacity = 2, enabled = 1, slot_minutes = 60");
   await query("UPDATE services SET enabled = 1");
+  await query("UPDATE products SET price = NULL, stock = 0, enabled = 1");
   await query('INSERT INTO admins (username, password_hash) VALUES (?, ?)', ['tester', await bcrypt.hash('correct-horse-battery', 4)]);
   server = createApp({ log: false }).listen(0, '127.0.0.1');
   await new Promise((r) => server.once('listening', r));
@@ -68,6 +73,7 @@ before(async () => {
 after(async () => {
   server?.close();
   await pool.end();
+  fs.rmSync(config.uploadDir, { recursive: true, force: true });
 });
 
 describe('public site', () => {
@@ -344,9 +350,120 @@ describe('admin', () => {
     await admin('DELETE', `/products/${c.json.data.id}`);
   });
 
+  test('product photos: real images only, stored once under a safe name, signed-in staff only', async () => {
+    const send = (bytes, { type = 'image/jpeg', as = { Cookie: cookie, 'X-CSRF-Token': csrf }, origin = base } = {}) => fetch(`${base}/api/admin/products/photo`, { method: 'POST', headers: { 'Content-Type': type, Origin: origin, ...as }, body: bytes });
+    const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(500, 7)]);
+    const first = await send(jpeg);
+    assert.equal(first.status, 201);
+    const { url } = (await first.json()).data;
+    assert.match(url, /^\/uploads\/[0-9a-f]{24}\.jpg$/);
+    assert.equal((await (await send(jpeg)).json()).data.url, url);
+    const photo = await fetch(base + url);
+    assert.equal(photo.headers.get('content-type'), 'image/jpeg');
+    assert.match(photo.headers.get('cache-control'), /immutable/);
+    assert.deepEqual(Buffer.from(await photo.arrayBuffer()), jpeg);
+
+    assert.equal((await send(Buffer.from(`<svg onload="alert(1)">${' '.repeat(200)}</svg>`))).status, 400);
+    assert.equal((await send(jpeg, { type: 'image/svg+xml' })).status, 415);
+    assert.equal((await send(Buffer.concat([jpeg, Buffer.alloc(2 * 1024 * 1024)]))).status, 413);
+    assert.equal((await send(jpeg, { as: {} })).status, 401);
+    assert.equal((await send(jpeg, { as: { Cookie: cookie } })).status, 403);
+    assert.equal((await send(jpeg, { origin: 'https://evil.example' })).status, 403);
+    assert.equal(fs.readdirSync(config.uploadDir).length, 1);
+    assert.equal((await fetch(`${base}/uploads/..%2f..%2fpackage.json`)).status >= 400, true);
+
+    const made = (await admin('POST', '/products', { category: 'printers', name: 'With photo', image_url: url })).json.data.id;
+    assert.equal((await call('GET', '/api/site')).json.data.products.find((p) => p.id === made).image, url);
+    await admin('DELETE', `/products/${made}`);
+  });
+
+  test('products from Excel: new ones are added, same names updated, empty cells kept, all or nothing', async () => {
+    const row = { name: 'Import test mouse', category: 'keyboards-mice', brand: 'Acme', price: 350, stock: 4 };
+    assert.deepEqual((await admin('POST', '/products/import', { products: [row] })).json.data, { created: 1, updated: 0 });
+    assert.deepEqual((await admin('POST', '/products/import', { products: [{ name: 'import TEST mouse', category: 'keyboards-mice', price: 375 }] })).json.data, { created: 0, updated: 1 });
+    const find = async (name) => (await admin('GET', '/products')).json.data.products.find((p) => p.name.toLowerCase() === name);
+    const p = await find('import test mouse');
+    assert.deepEqual([p.price, p.stock, p.brand], [375, 4, 'Acme']);
+    assert.equal((await admin('POST', '/products/import', { products: [{ name: 'Half done', category: 'keyboards-mice' }, { name: 'Bad', category: 'nope' }] })).status, 400);
+    assert.equal(await find('half done'), undefined);
+    assert.equal((await admin('POST', '/products/import', { products: Array.from({ length: 300 }, (_, i) => ({ name: `Bulk ${i}`, category: 'peripherals', description_en: 'x'.repeat(300) })) })).json.data.created, 300);
+    await query("DELETE FROM products WHERE name LIKE 'Bulk %' OR id = ?", [p.id]);
+    assert.equal((await call('POST', '/api/admin/products/import', { products: [row] })).status, 401);
+  });
+
   test('logout ends the session', async () => {
     assert.equal((await admin('POST', '/logout')).status, 200);
     assert.equal((await admin('GET', '/session')).status, 401);
+  });
+});
+
+describe('orders', () => {
+  let a, b, cookie, csrf;
+  const admin = (method, path, body) => call(method, `/api/admin${path}`, body, { cookie, csrf });
+  const order = (items, total, over = {}) => call('POST', '/api/orders', { requestKey: crypto.randomUUID(), items, total, name: 'Shop Customer', phone: '9811111111', consent: true, ...over });
+  const stock = async (id) => (await query('SELECT stock FROM products WHERE id = ?', [id]))[0].stock;
+
+  before(async () => {
+    const r = await call('POST', '/api/admin/login', { username: 'tester', password: 'correct-horse-battery' });
+    cookie = r.headers.get('set-cookie').split(';')[0]; csrf = r.json.data.csrfToken;
+    a = (await admin('POST', '/products', { category: 'peripherals', name: 'Test pen drive', price: 499.5, stock: 3 })).json.data.id;
+    b = (await admin('POST', '/products', { category: 'peripherals', name: 'No price yet', stock: 3 })).json.data.id;
+  });
+  after(async () => { await query('DELETE FROM products WHERE id IN (?)', [[a, b]]); });
+
+  test('the site says how many can be ordered, and 0 without a price', async () => {
+    const { products } = (await call('GET', '/api/site')).json.data;
+    assert.equal(products.find((p) => p.id === a).canOrder, 3);
+    assert.equal(products.find((p) => p.id === b).canOrder, 0);
+    assert.ok(!('stock' in products[0]));
+  });
+
+  test('an order takes stock, can be tracked, and cancelling returns the stock once', async () => {
+    const r = await order([{ productId: a, quantity: 2 }], 999);
+    assert.equal(r.status, 201);
+    assert.match(r.json.data.reference, /^CWS-[A-Z0-9]{8}$/);
+    assert.equal(r.json.data.total, 999);
+    assert.equal(await stock(a), 1);
+    const { reference } = r.json.data;
+    const t = await call('POST', '/api/orders/track', { reference, phone: '98111 11111' });
+    assert.deepEqual(t.json.data.items, [{ name: 'Test pen drive', price: 499.5, quantity: 2 }]);
+    assert.equal((await call('POST', '/api/orders/track', { reference, phone: '9822222222' })).status, 404);
+
+    const row = (await admin('GET', '/orders?status=placed')).json.data.items.find((o) => o.reference === reference);
+    assert.equal(row.phone, '9811111111');
+    assert.equal((await admin('PATCH', `/orders/${row.id}`, { status: 'ready' })).status, 200);
+    assert.equal((await admin('PATCH', `/orders/${row.id}`, { status: 'cancelled' })).status, 200);
+    assert.equal((await admin('PATCH', `/orders/${row.id}`, { status: 'cancelled' })).status, 409);
+    assert.equal(await stock(a), 3);
+  });
+
+  test('a changed price, no price, hidden product, too many or a made-up total are refused and take no stock', async () => {
+    assert.equal((await order([{ productId: a, quantity: 1 }], 1)).json.error.code, 'price_changed');
+    assert.equal((await order([{ productId: b, quantity: 1 }], 1)).json.error.code, 'out_of_stock');
+    assert.equal((await order([{ productId: a, quantity: 4 }], 1998)).json.error.code, 'out_of_stock');
+    assert.equal((await order([{ productId: a, quantity: 6 }], 2997)).status, 400);
+    assert.equal((await order([{ productId: a, quantity: 5 }, { productId: a, quantity: 5 }], 4995)).json.error.code, 'out_of_stock');
+    await admin('PATCH', `/products/${a}`, { enabled: false });
+    assert.equal((await order([{ productId: a, quantity: 1 }], 499.5)).json.error.code, 'out_of_stock');
+    await admin('PATCH', `/products/${a}`, { enabled: true });
+    assert.equal(await stock(a), 3);
+  });
+
+  test('the same request twice is one order', async () => {
+    const requestKey = crypto.randomUUID();
+    const both = await Promise.all([1, 2].map(() => order([{ productId: a, quantity: 1 }], 499.5, { requestKey })));
+    assert.equal(both[0].json.data.reference, both[1].json.data.reference);
+    assert.equal(await stock(a), 2);
+  });
+
+  test('ten customers at once cannot buy more than there is', async () => {
+    const all = await Promise.all(Array.from({ length: 10 }, (_, i) => order([{ productId: a, quantity: 1 }], 499.5, { phone: `98000000${10 + i}` })));
+    assert.equal(all.filter((r) => r.status === 201).length, 2);
+    assert.equal(await stock(a), 0);
+  });
+
+  test('orders need a signed-in admin to read or change', async () => {
+    assert.equal((await call('GET', '/api/admin/orders')).status, 401);
   });
 });
 

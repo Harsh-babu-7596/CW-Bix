@@ -1,0 +1,27 @@
+@reference "../../styles/index.css";
+
+/*
+ * lib/pointer.ts sets these on the .live-scene under the mouse:
+ *   --px --py   position from -1 to 1 (0 = middle), used to shift the pictures a little
+ *   --mx --my   position in pixels, used for the light;   --lit   0 or 1
+ */
+.live-scene { --px: 0; --py: 0; --mx: 50%; --my: 50%; --lit: 0; }
+.scene-light { @apply pointer-events-none absolute inset-0 -z-10 overflow-hidden; }
+/* Light on the copper: color-dodge brightens the traces much more than the dark board, so text stays readable */
+.scene-light::before { content: ""; @apply absolute top-0 left-0 size-[34rem] rounded-full; mix-blend-mode: color-dodge; will-change: transform;
+  background: radial-gradient(closest-side, rgb(120 190 150 / .38), rgb(90 150 130 / .16) 45%, transparent);
+  transform: translate3d(calc(var(--mx) - 17rem), calc(var(--my) - 17rem), 0); opacity: var(--lit); transition: opacity .5s; }
+.scene-light__ring { @apply absolute size-80 rounded-full border border-white/80; margin: -10rem 0 0 -10rem; animation: ring 1.3s cubic-bezier(.1, .6, .3, 1) forwards; }
+.scene-light__ring + .scene-light__ring { animation-delay: .14s; opacity: 0; }
+@keyframes ring { from { transform: scale(.02); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+
+/* Pictures drift against the mouse, with a little spare width so that no edge shows */
+.live-scene__picture { translate: calc(var(--px) * -14px) calc(var(--py) * -8px); scale: 1.05; animation: arrive 1.6s cubic-bezier(.2, .7, .2, 1); }
+@keyframes arrive { from { scale: 1.14; } }
+@media (prefers-reduced-motion: reduce) { .live-scene__picture { translate: none; scale: none; } }
+
+/* A thin ring that trails the mouse and grows over anything that can be clicked */
+.cursor-ring { @apply pointer-events-none fixed top-0 left-0 z-50 -mt-4 -ml-4 size-8 rounded-full border border-white opacity-0; mix-blend-mode: difference; transition: opacity .3s, scale .25s; }
+.cursor-ring.is-visible { @apply opacity-80; }
+.cursor-ring.is-over { scale: 1.6; }
+@media print { .cursor-ring { display: none; } }

@@ -1,6 +1,6 @@
 /*
  * The "summit" look: steel blue on white, thin wide capitals, hairlines and round shapes
- * (docs/design-system/pages/home.md). It applies inside any element with class="skin": every public page (Layout.tsx), but not the admin area.
+ * (docs/design-system/pages/public.md). It applies inside any element with class="skin": every public page (Layout.tsx), but not the admin area.
  * Everything inside keeps using the same role names (bg-primary, text-muted ...); only their values change here.
  */
 @layer components {
@@ -59,7 +59,13 @@
   .skin .btn { @apply border px-7 text-[0.9rem] font-medium uppercase; letter-spacing: 0.06em; }
   .skin .btn-primary { @apply border-primary bg-transparent text-primary hover:bg-primary hover:text-on-primary; }
   .skin .btn-line { @apply bg-transparent; }
+  .skin .btn-line-dark:hover { background: rgb(8 38 42 / .6); }   /* darker, so the label stays clear under the mouse light */
 
   /* A thin circle around an arrow, used next to text links */
   .ring { @apply grid size-10 shrink-0 place-items-center rounded-full border border-current transition-colors duration-200; }
+  .ring svg { transition: translate .25s; }
+  :is(a, button):hover > .ring svg { translate: 3px 0; }
+  .home-hero__discover:hover > .ring svg { translate: 0 3px; }
+  .skin .btn { transition: background-color .2s, color .2s, scale .2s; }
+  .skin .btn:active { scale: .96; }
 }

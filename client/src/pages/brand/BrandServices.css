@@ -13,5 +13,6 @@ html[lang="hi"] :is(.epson-service__title, .hp-service__title) { @apply text-xl;
 
 /* HP: four columns */
 .hp-services { @apply mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4; }
-.hp-service { @apply flex min-h-56 flex-col border-t border-line pt-6 pb-10; }
-.hp-service .brand-services__arrow { @apply mt-auto; }
+/* Phones: text with the arrow beside it; wider: the arrow at the bottom of each cell */
+.hp-service { @apply grid grid-cols-[1fr_auto] items-center gap-x-6 border-t border-line py-6 sm:flex sm:min-h-56 sm:flex-col sm:items-start sm:pb-10; }
+.hp-service .brand-services__arrow { @apply max-sm:col-start-2 max-sm:row-span-2 max-sm:row-start-1 sm:mt-auto; }
