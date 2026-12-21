@@ -1,8 +1,8 @@
-import { createRequire } from 'node:module';
 import { expect, test } from '@playwright/test';
+// The tests' own copy (e2e/package.json): CI installs only the server and these packages, not the website's.
+import writeExcel from 'write-excel-file/node';
 import { expectAccessible, expectNoSideScroll, mobile, signIn, watchErrors } from './helpers.js';
 
-const { default: writeExcel } = await import(`file:///${createRequire(new URL('../../client/package.json', import.meta.url)).resolve('write-excel-file/node').replaceAll('\\', '/')}`);
 const excel = async (rows) => ({ name: 'products.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: await writeExcel(rows.map((r) => r.map((value) => (value === null ? null : { value })))).toBuffer() });
 
 /** The whole life of an order: the shop uploads products from Excel, a customer orders and tracks, the shop hands it over. */
