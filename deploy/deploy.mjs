@@ -63,7 +63,8 @@ async function healthy(expectRelease, seconds = 45) {
     try {
       const h = await fetch(`${base}/api/health`, { signal: AbortSignal.timeout(3000) }).then((r) => r.json());
       const page = await fetch(`${base}/`, { signal: AbortSignal.timeout(3000) });
-      if (h?.data?.db && h.data.release === expectRelease && page.ok) return true;
+      const admin = await fetch(`${base}/admin`, { signal: AbortSignal.timeout(3000) });
+      if (h?.data?.db && h.data.release === expectRelease && page.ok && admin.ok) return true;
     } catch { /* not up yet */ }
     await new Promise((r) => setTimeout(r, 1000));
   }

@@ -113,7 +113,8 @@ export function createApp({ clientDir = config.clientDir, log = true } = {}) {
   app.use('/uploads', express.static(config.uploadDir, { index: false, redirect: false, immutable: true, maxAge: '1y' }));
 
   if (fs.existsSync(clientDir)) {
-    const html = (file) => (req, res) => res.set('Cache-Control', 'no-cache').sendFile(path.join(clientDir, file));
+    // `root` matters: without it Express answers 404 for a path with a dot folder in it, and releases live in ~/.computer-world.
+    const html = (file) => (req, res) => res.set('Cache-Control', 'no-cache').sendFile(file, { root: path.resolve(clientDir) });
     // The admin area is a client-side app: always the same shell, never indexed.
     app.get(['/admin', '/admin/*rest'], (req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); }, html('admin.html'));
     app.use(express.static(clientDir, {
@@ -123,7 +124,7 @@ export function createApp({ clientDir = config.clientDir, log = true } = {}) {
         res.set('Cache-Control', file.includes(`${path.sep}assets${path.sep}`) ? 'public, max-age=31536000, immutable' : 'no-cache');
       },
     }));
-    app.use((req, res) => res.status(404).set('Cache-Control', 'no-cache').sendFile(path.join(clientDir, '404.html')));
+    app.use((req, res) => res.status(404).set('Cache-Control', 'no-cache').sendFile('404.html', { root: path.resolve(clientDir) }));
   } else {
     app.use((req, res) => res.status(404).type('text').send('The website has not been built yet. Run: npm run build'));
   }

@@ -11,7 +11,10 @@ process.env.DB_HOST = '127.0.0.1';
 const { createApp } = await import('../../src/app.js');
 const { pool } = await import('../../src/db.js');
 
-const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'cw-dist-'));
+// Inside a folder starting with a dot, like the live releases in ~/.computer-world: Express refuses such full paths.
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'cw-dist-'));
+const dist = path.join(temp, '.computer-world', 'release');
+fs.mkdirSync(dist, { recursive: true });
 const inline = 'requestAnimationFrame(function(){$RT=performance.now()});';
 fs.writeFileSync(path.join(dist, 'index.html'), `<!doctype html><html data-route="/"><body><h1>Home</h1><script>${inline}</script></body></html>`);
 fs.writeFileSync(path.join(dist, 'track-service.html'), '<!doctype html><h1>Track</h1>');
@@ -26,7 +29,7 @@ before(async () => {
   await new Promise((r) => server.once('listening', r));
   base = `http://127.0.0.1:${server.address().port}`;
 });
-after(async () => { server.close(); await pool.end(); fs.rmSync(dist, { recursive: true, force: true }); });
+after(async () => { server.close(); await pool.end(); fs.rmSync(temp, { recursive: true, force: true }); });
 
 test('pages are served with clean URLs and revalidated', async () => {
   const r = await fetch(`${base}/track-service`);
