@@ -17,6 +17,9 @@ body:has(.under-header) .site-header--inside { background: rgb(12 42 56 / .72); 
 body:has(.under-header) .site-header:is(.site-header--top, .site-header--inside) .btn-accent { color: #183e5c; }
 body:has(.under-header) .site-header:is(.site-header--top, .site-header--inside) :focus-visible { outline-color: #fff; }
 
+/* The bar changes colour at once, so its button must too: a fade would leave the label unreadable for a moment */
+.site-header .btn:not(:hover) { transition: none; }
+
 /* On the narrowest phones (under 360 px) the header shows only the logo mark; the link's label still names the shop. */
 .site-header .logo__name { @apply max-[359px]:sr-only; }
 

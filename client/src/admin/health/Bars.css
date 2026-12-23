@@ -1,0 +1,18 @@
+@reference "../../styles/index.css";
+
+.bars__title { @apply font-semibold; }
+.bars__plot { @apply relative mt-6 ml-10 h-40; }
+.bars__line { @apply absolute inset-x-0 border-t border-line; }
+.bars__tick { @apply absolute -top-2.5 -left-10 w-8 text-right text-sm text-muted; font-variant-numeric: tabular-nums; }
+.bars__columns { @apply absolute inset-0 flex; }
+/* The whole slot reacts, not just the painted column; 1px on each side leaves a 2px gap */
+.bars__slot { @apply flex h-full min-w-0 flex-1 items-end justify-center px-px; }
+.bars__bar { @apply block w-full max-w-6 rounded-t-[4px] bg-primary; }
+.bars__slot:hover .bars__bar, .bars__bar.is-on { @apply opacity-70; }
+.bars__labels { @apply mt-1.5 ml-10 flex text-sm text-muted; }
+.bars__labels span { @apply flex min-w-0 flex-1 justify-center whitespace-nowrap; }
+.bars__readout { @apply mt-2 text-muted; }
+.bars__readout strong { @apply text-ink; }
+.bars__table { @apply mt-2 text-[0.95rem]; }
+.bars__table summary { @apply inline-flex min-h-11 items-center text-primary underline underline-offset-4; }
+.bars__table :is(th, td) { @apply border-b border-line py-1 pr-6 text-left font-normal; font-variant-numeric: tabular-nums; }

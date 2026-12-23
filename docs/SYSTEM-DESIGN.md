@@ -51,6 +51,8 @@ removes CORS entirely and lets the admin cookie be `SameSite=Strict`.
 
 ### Code layout
 
+`client/` is the frontend and `server/` the backend; they share no code and talk only through `/api`. `legacy-site/` is the old demo and is not used.
+
 ```
 client/
   src/styles/        global CSS: theme tokens, base, shared classes, animations, print
@@ -172,6 +174,7 @@ after `SESSION_HOURS` (12 by default), on sign-out, and for all other devices wh
 | Centre switched off | Not offered for booking. |
 | Hours, slot length, places per slot, holidays | Change availability immediately. |
 | Products | The home page shop and the Epson page update from the database. A product can be ordered online once it has a price and stock; without a price it shows "Ask on WhatsApp". Add products one by one or upload an Excel file (matched by name; all rows are saved or none). |
+| Health | `/admin/health`: visitors, bookings, speed, errors, memory, disk, backup age, reachable from outside. Visitor counts live in memory only (`server/src/lib/metrics.js`), cannot be traced to a person, and restart with the server. |
 | Orders | Reserved online, paid and collected at the shop. Placing an order takes the pieces out of stock under a row lock, so the last piece cannot be sold twice; cancelling puts them back. The server works out the total itself. At most 5 of one product per order. Orders do not expire: cancel the ones nobody collects. |
 | Auto-confirm setting | New online bookings become *confirmed* instead of *requested*. |
 | Contact details, address, hours *text* | Stored for the API, but the prerendered pages use `client/src/config/business.ts`. Change both and rebuild (a known limitation; see §8). |
@@ -204,7 +207,7 @@ All responses are `{ "ok": true, "data": … }` or `{ "ok": false, "error": { "c
 `POST /api/appointments/track` · `POST /api/enquiries` ·
 `POST /api/orders` · `POST /api/orders/track`
 
-**Admin** (session + CSRF): `POST login | logout | password` · `GET session | dashboard` ·
+**Admin** (session + CSRF): `POST login | logout | password` · `GET session | dashboard | health` ·
 `GET/POST appointments` · `GET appointments.csv` · `GET/PATCH appointments/:id` · `POST appointments/:id/status | reschedule | notes` ·
 `PUT appointments/:id/job` · `GET availability` · `GET centres`, `PATCH centres/:id`, `PUT centres/:id/hours` ·
 `GET/POST blocked-dates`, `DELETE blocked-dates/:id` · `GET services`, `PATCH services/:id` ·

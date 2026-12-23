@@ -5,6 +5,10 @@ dist-ssr/
 *.env
 *.sql.gz
 uploads/
+# Private: describes weak points of the live system
+private-docs/
+# Settings of the coding tool on one computer (personal folder paths)
+.claude/
 # Test output
 e2e/test-results/
 e2e/playwright-report/

@@ -8,6 +8,7 @@ import { csvCell } from '../lib/csv.js';
 import { hhmm, nowIST } from '../lib/time.js';
 import { availability, centreBySlug } from '../services/availability.js';
 import { createAppointment, lockSlot } from '../services/booking.js';
+import { health } from '../services/health.js';
 import { listOrders, setOrderStatus } from '../services/orders.js';
 import { savePhoto } from '../services/photos.js';
 import { getSettings } from '../services/site.js';
@@ -150,6 +151,9 @@ export function adminRoutes() {
       upcoming: upcoming.map(listRow),
     });
   });
+
+  // ---------- Health ----------
+  r.get('/health', async (req, res) => { ok(res, await health()); });
 
   // ---------- Appointments ----------
   r.get('/appointments', async (req, res) => {

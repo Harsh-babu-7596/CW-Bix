@@ -30,7 +30,7 @@
 
 /* Without scripts, or with reduced motion, nothing follows the scroll: one still picture behind the whole part */
 @media (scripting: none), (prefers-reduced-motion: reduce) {
-  .scene__view { @apply static h-full; }
+  .scene__view { @apply relative h-full; }
   .scene__layer--back { transform: none; }
   .scene__layer--front { @apply h-full object-cover object-bottom; transform: none; }
   .scene__layer--back { @apply hidden; }

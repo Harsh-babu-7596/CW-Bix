@@ -6,6 +6,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { config } from './config.js';
 import { errorHandler, notFound } from './lib/http.js';
+import { measure } from './lib/metrics.js';
 import { adminRoutes } from './routes/admin.js';
 import { publicRoutes } from './routes/public.js';
 
@@ -50,6 +51,7 @@ export function createApp({ clientDir = config.clientDir, log = true } = {}) {
   // cloudflared (or another proxy on this machine) connects from loopback; trust only that for the visitor's address and HTTPS flag.
   app.set('trust proxy', 'loopback');
   app.set('etag', 'strong');
+  app.use(measure);
 
   app.use(helmet({
     contentSecurityPolicy: {

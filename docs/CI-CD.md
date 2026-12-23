@@ -67,8 +67,10 @@ that lasts, and they would replace your tunnel setup. Cloudflare Pages can host 
 
 1. GitHub → Settings → Actions → Runners → **New self-hosted runner**. Pick Windows or Linux and run the commands it
    shows on the shop machine. When asked for labels, add **`computer-world`**.
-2. Install it as a service so it survives reboots (the Windows installer offers this; on Linux run `sudo ./svc.sh install && sudo ./svc.sh start`).
-   Run the service as the same user that ran `npm run setup`, so it finds `~/.computer-world/.env` and pm2.
+2. Keep it running, as the same user that ran `npm run setup`, so that it finds `~/.computer-world/.env` and pm2:
+   - **Windows:** answer *no* to "run as service" (a service would run as another user) and start it at sign-in, like pm2:
+     `schtasks /create /tn "CW GitHub runner" /tr "C:\actions-runner\run.cmd" /sc onlogon`
+   - **Linux:** `sudo ./svc.sh install $USER && sudo ./svc.sh start`
 3. GitHub → Settings → Secrets and variables → Actions → **Variables** → New variable: `CW_APP_DIR` = `C:\computer-world`
    (the clone from step 2).
 
@@ -89,9 +91,10 @@ For a private repository, give it a read-only token: create a fine-grained GitHu
 1. Refuses if the clone has uncommitted changes, or if another deploy is running.
 2. `git fetch`, then reset to the commit that passed CI.
 3. `npm ci` for the server; builds the website into `~/.computer-world/releases/<commit>` (kept separately, so the
-   running site is untouched while it builds; the last 5 builds are kept).
+   running site is untouched while it builds; the last 5 builds are kept, and files of the last two weeks stay available to
+   visitors who opened the site before the deploy).
 4. Backs up the database (`~/.computer-world/backups`), then applies new migrations.
-5. Points `releases/CURRENT` at the new build and restarts the server with pm2 (a few seconds of downtime).
+5. Points `releases/CURRENT` at the new build, takes over if pm2 was running the site from another folder, and restarts the server with pm2 (a few seconds of downtime).
 6. Waits for `/api/health` to report the database up **and** the new commit, and the home page to load.
 7. If any step fails: resets to the previous commit, points back to the previous build, restarts, and the Deploy job fails, so you see it in GitHub.
    Database migrations are not undone; a backup from just before is in the backup folder.

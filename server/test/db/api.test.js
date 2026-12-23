@@ -377,6 +377,19 @@ describe('admin', () => {
     await admin('DELETE', `/products/${made}`);
   });
 
+  test('health: checks, visitors and totals, for signed-in staff only', async () => {
+    await fetch(base, { headers: { 'User-Agent': 'Mozilla/5.0 Chrome/140', 'X-Forwarded-For': '10.1.2.3' } });
+    const r = await admin('GET', '/health');
+    assert.equal(r.status, 200);
+    const h = r.json.data;
+    assert.ok(['Database', 'Backup', 'Disk', 'Memory'].every((n) => h.checks.some((c) => c.name === n && ['ok', 'warn', 'bad'].includes(c.level))));
+    assert.equal(h.days.length, 14);
+    assert.ok(h.days.at(-1).bookings > 0);
+    assert.ok(h.totals.customers > 0);
+    assert.equal(h.live.perHour.length, 24);
+    assert.equal((await call('GET', '/api/admin/health')).status, 401);
+  });
+
   test('products from Excel: new ones are added, same names updated, empty cells kept, all or nothing', async () => {
     const row = { name: 'Import test mouse', category: 'keyboards-mice', brand: 'Acme', price: 350, stock: 4 };
     assert.deepEqual((await admin('POST', '/products/import', { products: [row] })).json.data, { created: 1, updated: 0 });

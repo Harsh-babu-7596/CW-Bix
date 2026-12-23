@@ -35,6 +35,10 @@ function log(msg) {
   fs.appendFileSync(logFile, `${line}\n`);
 }
 
+// GitHub's runner stops every program that carries its RUNNER_TRACKING_ID when a job ends, and pm2 hands our environment
+// on to the website. Without this the site would be stopped seconds after each deploy. The other names are only clutter.
+for (const name of Object.keys(process.env)) if (/^(RUNNER_|GITHUB_(?!TOKEN$)|ACTIONS_)/.test(name)) delete process.env[name];
+
 /** Runs a command in the app folder; throws with its output on failure. */
 function run(cmd, cmdArgs, { quiet = false, allowFail = false, env } = {}) {
   // Windows needs a shell to run npm.cmd and pm2.cmd; the arguments here are our own fixed words, paths and
@@ -66,9 +70,21 @@ async function healthy(expectRelease, seconds = 45) {
   return false;
 }
 
+function pm2Entry() {
+  const out = run('pm2', ['jlist'], { quiet: true, allowFail: true });
+  try { return JSON.parse(out.slice(out.indexOf('[{'))).find((p) => p.name === APP); } catch { return undefined; }
+}
+
 function restart() {
   if (run('pm2', ['--version'], { quiet: true, allowFail: true }) === null) {
     throw new Error('pm2 was not found. Install it once with: npm install -g pm2');
+  }
+  // pm2 remembers the folder an app was first started from. If that was another folder (the site was run by hand there),
+  // remove that entry, or pm2 would keep running the old copy.
+  const entry = pm2Entry();
+  if (entry && path.resolve(entry.pm2_env.pm_cwd) !== root) {
+    log(`Taking over from the copy in ${entry.pm2_env.pm_cwd}`);
+    run('pm2', ['delete', APP], { quiet: true });
   }
   run('pm2', ['startOrReload', path.join('deploy', 'ecosystem.config.cjs'), '--update-env']);
   run('pm2', ['save'], { quiet: true, allowFail: true });
@@ -87,6 +103,14 @@ function buildRelease(rel) {
   run('npm', ['--prefix', 'client', 'run', 'build']);
   fs.rmSync(`${dir}.tmp`, { recursive: true, force: true });
   fs.cpSync(path.join(root, 'client', 'dist'), `${dir}.tmp`, { recursive: true });
+  // Visitors who opened the site before this deploy still ask for its files: keep those of the last two weeks.
+  const before = readCurrent() && path.join(releasesDir, readCurrent(), 'assets');
+  if (before && fs.existsSync(before)) {
+    for (const name of fs.readdirSync(before)) {
+      const from = path.join(before, name), to = path.join(`${dir}.tmp`, 'assets', name), age = Date.now() - fs.statSync(from).mtimeMs;
+      if (!fs.existsSync(to) && age < 14 * 864e5) fs.cpSync(from, to, { preserveTimestamps: true });
+    }
+  }
   fs.renameSync(`${dir}.tmp`, dir);
 }
 

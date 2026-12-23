@@ -1,0 +1,25 @@
+@reference "../../styles/index.css";
+
+.health-summary { @apply flex items-center gap-3 rounded-panel border-2 bg-surface p-4 text-lg font-semibold; }
+.health-summary--ok { @apply border-success; }
+.health-summary--warn { @apply border-amber-600; }
+.health-summary--bad { @apply border-danger; }
+.health-summary--ok svg, .health-check__state--ok svg { @apply text-success; }
+.health-summary--warn svg, .health-check__state--warn svg { @apply text-amber-600; }
+.health-summary--bad svg, .health-check__state--bad svg { @apply text-danger; }
+
+.health-tiles { @apply grid grid-cols-2 gap-3 lg:grid-cols-4; }
+.health-tile { @apply rounded-panel border border-line bg-surface p-4; }
+.health-tile__label { @apply text-[0.95rem] text-muted; }
+.health-tile__value { @apply mt-1 text-3xl font-bold text-heading; font-family: var(--font-heading); }
+.health-tile__note { @apply mt-1 text-sm text-muted; }
+
+.health-check { @apply grid gap-x-4 gap-y-0.5 py-3 sm:grid-cols-[10rem_12rem_1fr]; }
+.health-check__state { @apply flex items-center gap-2; }
+.health-check__name { @apply font-semibold; }
+
+.health-pair { @apply grid gap-4 lg:grid-cols-2; }
+.health-facts { @apply grid grid-cols-[1fr_auto] gap-x-6 gap-y-2; font-variant-numeric: tabular-nums; }
+.health-facts dt { @apply text-muted; }
+.health-problem { @apply grid grid-cols-[auto_auto_1fr] gap-x-4 py-2 text-[0.95rem]; }
+.health-problem code { @apply break-all; }

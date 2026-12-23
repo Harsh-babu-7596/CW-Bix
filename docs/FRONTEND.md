@@ -162,3 +162,14 @@ cd e2e && npx playwright test        # browser tests (see docs/CI-CD.md)
 
 To build somewhere other than `client/dist` (for example while the live site serves `dist`):
 `CW_OUT_DIR=/some/folder npm --prefix client run build`, then start the server with `CLIENT_DIR=/some/folder`.
+
+## Class names in the published website
+
+Builds replace our class names with short codes (`site-header__link` becomes something like `k3f9x2`); see
+`scripts/hash-classes.ts`. The source, `npm run dev` and `npm run dev:mock` keep the readable names. Rules to keep it working:
+
+- Put class names in `className`, `classList`, `querySelector` or `closest`, or use an `is-...` state. A name kept in any
+  other variable is not replaced, and its styles will be missing in the build only.
+- Endings after `--` stay readable, because some are completed in the browser (`` `badge--${status}` ``).
+- Browser tests run on the build, so find things by role, label or text, not by class.
+- It only makes the page harder to read for others. It is not a security measure.

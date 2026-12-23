@@ -100,3 +100,15 @@ test('signing out ends the session', async ({ page }) => {
   await expect(page.getByLabel('Username')).toBeVisible();
   expect(await page.evaluate(async () => (await fetch('/api/admin/dashboard')).status)).toBe(401);
 });
+
+test('the health page shows checks and visitors, and is accessible', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/admin/health');
+  await expect(page.getByRole('heading', { name: 'Health' })).toBeVisible();
+  await expect(page.getByText('Database', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /bookings$/ }).last().focus();
+  await expect(page.getByRole('figure', { name: 'Bookings per day' }).getByText(/\d+ bookings/).first()).toBeVisible();
+  await expectAccessible(page);
+  await expectNoSideScroll(page);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/health-${page.viewportSize().width}.png`, fullPage: true });
+});

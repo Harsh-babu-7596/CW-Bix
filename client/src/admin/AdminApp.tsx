@@ -5,6 +5,7 @@ import { AppointmentDetail } from './appointments/AppointmentDetail';
 import { AppointmentList } from './appointments/AppointmentList';
 import { NewAppointment } from './appointments/NewAppointment';
 import { Dashboard } from './dashboard/Dashboard';
+import { Health } from './health/Health';
 import { Centres } from './manage/Centres';
 import { Enquiries } from './manage/Enquiries';
 import { Orders } from './manage/Orders';
@@ -48,6 +49,7 @@ export default function AdminApp() {
         <Route path="products" element={<Products />} />
         <Route path="services" element={<Services />} />
         <Route path="centres" element={<Centres />} />
+        <Route path="health" element={<Health />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<p>Page not found. <Link className="link" to="/admin">Dashboard</Link></p>} />
       </Routes>

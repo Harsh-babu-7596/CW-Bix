@@ -29,7 +29,7 @@ test('upload products, order one online, track it, collect it', async ({ page },
   await page.getByRole('button', { name: 'Close' }).click();
 
   // A photo for it: a file that is not a picture is refused, a large one is shrunk
-  await page.locator('.product-item', { hasText: name }).getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('listitem').filter({ hasText: name }).getByRole('button', { name: 'Edit' }).click();
   const photo = page.getByLabel('Photo', { exact: true });
   await photo.setInputFiles({ name: 'notes.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('not a picture') });
   await expect(page.getByText('could not be opened as a photo')).toBeVisible();
@@ -41,7 +41,7 @@ test('upload products, order one online, track it, collect it', async ({ page },
   await expect.poll(() => picture.evaluate((i) => [i.naturalWidth, i.naturalHeight])).toEqual([1000, 667]);
   await expectAccessible(page);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(page.locator('.product-item', { hasText: name }).locator('img')).toHaveAttribute('src', /^\/uploads\//);
+  await expect(page.getByRole('listitem').filter({ hasText: name }).locator('img')).toHaveAttribute('src', /^\/uploads\//);
 
   // The customer
   await page.goto('/');
@@ -79,7 +79,7 @@ test('upload products, order one online, track it, collect it', async ({ page },
 
   // The shop
   await page.goto('/admin/orders');
-  const order = page.locator('.admin-card', { hasText: reference });
+  const order = page.locator('section', { hasText: reference });
   await expect(order).toContainText(phone);
   await expectAccessible(page);
   await order.getByRole('button', { name: 'Ready to collect' }).click();
