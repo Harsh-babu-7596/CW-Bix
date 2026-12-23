@@ -99,7 +99,8 @@ function buildRelease(rel) {
   run('npm', ['ci', '--prefix', 'server', '--omit=dev', '--no-audit', '--no-fund']);
   const dir = path.join(releasesDir, rel);
   if (fs.existsSync(path.join(dir, 'index.html'))) { log(`Site ${rel} already built`); return; }
-  run('npm', ['ci', '--prefix', 'client', '--no-audit', '--no-fund']);
+  // The live settings say NODE_ENV=production, which makes npm leave out the build tools unless told otherwise.
+  run('npm', ['ci', '--prefix', 'client', '--include=dev', '--no-audit', '--no-fund']);
   run('npm', ['--prefix', 'client', 'run', 'build']);
   fs.rmSync(`${dir}.tmp`, { recursive: true, force: true });
   fs.cpSync(path.join(root, 'client', 'dist'), `${dir}.tmp`, { recursive: true });
